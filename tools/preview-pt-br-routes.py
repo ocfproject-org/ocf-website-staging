@@ -18,6 +18,7 @@ from lxml import etree, html
 
 from site_chrome import dictionary, project_chrome
 from pt_br_native_apps import translate_main, translate_native_apps
+from pt_br_preparation import project as localize_preparation
 from pt_br_listening import Listening, ROUTES as LISTENING_ROUTES, translate_stereo_runtime
 from pt_br_smart_play import project as localize_smart_play
 from pt_br_learned import project as localize_learned
@@ -368,7 +369,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "functions/", "affirmations/", "my-morning/", "native-apps/", "start/", *guide_routes, *LEARN_ROUTES, *REFERENCE_ROUTES, *CHAIN_ROUTES, *PROJECT_ROUTES, *LISTENING_ROUTES, pt_br_downloads.ROUTE}
+    routes = {"", "functions/", "affirmations/", "my-morning/", "native-apps/", "start/", "preparation-learning/", *guide_routes, *LEARN_ROUTES, *REFERENCE_ROUTES, *CHAIN_ROUTES, *PROJECT_ROUTES, *LISTENING_ROUTES, pt_br_downloads.ROUTE}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -416,6 +417,14 @@ def build(english, core, audio, receipt, out):
         page = local / route / "index.html"
         page.parent.mkdir(parents=True)
         page.write_bytes(encode(shell(start, route, routes, rebasing="english")))
+        route = "preparation-learning/"
+        prep = shell(document((english / route / "index.html").read_bytes()), route, routes, rebasing="english")
+        project_chrome(prep, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
+        preparation = localize_preparation(prep, TOOLS, core, local, PREFIX)
+        pt_br_browse.use_runtime(prep, PREFIX)
+        page = local / route / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_bytes(encode(prep))
         learn = render_learn(repo, english, rendered, routes)
         listening = Listening()
         translate_stereo_runtime(english, local / "assets/listening-docs.js")
@@ -510,7 +519,7 @@ def build(english, core, audio, receipt, out):
         report = {"site": "private route composition", "publicActivation": False,
                   "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
                   "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
-                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "reference": reference, "chains": chains, "downloads": downloads, "project_page_links_and_fragments": project_link_count, "listening": listening.receipt(), "smart_play_pages": smart_play_pages, "learned_pages": learned_pages}
+                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "reference": reference, "chains": chains, "downloads": downloads, "project_page_links_and_fragments": project_link_count, "listening": listening.receipt(), "preparation": preparation, "smart_play_pages": smart_play_pages, "learned_pages": learned_pages}
         (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rendered.rename(out)
     return report

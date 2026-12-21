@@ -7,7 +7,7 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,89);
+assert.equal(Object.keys(receipt.routes).length,90);
 assert.equal(receipt.publicActivation,false);
 assert.deepEqual(receipt.listening,{routes:6,strings:267});
 assert.deepEqual(receipt.downloads.cards,{'0.3.0':60,'0.2.0':59,'0.1.0':59});
@@ -223,6 +223,19 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(await checksummed.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),nativeAppDownloadUrls);
       assert.ok((await page.locator('main').innerText()).includes('Não desinstale'));
       assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth+1));
+      await page.goto(root+'preparation-learning/');
+      const prepMedia=page.locator('audio[data-session-locale]');
+      const prepOriginal=await prepMedia.evaluateAll(items=>items.map(a=>[a.dataset.formatSources,a.dataset.sessionLocale,a.dataset.sessionEdition]));
+      assert.equal(prepOriginal.length,3);
+      await page.goto(root+'pt-br/preparation-learning/');
+      assert.equal(await page.locator('h1').textContent(),'Sessão de preparação');
+      assert.deepEqual(await prepMedia.evaluateAll(items=>items.map(a=>[a.dataset.formatSources,a.dataset.sessionLocale,a.dataset.sessionEdition])),prepOriginal);
+      const prepText=page.locator('#preparacao-roteiro-pt-br');
+      await prepText.locator('summary').click();
+      assert.equal(await prepText.locator('details p').count(),52);
+      const prepTXT=await ctx.request.get(new URL(await prepText.locator('a[download]').getAttribute('href'),root).href);
+      assert.ok(prepTXT.ok() && (await prepTXT.text()).includes('Ative a abertura do canal do Foco Onze'));
+      assert.ok((await prepTXT.text()).includes('Ative o fechamento do canal do Foco Onze'));
       await page.goto(root+'pt-br/affirmations/');
       assert.equal(await page.locator('h1').innerText(),'Afirmações');
       const pack=await page.evaluate(()=>window.ocfStagedPtBrAffirmations);
@@ -368,7 +381,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 89 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 90 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();
