@@ -7,8 +7,9 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,70);
+assert.equal(Object.keys(receipt.routes).length,76);
 assert.equal(receipt.publicActivation,false);
+assert.deepEqual(receipt.listening,{routes:6,strings:267});
 assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
   lifecycle_summaries:59,lifecycle_scopes:73,editorial:13});
 const prefix = '/ocf-website-staging/';
@@ -108,6 +109,50 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(await markButtons.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-preparation-mark'))),originalMarks);
       assert.ok((await page.locator('main [data-preparation-mark="external"]').first().textContent()).includes('Human Plus'));
       assert.ok((await page.locator('main a[href$="/functions/OCF-FND-004/"]').first().getAttribute('href')).includes('/pt-br/'));
+      await page.addInitScript(()=>{
+        window.ocfStereoTestPeaks=[];
+        const start=AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start=function(...args){
+          const buffer=this.buffer;
+          window.ocfStereoTestPeaks.push([buffer.numberOfChannels,buffer.duration,
+            ...[0,1].map(channel=>buffer.getChannelData(channel).reduce((peak,v)=>Math.max(peak,Math.abs(v)),0))]);
+          return start.apply(this,args);
+        };
+      });
+      const listening=root+'pt-br/listening/';
+      await page.goto(listening+'#stereo-test');
+      assert.equal(await page.locator('h1').innerText(),'Guia de escuta');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+      const stereo=page.locator('.stereo-test');
+      assert.equal(await stereo.locator('[data-test-status]').innerText(),'Pronto. Nenhum som será reproduzido até você escolher um canal.');
+      assert.equal(await page.evaluate(()=>window.ocfStereoTestPeaks.length),0);
+      await stereo.getByRole('button',{name:'Reproduzir canal esquerdo'}).click();
+      await stereo.getByText('Reproduzindo apenas o canal esquerdo.',{exact:true}).waitFor();
+      await stereo.getByRole('button',{name:'Parar teste'}).click();
+      await stereo.getByText('Teste interrompido.',{exact:true}).waitFor();
+      await stereo.getByRole('button',{name:'Reproduzir canal esquerdo'}).click();
+      await stereo.getByText('Teste concluído. Escolha um canal para ouvir novamente.',{exact:true}).waitFor();
+      await stereo.getByRole('button',{name:'Reproduzir canal direito'}).click();
+      await stereo.getByText('Os dois tons foram reproduzidos. Você pode repetir o teste quando quiser.',{exact:true}).waitFor();
+      const tones=await page.evaluate(()=>window.ocfStereoTestPeaks);
+      assert.equal(tones.length,3);
+      for(const [i,[channels,duration,left,right]] of tones.entries()){
+        assert.equal(channels,2);
+        assert.ok(Math.abs(duration-.8)<.001);
+        assert.equal(i===2 ? left:right,0);
+        assert.ok(Math.abs((i===2 ? right:left)-.04)<.001);
+      }
+      assert.equal(await page.evaluate(()=>localStorage.getItem('ocf:stereo-test-completed:v1')),'true');
+      await page.goto(listening);
+      assert.equal(await stereo.locator('[data-stereo-controls]').evaluate(el=>el.open),false);
+      await page.goto(listening+'#stereo-test');
+      assert.equal(await stereo.locator('[data-stereo-controls]').evaluate(el=>el.open),true);
+      for(const [device,word] of [['android','Android'],['ios','iPhone e iPad'],['linux','Linux'],['macos','macOS'],['windows','Windows']]){
+        await page.goto(listening+device+'/');
+        assert.equal(await page.locator('h1').innerText(),'Configurações de áudio no '+word);
+        assert.ok(await page.locator('main a[href^="https://"]').count()>0);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      }
       await page.goto(root+'native-apps/');
       const checksummed = page.locator('main a[href*="github.com/"][href*="releases/download/"]');
       const originalDownloads = await checksummed.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
@@ -184,7 +229,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 70 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 76 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();
