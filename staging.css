@@ -2,3 +2,6 @@
 #ocf-staging-language a { color: #bde1ff; text-decoration: underline; margin-inline: .2rem; }
 #ocf-staging-language a[aria-current="page"] { font-weight: bold; text-decoration-thickness: .13em; }
 #ocf-staging-language .theme-toggle { display: inline-block; position: static; margin-inline-start: .5rem; padding: .2rem .45rem; color: #fff; background: #29394f; border: 1px solid #bde1ff; border-radius: .3rem; }
+#ocf-staging-language [data-ocf-language-picker]:not([hidden]) { display: inline-flex; gap: .35rem; margin-inline-start: .45rem; align-items: baseline; flex-wrap: wrap; }
+#ocf-staging-language [data-ocf-language-picker] label { display: inline-flex; gap: .35rem; align-items: baseline; }
+#ocf-staging-language select, #ocf-staging-language form button { font: inherit; }
