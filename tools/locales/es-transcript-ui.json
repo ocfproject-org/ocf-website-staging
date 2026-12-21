@@ -1,0 +1,27 @@
+{
+  "heading": "Transcripción de la sesión en español",
+  "intro": "Texto de la sesión para leer o grabar con tu propia voz. Traducción provisional, sin marcas de tiempo.",
+  "audio": "La grabación publicada y sus subtítulos corresponden a la edición en inglés.",
+  "read": "Leer la transcripción completa",
+  "download": "Descargar transcripción en español (TXT)",
+  "source": "Abrir el guion fuente en español (YAML)",
+  "sections": {
+    "open": "Bienvenida",
+    "transmutation-box": "Caja de transmutación",
+    "body-comfort": "Comodidad corporal",
+    "resonant-tuning": "Afinación resonante",
+    "relaxation": "Relajación",
+    "focus-ten": "Entrada a Focus 10",
+    "focus10-hold": "Permanecer en Focus 10",
+    "focus11-body": "Práctica en Focus 11",
+    "focus20-enter": "Entrada a Focus 20",
+    "focus20-close": "Cierre de Focus 20",
+    "sleep20-body": "Práctica de sueño en Focus 20",
+    "function-opener": "Introducción a la función",
+    "guided-practice": "Práctica guiada",
+    "function-closer": "Cierre de la función",
+    "close": "Cierre",
+    "return": "Regreso",
+    "session-complete": "Fin de la sesión"
+  }
+}
