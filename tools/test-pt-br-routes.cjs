@@ -7,7 +7,7 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,68);
+assert.equal(Object.keys(receipt.routes).length,69);
 assert.equal(receipt.publicActivation,false);
 const prefix = '/ocf-website-staging/';
 const mime = {'.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript',
@@ -58,6 +58,15 @@ const server = http.createServer((req, res) => {
       const text=await download.text();
       assert.ok(download.ok() && script.every(line=>text.includes(line)));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.goto(root+'start/');
+      const markButtons=page.locator('main [data-preparation-mark]');
+      const originalMarks=await markButtons.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-preparation-mark')));
+      assert.ok(originalMarks.includes('external') && originalMarks.includes('ocf'));
+      await page.goto(root+'pt-br/start/');
+      assert.equal(await page.locator('h1').textContent(),'Comece aqui');
+      assert.deepEqual(await markButtons.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-preparation-mark'))),originalMarks);
+      assert.ok((await page.locator('main [data-preparation-mark="external"]').first().textContent()).includes('Human Plus'));
+      assert.ok((await page.locator('main a[href$="/functions/OCF-FND-004/"]').first().getAttribute('href')).includes('/pt-br/'));
       await page.goto(root+'native-apps/');
       const checksummed = page.locator('main a[href*="github.com/"][href*="releases/download/"]');
       const originalDownloads = await checksummed.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
@@ -134,7 +143,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 68 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 69 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();

@@ -17,7 +17,7 @@ import yaml
 from lxml import etree, html
 
 from site_chrome import dictionary, project_chrome
-from pt_br_native_apps import translate_native_apps
+from pt_br_native_apps import translate_main, translate_native_apps
 
 TOOLS = Path(__file__).resolve().parent
 LOCALE = "pt-BR"
@@ -344,7 +344,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "affirmations/", "my-morning/", "native-apps/", *guide_routes, *LEARN_ROUTES}
+    routes = {"", "affirmations/", "my-morning/", "native-apps/", "start/", *guide_routes, *LEARN_ROUTES}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -375,6 +375,23 @@ def build(english, core, audio, receipt, out):
         page = local / route / "index.html"
         page.parent.mkdir(parents=True)
         page.write_bytes(encode(shell(install, route, routes, rebasing="english")))
+        route = "start/"
+        start = document((english / route / "index.html").read_bytes())
+        project_chrome(start, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
+        labels = dictionary(TOOLS / "locales" / "pt-BR-start.tsv")
+        for displayed in ("Relax", "Focus", "Imprint", "Recall", "Think Fast"):
+            match, = [fid for fid, (row, _) in rows["en-US"].items()
+                      if title(row, "title") == displayed]
+            labels[f"{displayed} — {match}"] = f"{title(rows[LOCALE][match][0], 'title')} — {match}"
+        translate_main(start, labels)
+        one(start, "//title").text = "Comece aqui — OCF"
+        for node in start.xpath("//meta[@property='og:title']"):
+            node.set("content", "Comece aqui — OCF")
+        for node in start.xpath("//meta[@name='description' or @property='og:description']"):
+            node.set("content", "Aprenda a se preparar, escolha uma função e comece a ouvir os áudios guiados do OCF.")
+        page = local / route / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_bytes(encode(shell(start, route, routes, rebasing="english")))
         learn = render_learn(repo, english, rendered, routes)
         events = set()
         total = 0
