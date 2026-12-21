@@ -6,6 +6,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 from lxml import html, etree
 from guide_recording_ui import localize_guide_recording_controls
+from guide_technical_ui import localize_guidance
 import yaml
 
 PREFIX = "/ocf-website-staging/"
@@ -195,6 +196,7 @@ def render(root, core):
     one(out,"//script[contains(@src,'/assets/js/app.js?')]").set("src",PREFIX+"es/browse.js?v=shared-layout-1")
     write(out,root/"es/functions/index.html")
     browser_bundle(root)
+    technical_copy=json.loads((root/"tools/locales/es-guide-technical.json").read_bytes())
     for key,item in rows.items():
         filename=Path("functions")/key/"index.html"
         doc=local_shell(root,filename)
@@ -229,6 +231,7 @@ def render(root, core):
             else:
                 node=html.Element("p",{"class":"not-specified"});node.text="No hay pasos de activación publicados para este comando.";block.append(node)
         localize_guide_recording_controls(doc)
+        localize_guidance(doc,item,technical_copy)
         write(doc,root/"es"/filename)
 
 if __name__=="__main__":

@@ -1,0 +1,17 @@
+{
+  "activation": {"manual": "manual", "conditional": "condicional", "automatic": "automática"},
+  "persistence": {"permanent": "permanente", "persistent": "persistente", "temporary": "temporal", "conditional": "condicional"},
+  "label": {"capability": "Capacidad aprendida o disponibilidad", "baseline": "Estado de base duradero o efecto conservado", "application": "Activación o aplicación concreta", "episode": "Episodio de respuesta condicional"},
+  "template": "Activación: {activation}. Duración descrita en la práctica: {persistence}.",
+  "unprojected_scope_text": {
+    "OCF-EXP-003": {
+      "capability": "Se pretende que la capacidad aprendida siga disponible para usarla deliberadamente.",
+      "application": "Cada activación aborda una creencia, expectativa, respuesta emocional o pauta recurrente no deseada. Los aprendizajes útiles se conservan."
+    },
+    "OCF-EXP-005": {
+      "capability": "Se pretende que la capacidad aprendida se mantenga disponible en todos los modos.",
+      "baseline": "Se pretende disuadir automáticamente a los insectos sin dañarlos y mantener una atención tranquila.",
+      "application": "Los modos temporales Observar y Suspender son mutuamente excluyentes, sustituyen al modo anterior y terminan al comenzar el sueño normal, perder el conocimiento o invocar deliberadamente el comando principal."
+    }
+  }
+}
