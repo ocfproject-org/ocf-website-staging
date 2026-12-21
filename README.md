@@ -86,9 +86,11 @@ python tools/preview-pt-br-routes.py --english . --core /tmp/pinned-core \
 node tools/test-pt-br-routes.cjs . /tmp/ocf-pt-br-routes
 ```
 
-The receipt maps 71 equivalent routes: home, Browse, 59 function guides,
-Affirmations, My Morning, five Learn pages, Quick Reference, Relationships, and
-Historical Names. Quick Reference searches 59 functions and 74 exact pinned
+The receipt maps 73 equivalent routes: home, Browse, 59 function guides,
+Affirmations, My Morning, five Learn pages, Quick Reference, Relationships, Historical Names, Function Chains, and its old compatibility route. The 17
+chains preserve 69 ordered steps, 70 exact native cue occurrences, original
+citations, and optional/conditional qualifiers. Search matches Portuguese
+commands even when entered without accents. Quick Reference searches 59 functions and 74 exact pinned
 Portuguese commands. It explicitly marks the Access to Energy closing cue as
 provisional because it is present in the locale source but absent from the older
 English comparison table. The 34 directed relationships carry the localized
