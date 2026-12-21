@@ -32,3 +32,12 @@ The browser acceptance in `tools/test-spanish-help.cjs` checks search and
 hash links, localized sharing, saved preparation across languages, and both
 stereo channels. Matching structural counts alone does not prove translated
 content or interaction parity.
+
+For paired sections whose existing IDs differ by language, add the route and
+stable semantic section key to `tools/locale-sections.json`. List exact existing
+anchors and an explicit valid fallback for a locale without that section. Run
+`python3 tools/render-language-sections.py` after generating route configs and
+`python3 tools/render-language-sections.py --check` to verify the projection.
+Existing links and shared anchors remain valid. To exercise interactive browser
+routing, set `STAGE_URL` to the projected staging root and run
+`node tools/test-language-sections.cjs` with Playwright available.

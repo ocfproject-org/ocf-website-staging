@@ -1,0 +1,13 @@
+{
+  "preparation-learning": {
+    "preparation.transcript": {
+      "anchors": {
+        "es": "guion-es",
+        "pt-BR": "preparacao-roteiro-pt-br"
+      },
+      "fallbacks": {
+        "en-US": "listen"
+      }
+    }
+  }
+}
