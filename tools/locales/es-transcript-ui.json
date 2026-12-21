@@ -5,6 +5,8 @@
   "read": "Leer la transcripción completa",
   "download": "Descargar transcripción en español (TXT)",
   "source": "Abrir el guion fuente en español (YAML)",
+  "recording_guide": "Cómo grabar una función personal en la app (guía en inglés)",
+  "recording_guide_url": "https://github.com/ocfproject-org/ocf-app/blob/main/docs/milestones/PERSONAL_FUNCTIONS.md",
   "sections": {
     "open": "Bienvenida",
     "transmutation-box": "Caja de transmutación",
