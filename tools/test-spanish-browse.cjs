@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
   await p.goto(root+'functions/');
   await p.locator('#catalog-results .session-card').first().waitFor({timeout:10000});
   const enVars=await p.evaluate(()=>[getComputedStyle(document.body).backgroundColor,getComputedStyle(document.querySelector('.page-intro h1')).fontSize]);
-  await p.locator('#ocf-staging-language').getByRole('link',{name:'Español'}).click();
+  await p.locator('[data-ocf-language-picker] select').selectOption('es'); await p.locator('[data-ocf-language-picker] button').click();
   assert.equal(p.url(),root+'es/functions/');
   await p.locator('#catalog-results .session-card').first().waitFor({timeout:10000});
   assert.equal(await p.locator('h1').innerText(),'Explorar y escuchar');
@@ -36,7 +36,7 @@ const assert=require('node:assert/strict');
     assert(duration>.4);console.log('Original English recording plays from the Spanish detail',duration.toFixed(2));
   }
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await p.locator('#ocf-staging-language').getByRole('link',{name:'English'}).click();
+  await p.locator('[data-ocf-language-picker] select').selectOption('en-US'); await p.locator('[data-ocf-language-picker] button').click();
   assert.equal(p.url(),root+'functions/OCF-BOD-003/');
   assert.match(await p.locator('h1').innerText(),/Comfort/);
   assert.deepEqual(errors,[]);
