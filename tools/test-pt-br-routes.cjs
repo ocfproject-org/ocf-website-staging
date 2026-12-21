@@ -7,7 +7,7 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,62);
+assert.equal(Object.keys(receipt.routes).length,67);
 assert.equal(receipt.publicActivation,false);
 const prefix = '/ocf-website-staging/';
 const mime = {'.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript',
@@ -74,9 +74,48 @@ const server = http.createServer((req, res) => {
       await page.locator('.morning-affirmation-list').getByText(first.text,{exact:true}).waitFor();
       await page.goto(root+'affirmations/');
       await page.waitForFunction(id=>document.querySelector('[data-affirmation-id="'+id+'"] .affirmation-heart')?.getAttribute('aria-pressed')==='true',id);
+      const learn=root+'pt-br/learn/';
+      await page.goto(learn);
+      await page.locator('main a[href$="/pt-br/learn/glossary/"]').first().click();
+      await page.waitForURL(learn+'glossary/');
+      assert.equal(await page.locator('h1').innerText(),'Glossário');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+      assert.equal(await page.locator('[data-learn-entry]').count(),154);
+      const glossQuery=page.locator('[data-learn-query]');
+      await glossQuery.fill('ativacao');
+      assert.equal(await page.locator('#activation').isVisible(),true);
+      assert.equal(await page.locator('[data-learn-status]').innerText().then(t=>/entradas?/.test(t)),true);
+      await glossQuery.fill('zzzz-impossivel');
+      await page.locator('[data-learn-empty]').waitFor();
+      await page.evaluate(()=>location.hash='access-channel');
+      await page.waitForFunction(()=>document.querySelector('#access-channel details').open);
+      assert.match(await page.locator('#access-channel > details > summary').innerText(),/Canal de acesso/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+
+      await page.goto(learn+'faq/');
+      assert.equal(await page.locator('h1').innerText(),'Perguntas frequentes sobre as práticas');
+      assert.equal(await page.locator('[data-learn-entry]').count(),118);
+      await page.locator('[data-learn-query]').fill('estereo');
+      assert.ok(await page.locator('.learn-row:visible').count()>0);
+      await page.locator('[data-learn-query]').fill('');
+      await page.locator('[data-learn-category]').selectOption({label:'Primeiros passos'});
+      assert.match(await page.locator('#where-start > details > summary').innerText(),/Primeiros passos/);
+      assert.ok(await page.locator('.learn-row:visible').count()<118);
+      await page.locator('#where-start > details > summary').click();
+      const cross=page.locator('#where-start a[href*="/pt-br/learn/glossary/#"]').first();
+      const crossURL=new URL(await cross.getAttribute('href'),root).href;
+      await cross.click();
+      await page.waitForURL(crossURL);
+      await page.waitForFunction(()=>document.getElementById(location.hash.slice(1))?.querySelector('details')?.open);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.goto(learn+'sources/');
+      assert.equal(await page.locator('[data-learn-entry]').count(),130);
+      assert.match(await page.locator('#W77 > details > summary').innerText(),/Gateway Intermediate Workbook/);
+      await page.goto(learn+'history/miranon/');
+      assert.equal(await page.locator('[data-learn-entry]').count(),50);
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs and same favorite in Portuguese and English');
+      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, and full Learn search/filters/links');
     }
     const request=await browser.newContext();
     for(const route of Object.values(receipt.routes)){
@@ -86,7 +125,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 62 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 67 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();
