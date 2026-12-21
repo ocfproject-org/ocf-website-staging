@@ -86,8 +86,13 @@ python tools/preview-pt-br-routes.py --english . --core /tmp/pinned-core \
 node tools/test-pt-br-routes.cjs . /tmp/ocf-pt-br-routes
 ```
 
-The receipt maps 68 equivalent routes: home, Browse, 59 function guides, Affirmations,
-My Morning, and five Learn pages. The Learn pages preserve 154 Glossary entries,
+The receipt maps 71 equivalent routes: home, Browse, 59 function guides,
+Affirmations, My Morning, five Learn pages, Quick Reference, Relationships, and
+Historical Names. Quick Reference searches 59 functions and 74 exact pinned
+Portuguese commands. It explicitly marks the Access to Energy closing cue as
+provisional because it is present in the locale source but absent from the older
+English comparison table. The 34 directed relationships carry the localized
+canonical descriptions; all 32 original historical titles remain unchanged. The Learn pages preserve 154 Glossary entries,
 118 FAQ and practical tips, 130 source records and 50 Miranon records by
 stable ID on the existing documentation shell. A link audit checks staged
 Learn paths and fragments without fetching or modifying external citations.

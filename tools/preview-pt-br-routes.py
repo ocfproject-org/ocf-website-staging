@@ -19,6 +19,7 @@ from lxml import etree, html
 from site_chrome import dictionary, project_chrome
 import pt_br_browse
 from pt_br_guide_supplements import Supplements
+from pt_br_reference import ROUTES as REFERENCE_ROUTES, build_reference
 
 TOOLS = Path(__file__).resolve().parent
 LOCALE = "pt-BR"
@@ -316,14 +317,14 @@ def render_learn(repo, english, rendered, routes):
     return {"canonical_counts":counts, "route_entries":route_counts}
 
 
-def audit_learn_links(english, rendered):
-    """Verify local Learn targets and fragments without contacting citations."""
+def audit_staged_links(english, rendered, routes):
+    """Verify local page targets and fragments without contacting citations."""
     @lru_cache
     def ids(path):
         return set(document(path.read_bytes()).xpath("//@id"))
 
     checked = 0
-    for route in LEARN_ROUTES:
+    for route in routes:
         base = PREFIX + "pt-br/" + route
         page = rendered / "pt-br" / route / "index.html"
         for href in document(page.read_bytes()).xpath("//main//a/@href"):
@@ -338,7 +339,7 @@ def audit_learn_links(english, rendered):
             if not target.is_file() or (
                 url.fragment and target.suffix == ".html" and unquote(url.fragment) not in ids(target)
             ):
-                raise ValueError(f"Broken Learn target in {route}: {href}")
+                raise ValueError(f"Broken locale target in {route}: {href}")
             checked += 1
     return checked
 
@@ -360,7 +361,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "functions/", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES}
+    routes = {"", "functions/", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES, *REFERENCE_ROUTES}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -396,6 +397,16 @@ def build(english, core, audio, receipt, out):
         pt_br_browse.use_runtime(browse, PREFIX, browse=True)
         (local / "functions").mkdir()
         (local / "functions/index.html").write_bytes(encode(browse))
+        reference = {}
+        for route in REFERENCE_ROUTES:
+            page = shell(document((english / route / "index.html").read_bytes()),
+                         route, routes, rebasing="english")
+            project_chrome(page, dictionary(TOOLS / "locales/pt-BR-site-chrome.tsv"), LOCALE)
+            reference.update(build_reference(page, route, rows, commands))
+            pt_br_browse.use_runtime(page, PREFIX)
+            destination = local / route / "index.html"
+            destination.parent.mkdir()
+            destination.write_bytes(encode(page))
         supplements = Supplements(rows)
         events = set()
         total = 0
@@ -408,12 +419,13 @@ def build(english, core, audio, receipt, out):
             total += len(transcript["events"])
         if (total, len(events)) != (2556, 235):
             raise ValueError("Transcript projection is incomplete")
-        learn["staging_links_and_fragments"] = audit_learn_links(english, rendered)
+        learn["staging_links_and_fragments"] = audit_staged_links(english, rendered, LEARN_ROUTES)
+        reference["staging_links_and_fragments"] = audit_staged_links(english, rendered, REFERENCE_ROUTES)
         (rendered / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         report = {"site": "private route composition", "publicActivation": False,
                   "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
                   "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
-                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt()}
+                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "reference": reference}
         (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rendered.rename(out)
     return report

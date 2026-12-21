@@ -122,6 +122,8 @@ def project_runtime(english, asset_dir):
             text = text.replace("'../preparation-learning/'", "'../../preparation-learning/'")
             text = text.replace("downloadActionName('Select'", "downloadActionName('Selecionar'").replace("downloadActionName('Download'", "downloadActionName('Baixar'")
         if name == "docs.js":
+            text = text.replace("${shown === 1 ? 'function' : 'functions'}",
+                                "${shown === 1 ? 'função' : 'funções'}")
             text = text.replace(".normalize('NFKC')", r".normalize('NFKD').replace(/\p{M}/gu, '')")
             text = text.replace(r".replace(/^plus\s+/, '')", r".replace(/^(?:plus|ative)\s+/, '')")
         def binding(match):
