@@ -19,3 +19,16 @@ Run with Python 3.11 or later, PyYAML, and lxml against the English staging snap
 The first visit to an English route uses the browser setting if that route has a translated equivalent. Every explicit Spanish URL stays Spanish. An explicit choice is saved in this site's local storage; **Browser default** removes that override. Direct links remain usable without JavaScript. For localized deep links, query strings and anchors survive when switching to an equivalent page. This is staging-only until layout/behavior parity passes on the official site's shared generator.
 
 The Spanish website copy batch lives in `tools/locales/es-web-ui.tsv`. The staging tools apply it to shared layouts and generate localized player controls without rewriting original release metadata. Spanish guides link to the public Spanish script source separately; the published audio and edition-matched transcripts are still English. This staging website is not an app recording flow.
+
+### Locale parity checks
+
+The Spanish Learn pages reuse the real documentation shell, stable entry IDs,
+search and filter hooks. `tools/render-shared-spanish-help.py` projects
+existing translations onto that shell from the pre-port staging snapshot.
+Run `tools/audit-locale-parity.py . es` to list missing routes and mismatched
+interaction hooks. Use `--require-all` for a completion gate; the staging
+build can deliberately retain untranslated routes while work continues.
+The browser acceptance in `tools/test-spanish-help.cjs` checks search and
+hash links, localized sharing, saved preparation across languages, and both
+stereo channels. Matching structural counts alone does not prove translated
+content or interaction parity.
