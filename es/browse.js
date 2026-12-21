@@ -18,7 +18,7 @@
         searchText: documentation.byId?.[fn.function_id]?.searchText || '',
         cues: documentation.byId?.[fn.function_id]?.cues || [],
         category: documentation.byId?.[fn.function_id]?.category || 'preparation-learning',
-        categoryLabel: documentation.byId?.[fn.function_id]?.categoryLabel || 'Preparation Learning',
+        categoryLabel: documentation.byId?.[fn.function_id]?.categoryLabel || 'Aprendizaje de preparación',
         categories: documentation.byId?.[fn.function_id]?.categories || ['preparation-learning'],
         href: fn.function_id ? `${encodeURIComponent(fn.function_id)}/` : '../../preparation-learning/',
         locale: session.locale || session.language || '',
@@ -229,7 +229,7 @@
     for (const [assetId, file] of selection) {
       const row = el('li');
       const hidden = (!visible.has(file.sessionItem) || file.format !== currentFormat());
-      const label = `${file.sessionTitle}, ${file.locale}, ${file.voice}, edition ${file.edition} — ${file.format.toUpperCase()}${hidden ? ' (hidden by filters)' : ''}`;
+      const label = `${file.sessionTitle}, ${file.locale}, ${file.voice}, edition ${file.edition} — ${file.format.toUpperCase()}${hidden ? ' (oculto por los filtros)' : ''}`;
       const link = el('a', `Open ${file.format.toUpperCase()} download`);
       link.href = file.download_url;
       link.setAttribute('aria-label', `Open ${file.format.toUpperCase()} download for ${file.sessionTitle}, ${file.locale}, edition ${file.edition}`);
@@ -298,8 +298,8 @@
       [...catalogCards].sort((a,b) => priority(a)-priority(b) || catalogCards.indexOf(a)-catalogCards.indexOf(b)).forEach(card => results.moveBefore ? results.moveBefore(card,null) : results.append(card));
     }
     resultsCount.textContent = (ranked.fuzzy ? 'No hay coincidencias exactas; se muestran resultados similares. ' : '') + (visible.size
-      ? `${visible.size} ${visible.size === 1 ? 'edición coincidente' : 'ediciones coincidentes'}${pinned ? `; ${pinned} nonmatching ${pinned === 1 ? 'edition remains' : 'editions remain'} available below` : ''}`
-      : `Ninguna edición coincide con estos filtros${pinned ? `; ${pinned} nonmatching ${pinned === 1 ? 'edition remains' : 'editions remain'} available below` : ''}.`);
+      ? `${visible.size} ${visible.size === 1 ? 'edición coincidente' : 'ediciones coincidentes'}${pinned ? `; ${pinned} sin coincidencia ${pinned === 1 ? 'edición sigue' : 'ediciones siguen'} disponible más abajo` : ''}`
+      : `Ninguna edición coincide con estos filtros${pinned ? `; ${pinned} sin coincidencia ${pinned === 1 ? 'edición sigue' : 'ediciones siguen'} disponible más abajo` : ''}.`);
     if (noResults) noResults.hidden = visible.size > 0;
     if (clearFilters) clearFilters.hidden = !filterControls.some(([, control]) => control.value);
   }
@@ -309,10 +309,10 @@
     const url = new URL(session.reportIssueURL);
     if (url.origin !== 'https://github.com' ||
         url.pathname !== '/ocfproject-org/open-consciousness-functions-audio/issues/new') return null;
-    const link = el('a', 'Report an issue', 'recording-issue-link');
+    const link = el('a', 'Comunicar un problema', 'recording-issue-link');
     link.href = url.href;
     link.rel = 'noreferrer';
-    link.setAttribute('aria-label', `Report an issue with ${session.title}, ${session.locale}, ${session.voice}, edition ${session.edition} (opens GitHub)`);
+    link.setAttribute('aria-label', `Comunicar un problema con ${session.title}, ${session.locale}, ${session.voice}, edición ${session.edition} (abre GitHub)`);
     const row = el('p'); row.append(link);
     return row;
   }
@@ -320,24 +320,24 @@
   function setupSurprise(items) {
     const section = el('section', undefined, 'surprise-session');
     section.setAttribute('aria-labelledby', 'surprise-heading');
-    const heading = el('h3', 'Let us choose a function'); heading.id = 'surprise-heading';
-    const note = el('p', 'Choose from all functions available in your selected audio edition and format, regardless of search and category filters. Changing edition or format applies to your next surprise choice; current playback stays unchanged. Each function gets an equal chance. Selections are remembered in this browser until all eligible functions have been chosen; if storage is unavailable, history lasts only while this page stays open.');
-    const choose = el('button', 'Surprise me'); choose.type = 'button';
+    const heading = el('h3', 'Deja que elijamos una función'); heading.id = 'surprise-heading';
+    const note = el('p', 'La selección incluye todas las funciones disponibles en la edición y el formato que elegiste, sin aplicar los filtros de búsqueda ni categoría. Si cambias la edición o el formato, el cambio se aplica a la próxima selección y no interrumpe la reproducción. Todas las funciones tienen la misma probabilidad. El navegador recuerda las selecciones hasta que todas las funciones elegibles hayan salido. Si el almacenamiento no está disponible, el historial dura mientras esta página siga abierta.');
+    const choose = el('button', 'Sorpréndeme'); choose.type = 'button';
     const label = el('label'); const hide = el('input'); hide.type = 'checkbox';
-    label.append(hide, document.createTextNode(' Hide session details until I reveal them'));
-    const hint = el('p', 'The narration still names the function. Show more or finish playback to reveal its title and guide.');
+    label.append(hide, document.createTextNode(' Ocultar los detalles de la sesión hasta que los muestre'));
+    const hint = el('p', 'La narración sí menciona la función. Selecciona «Mostrar más» o termina la reproducción para ver el título y la guía.');
     hint.id = 'surprise-hint'; hide.setAttribute('aria-describedby', hint.id);
     try { hide.checked = localStorage.getItem('ocf-surprise-hidden:v1') === 'true'; } catch (_) { /* Optional storage. */ }
     const card = el('div', undefined, 'edition-card'); card.hidden = true;
-    const title = el('h4', 'Your surprise session');
+    const title = el('h4', 'Tu sesión sorpresa');
     const status = el('p'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); status.setAttribute('data-playback-status', '');
     const player = el('audio', undefined, 'ocf-compact-audio'); player.preload = 'none';
     player.dataset.surprisePlayer = 'true';
-    const more = el('button', 'Show more'); more.type = 'button'; more.setAttribute('aria-controls', 'surprise-details');
+    const more = el('button', 'Mostrar más'); more.type = 'button'; more.setAttribute('aria-controls', 'surprise-details');
     const details = el('div'); details.id = 'surprise-details'; details.tabIndex = -1;
     const formatLabel = el('p'); formatLabel.id = 'surprise-format'; player.setAttribute('aria-describedby', formatLabel.id);
     card.append(title, formatLabel, status, more, details);
-    const explanation = el('details'); explanation.append(el('summary', 'How choices work'), note);
+    const explanation = el('details'); explanation.append(el('summary', 'Cómo funciona la selección'), note);
     section.append(heading, choose, label, hint, card, explanation);
     document.querySelector('.library-tools').before(section);
     const next = createSurpriseHistory(() => localStorage);
@@ -347,22 +347,22 @@
     const metadata = () => {
       if (!('mediaSession' in navigator)) return;
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({title: concealed ? 'Your surprise session' : current.title, artist: 'OCF'});
+        navigator.mediaSession.metadata = new MediaMetadata({title: concealed ? 'Tu sesión sorpresa' : current.title, artist: 'OCF'});
       } catch (_) { /* The compact player works without Media Session. */ }
     };
     const present = () => {
-      title.textContent = concealed ? 'Your surprise session' : current.title;
-      formatLabel.textContent = `Player format: ${player.dataset.sessionFormat.toUpperCase()}`;
-      player.setAttribute('aria-label', concealed ? 'Listen to your surprise session' : `Listen to ${current.title}, ${current.locale}, ${current.voice}, edition ${current.edition}`);
-      player.dataset.sessionTitle = concealed ? 'Your surprise session' : current.title;
+      title.textContent = concealed ? 'Tu sesión sorpresa' : current.title;
+      formatLabel.textContent = `Formato de reproducción: ${player.dataset.sessionFormat.toUpperCase()}`;
+      player.setAttribute('aria-label', concealed ? 'Escuchar tu sesión sorpresa' : `Escuchar ${current.title}, ${current.locale}, ${current.voice}, edición ${current.edition}`);
+      player.dataset.sessionTitle = concealed ? 'Tu sesión sorpresa' : current.title;
       // Never put the selected title/edition in concealed accessible labels or status text.
       if (concealed) delete player.dataset.sessionEdition;
       else player.dataset.sessionEdition = current.edition;
       details.replaceChildren(); details.hidden = concealed;
       more.hidden = !concealed; more.setAttribute('aria-expanded', String(!concealed));
       if (!concealed) {
-        const link = el('a', 'Read the function guide'); link.href = current.href;
-        details.append(el('p', current.description), el('p', [current.locale, current.voice, `Edition ${current.edition}`].join(' · ')), link);
+        const link = el('a', 'Leer la guía de la función'); link.href = current.href;
+        details.append(el('p', current.description), el('p', [current.locale, current.voice, `Edición ${current.edition}`].join(' · ')), link);
         const issue = recordingIssueLink(current);
         if (issue) details.append(issue);
       }
@@ -459,7 +459,7 @@
     if (item.assets.some(a => ['mp3', 'flac'].includes(a.format))) {
       const launch = el('button', 'Mostrar reproductor', 'show-player');
       launch.type = 'button';
-      launch.setAttribute('aria-label', `Show player for ${item.title}, ${item.locale}, ${item.voice}, edition ${item.edition}`);
+      launch.setAttribute('aria-label', `Mostrar el reproductor de ${item.title}, ${item.locale}, ${item.voice}, edición ${item.edition}`);
       card.append(launch);
       const updateLaunch = () => { launch.disabled = !item.assets.some(a => a.format === currentFormat()); };
       document.addEventListener('ocf-edition-change', updateLaunch); updateLaunch();
@@ -471,7 +471,7 @@
       const player = el('audio', undefined, 'ocf-compact-audio'); player.preload = 'none'; player.src = asset.download_url;
       player.dataset.sessionFormat = asset.format;
       player.dataset.formatSources = JSON.stringify(Object.fromEntries(item.assets.map(a => [a.format, a.download_url])));
-      player.setAttribute('aria-label', `Listen to ${item.title}, ${item.locale}, ${item.voice}, edition ${item.edition}`);
+      player.setAttribute('aria-label', `Escuchar ${item.title}, ${item.locale}, ${item.voice}, edición ${item.edition}`);
       player.dataset.sessionTitle = item.title;
       player.dataset.sessionEdition = item.edition;
       player.dataset.sessionLocale = item.locale;
@@ -524,12 +524,12 @@
         else selection.delete(asset.asset_id);
         updateSelection();
       });
-      label.append(checkbox, document.createTextNode(` Select ${format}`));
-      const link = el('a', `Download ${format}`); link.href = asset.download_url;
+      label.append(checkbox, document.createTextNode(` Seleccionar ${format}`));
+      const link = el('a', `Descargar ${format}`); link.href = asset.download_url;
       link.setAttribute('aria-label', downloadActionName('Download', format, item));
       row.append(label, link); card.append(row);
-      const detail = el('details'); detail.dataset.formatContent = asset.format; detail.append(el('summary', `${format} file details`));
-      const filename = el('p'); filename.append(document.createTextNode('Release filename: '), el('code', asset.filename));
+      const detail = el('details'); detail.dataset.formatContent = asset.format; detail.append(el('summary', `Detalles del archivo ${format}`));
+      const filename = el('p'); filename.append(document.createTextNode('Nombre del archivo publicado: '), el('code', asset.filename));
       const checksum = el('p'); checksum.append(document.createTextNode('SHA-256: '), el('code', asset.sha256));
       detail.append(filename, checksum);
       const measurements = [asset.size_bytes ? `${(asset.size_bytes / 1048576).toFixed(1)} MiB` : '', asset.duration_seconds ? `${Math.floor(Math.round(asset.duration_seconds) / 60)}m ${Math.round(asset.duration_seconds) % 60}s` : '', asset.sample_rate_hz ? `${asset.sample_rate_hz} Hz` : ''].filter(Boolean);
@@ -537,7 +537,7 @@
     });
     const issue = recordingIssueLink(item);
     if (issue) card.append(issue);
-    if (item.releaseURL) { const link = el('a', 'Release notes and original files'); link.href = item.releaseURL; card.append(link); }
+    if (item.releaseURL) { const link = el('a', 'Notas de la edición y archivos originales'); link.href = item.releaseURL; card.append(link); }
     return card;
   }
   Promise.all([
@@ -562,7 +562,7 @@
     catalog.releases.forEach(release => {
       const files = [...(release.collections || []), ...(release.companions || [])].filter(a => safeURL(a.download_url));
       if (!files.length) return;
-      const details = el('details'); details.dataset.editionContent = release.version; details.hidden = release.version !== currentEdition(); details.append(el('summary', `Collections and companion files — v${release.version}`));
+      const details = el('details'); details.dataset.editionContent = release.version; details.hidden = release.version !== currentEdition(); details.append(el('summary', `Colecciones y archivos complementarios — v${release.version}`));
       files.forEach(asset => {
         const row = el('p'); if (asset.audio_format) row.dataset.formatContent = asset.audio_format; const link = el('a', asset.filename); link.href = asset.download_url;
         row.append(link, el('code', asset.sha256)); details.append(row);
@@ -572,7 +572,7 @@
     const audioItems = items.filter(item => item.assets.length);
     count.textContent = `${audioItems.length} grabaciones`;
     status.hidden = audioItems.length > 0;
-    if (!audioItems.length) status.textContent = 'No published recordings are listed in the verified catalog; function guides remain available.';
+    if (!audioItems.length) status.textContent = 'El catálogo verificado no incluye grabaciones publicadas. Las guías siguen disponibles.';
     [...new Set(audioItems.map(i => i.locale).filter(Boolean))].sort().forEach(value => {
       if (!locale) return;
       const option = el('option', value); option.value = value; locale.append(option);
@@ -618,9 +618,9 @@
     window.ocfFormats?.refresh();
     render(); updateSelection();
   }).catch(() => {
-    count.textContent = 'Published audio details unavailable';
+    count.textContent = 'Detalles del audio publicado no disponibles';
     status.hidden = false;
-    status.textContent = 'Published audio details could not be loaded. The function guides and build-time direct download links remain available.';
+    status.textContent = 'No se pudieron cargar los detalles del audio publicado. Las guías y los enlaces de descarga directa siguen disponibles.';
     document.querySelector('.library-tools')?.setAttribute('hidden', '');
     document.querySelector('.selection-tools')?.setAttribute('hidden', '');
     resultsCount.textContent = '';
