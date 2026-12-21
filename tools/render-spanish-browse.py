@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from lxml import html, etree
 from guide_recording_ui import localize_guide_recording_controls
 from guide_technical_ui import localize_guidance
+from guide_examples_ui import apply as apply_examples
 import yaml
 
 PREFIX = "/ocf-website-staging/"
@@ -237,3 +238,4 @@ def render(root, core):
 if __name__=="__main__":
     arg=argparse.ArgumentParser();arg.add_argument("root",type=Path);arg.add_argument("core",type=Path)
     options=arg.parse_args();render(options.root,options.core)
+    apply_examples(options.root,options.core)
