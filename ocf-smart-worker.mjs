@@ -1,8 +1,9 @@
 /* Standard playback and all unrelated paths bypass this worker. */
 import {routeResponse} from './assets/js/smart-play/virtual-flac.mjs';
 import {compose} from './assets/js/smart-play/compose.mjs';
-const origin=self.location.origin, endpoint='/__ocf-smart/';
-const manifest=new URL('/assets/data/smart-play/registry.json',origin);
+const origin=self.location.origin, scope=new URL(self.registration.scope);
+const endpoint=new URL('__ocf-smart/',scope).pathname;
+const manifest=new URL('assets/data/smart-play/registry.json',scope);
 let catalog;
 const tracks=new Map(), plans=new Map();
 const json=value=>new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
