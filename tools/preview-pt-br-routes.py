@@ -22,6 +22,7 @@ import pt_br_browse
 from pt_br_guide_supplements import Supplements
 from pt_br_listening import Listening, ROUTES as LISTENING_ROUTES, translate_stereo_runtime
 from pt_br_smart_play import project as localize_smart_play
+from pt_br_learned import project as localize_learned
 
 TOOLS = Path(__file__).resolve().parent
 LOCALE = "pt-BR"
@@ -450,11 +451,14 @@ def build(english, core, audio, receipt, out):
             raise ValueError("Transcript projection is incomplete")
         learn["staging_links_and_fragments"] = audit_learn_links(english, rendered)
         smart_play_pages = localize_smart_play(english, local, PREFIX)
+        learned_pages = localize_learned(english, local, PREFIX, {
+            fid: title(row, "title") for fid, (row, _) in rows[LOCALE].items()
+        })
         (rendered / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         report = {"site": "private route composition", "publicActivation": False,
                   "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
                   "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
-                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "listening": listening.receipt(), "smart_play_pages": smart_play_pages}
+                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "listening": listening.receipt(), "smart_play_pages": smart_play_pages, "learned_pages": learned_pages}
         (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rendered.rename(out)
     return report

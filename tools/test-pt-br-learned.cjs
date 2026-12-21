@@ -1,0 +1,126 @@
+const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const {chromium} = require('playwright-core');
+
+const source = path.resolve(process.argv[2]), preview = path.resolve(process.argv[3]);
+const prefix = '/ocf-website-staging/';
+const unchanged = ['assets/js/learned.js','assets/data/learning.json','catalog.json',
+  'documentation-index.json','source.json','assets/data/smart-play/registry.json'];
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const expected = Object.fromEntries(unchanged.map(f=>[f,digest(fs.readFileSync(path.join(source,f)))]));
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json'};
+const server=http.createServer((req,res)=>{
+ const address=new URL(req.url,'http://127.0.0.1').pathname;
+ if(!address.startsWith(prefix))return res.writeHead(404).end();
+ const relative=address.slice(prefix.length), mount=relative.startsWith('pt-br/')?preview:source;
+ let item=path.resolve(mount,relative);
+ if(!item.startsWith(mount+'/')&&item!==mount)return res.writeHead(404).end();
+ if(fs.existsSync(item)&&fs.statSync(item).isDirectory())item=path.join(item,'index.html');
+ if(!fs.existsSync(item))return res.writeHead(404).end();
+ res.writeHead(200,{'Content-Type':mime[path.extname(item)]||'application/octet-stream'});
+ fs.createReadStream(item).pipe(res);
+});
+
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base='http://127.0.0.1:'+server.address().port+prefix;
+ let b;
+ try{
+  b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM||'/usr/bin/google-chrome',args:['--mute-audio']});
+  for(const [width,theme] of [[390,'black'],[1280,'light']]){
+   const c=await b.newContext({locale:'pt-BR',viewport:{width,height:900}});
+   await c.addInitScript(theme=>localStorage.setItem('ocf-theme',theme),theme);
+   await c.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+   const p=await c.newPage();p.setDefaultTimeout(15000);
+   const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   const prep1='main [data-preparation-mark="ocf"]:visible';
+   const prep2='main [data-preparation-mark="external"]:visible';
+   await p.goto(base+'pt-br/start/');
+   const read=()=>p.evaluate(()=>window.ocfPrivateLibrary.store.read());
+   await p.waitForFunction(()=>!!window.ocfPrivateLibrary);
+   assert.deepEqual(await read(),[]);
+   assert.equal(await p.locator('html').getAttribute('data-theme'),theme);
+   const button= p.locator(prep1).first();
+   const external=p.locator(prep2).first();
+   const modal=p.locator('#mark-learned-dialog');
+   const choice=modal.getByLabel('O que você aprendeu',{exact:true});
+   const save=modal.getByRole('button',{name:'Salvar versão aprendida'});
+   await button.click();
+   await modal.getByRole('heading',{name:'Marcar como aprendido: Aprendizado da Preparação'}).waitFor();
+   assert.match(await choice.inputValue(),/^\d+$/);
+   const learning=await c.request.get(base+'assets/data/learning.json').then(r=>r.json());
+   const selected=learning.subjects['preparation:ocf'].recordings[Number(await choice.inputValue())];
+   assert.ok(selected);
+   await modal.getByRole('button',{name:'Cancelar',exact:true}).click();
+   assert.deepEqual(await read(),[]);
+   assert.ok(await button.evaluate(e=>document.activeElement===e));
+   await external.click();
+   assert.equal(await choice.inputValue(),'external');
+   await modal.getByText('Detalhes opcionais da preparação externa',{exact:true}).click();
+   const externalEdition=modal.getByLabel('Edição externa (deixe em branco se não souber)');
+   const date=modal.getByLabel('Data do aprendizado externo (deixe em branco se não souber)');
+   await externalEdition.fill('Dado sintético cancelado');
+   await date.fill('2025-12-01');
+   await p.keyboard.press('Escape');
+   assert.equal(await modal.isVisible(),false);
+   assert.deepEqual(await read(),[]);
+   await external.click();
+   await modal.getByText('Detalhes opcionais da preparação externa',{exact:true}).click();
+   assert.equal(await externalEdition.inputValue(),'');
+   await externalEdition.fill('Edição sintética');
+   await date.fill('2025-12-01');
+   await save.click();
+   await modal.waitFor({state:'hidden'});
+   const first=await read();
+   assert.equal(first.length,1);
+   assert.equal(first[0].subject,'preparation:human-plus');
+   assert.deepEqual(first[0].external,{edition:'Edição sintética',date:'2025-12-01'});
+   assert.equal(first[0].recording,null);
+   assert.equal(first[0].guide,null);
+   assert.equal(await p.locator(prep1).count(),0,'existing UI hides setup after completion');
+   await p.locator('[data-preferences-open]').click();
+   const prefs=p.locator('#preferences');
+   await prefs.getByText('Rever versões aprendidas salvas',{exact:true}).click();
+   await prefs.getByText(/Preparação oficial do Human Plus — .*Edição sintética/).click();
+   p.once('dialog',async d=>{assert.match(d.message(),/Remover esta versão aprendida salva/);await d.accept();});
+   await prefs.getByRole('button',{name:'Remover esta versão aprendida'}).click();
+   await prefs.getByText('Versão aprendida removida.',{exact:true}).waitFor();
+   assert.deepEqual(await read(),[]);
+   await p.keyboard.press('Escape');
+   await button.click();
+   await save.click();
+   await modal.waitFor({state:'hidden'});
+   const both=(await read()).sort((a,b)=>a.subject.localeCompare(b.subject));
+   assert.equal(both.length,1);
+   assert.equal(both[0].subject,'preparation:ocf');
+   assert.deepEqual(both[0].recording,selected);
+   assert.deepEqual(both[0].guide,learning.subjects['preparation:ocf'].guide);
+   assert.equal(both[0].external,null);
+   await p.reload();
+   await p.waitForFunction(()=>!!window.ocfPrivateLibrary);
+   assert.deepEqual((await read()).sort((a,b)=>a.subject.localeCompare(b.subject)),both);
+   await p.locator('[data-preferences-open]').click();
+   const personal=p.locator('.personal-settings');
+   await personal.getByRole('heading',{name:'Itens salvos'}).waitFor();
+   await personal.getByText('Rever versões aprendidas salvas',{exact:true}).click();
+   assert.ok(await personal.getByText(/Aprendizado da Preparação — audio-/).count()>0);
+   await p.goto(base+'start/');
+   await p.waitForFunction(()=>!!window.ocfPrivateLibrary);
+   assert.equal(await p.locator('script[src*="/pt-br/assets/learned-ui.js"]').count(),0);
+   assert.deepEqual((await read()).sort((a,b)=>a.subject.localeCompare(b.subject)),both);
+   await p.locator('[data-preferences-open]').click();
+   await p.locator('.personal-settings').getByRole('heading',{name:'Saved items'}).waitFor();
+   assert.deepEqual(errors,[]);
+   for(const [file,sha] of Object.entries(expected)){
+    const response=await c.request.get(base+file);
+    assert.equal(response.status(),200,file);
+    assert.equal(digest(await response.body()),sha,file);
+   }
+   console.log(width+'px '+theme+': Portuguese OCF and Human Plus dialog cancel/save, exact recording and external identities, persistent English round trip, unchanged release inputs');
+   await c.close();
+  }
+ }finally{if(b)await b.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+})().catch(e=>{console.error(e);process.exitCode=1;});
