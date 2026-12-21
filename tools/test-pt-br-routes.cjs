@@ -7,7 +7,7 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,67);
+assert.equal(Object.keys(receipt.routes).length,68);
 assert.equal(receipt.publicActivation,false);
 const prefix = '/ocf-website-staging/';
 const mime = {'.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript',
@@ -44,11 +44,40 @@ const server = http.createServer((req, res) => {
       await page.goto(root+'pt-br/');
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
       assert.equal(await page.locator('header a[href$="/pt-br/affirmations/"]').count(),2);
-      await page.goto(root+'pt-br/functions/OCF-BOD-003/');
+      await page.goto(root+'pt-br/functions/');
+      assert.equal(await page.locator('h1').innerText(),'Explorar e ouvir');
+      assert.equal((fs.readFileSync(path.join(preview,'pt-br/functions/index.html'),'utf8').match(/data-function-card/g)||[]).length,59);
+      const q=page.locator('#search');
+      const browse=page.locator('.session-card[data-function-id="OCF-BOD-003"]').first();
+      await page.locator('#catalog-results .session-card').first().waitFor();
+      await q.fill('Ative o conforto');
+      await browse.waitFor();
+      assert.match(await browse.locator('.session-cues').innerText(),/Comando em português: Ative o conforto/);
+      assert.equal(await browse.locator('h3').innerText(),'Conforto');
+      assert.match(await page.locator('#results-count').innerText(),/ediç(ão|ões) correspondente/);
+      await page.locator('#category-filter').selectOption({label:'Corpo'});
+      assert.ok(await browse.isVisible());
+      await page.locator('#category-filter').selectOption({label:'Sono'});
+      assert.equal(await browse.isVisible(),false);
+      await page.locator('#category-filter').selectOption({label:'Corpo'});
+      const recordingLink=await browse.locator('a[href$=".mp3"]').first().getAttribute('href');
+      assert.ok(originalAssets.some(row=>JSON.parse(row).mp3===recordingLink));
+      await browse.getByRole('button',{name:/Mostrar reprodutor/}).click();
+      const player=browse.locator('audio');
+      assert.equal(await player.getAttribute('data-session-locale'),'en-US');
+      assert.equal(await player.getAttribute('data-session-title'),'Comfort');
+      assert.ok(await browse.getByRole('button',{name:'Reproduzir',exact:true}).count()>0);
+      await browse.locator('h3 a').click();
+      await page.waitForURL(root+'pt-br/functions/OCF-BOD-003/');
+
       assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
       assert.match(await page.locator('h1').innerText(),/Alívio|Conforto/);
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
       assert.deepEqual(await page.locator('audio').evaluateAll(items=>items.map(a=>a.dataset.formatSources)),originalAssets);
+      assert.ok(await page.getByText('Ler a transcrição em inglês — edição 0.3.0',{exact:true}).count()>0);
+      const copyMP3=page.locator('.edition-card[data-edition-content="0.3.0"] button[aria-label="Copiar o nome sugerido para MP3"]');
+      await copyMP3.locator('xpath=ancestor::details[1]/summary').click();
+      await copyMP3.waitFor();
       const box=page.locator('#guia-transcricao-pt-br');
       await box.locator('summary').click();
       const script=await box.locator('[data-prompt-key]').allTextContents();
@@ -115,7 +144,7 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator('[data-learn-entry]').count(),50);
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, and full Learn search/filters/links');
+      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity');
     }
     const request=await browser.newContext();
     for(const route of Object.values(receipt.routes)){
@@ -125,7 +154,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 67 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 68 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();

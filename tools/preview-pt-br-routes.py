@@ -17,6 +17,7 @@ import yaml
 from lxml import etree, html
 
 from site_chrome import dictionary, project_chrome
+import pt_br_browse
 
 TOOLS = Path(__file__).resolve().parent
 LOCALE = "pt-BR"
@@ -144,7 +145,17 @@ def shell(doc, route, routes, *, rebasing, practice=False):
 def render_guide(source, en, localized, route, transcript, routes, out):
     item, filename = localized
     fid = item["function_id"]
-    doc = shell(document(source), route, routes, rebasing="english")
+    original = document(source)
+    def recording_identity(tree):
+        return [
+            (tuple(node.get(key) for key in (
+                "data-learned-recording", "data-session-locale", "data-session-title",
+                "data-session-edition", "data-format-sources", "src",
+            )), tuple(node.xpath("./source/@src")))
+            for node in tree.xpath("//audio[@data-session-locale]")
+        ]
+    official = recording_identity(original)
+    doc = shell(original, route, routes, rebasing="english")
     project_chrome(doc, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
     name = title(item, "title")
     description = title(item, "description")
@@ -184,6 +195,10 @@ def render_guide(source, en, localized, route, transcript, routes, out):
                 previous = value
         else:
             etree.SubElement(block, "p", attrib={"class": "not-specified"}).text = "Não há passos de ativação publicados para este comando."
+    pt_br_browse.project_recordings(doc)
+    pt_br_browse.use_runtime(doc, PREFIX)
+    if recording_identity(doc) != official:
+        raise ValueError(f"Published English recording identity changed: {fid}")
     if transcript["title"] != name or transcript["status"] != "ready-for-text-preview":
         raise ValueError(f"Transcript identity mismatch: {fid}")
     anchor = one(doc, "//*[@id='overview']")
@@ -343,7 +358,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES}
+    routes = {"", "functions/", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -368,6 +383,17 @@ def build(english, core, audio, receipt, out):
         home = module(TOOLS / "preview-pt-br-home.py")
         (local / "index.html").write_bytes(encode(shell(document(home.render((english / "index.html").read_bytes())), "", routes, rebasing="locale")))
         learn = render_learn(repo, english, rendered, routes)
+        index = pt_br_browse.project_index((english / "documentation-index.json").read_bytes(),
+                                           rows[LOCALE], commands, title)
+        (local / "documentation-index.json").write_text(json.dumps(index, ensure_ascii=False) + "\n", encoding="utf-8")
+        browse = shell(document((english / "functions/index.html").read_bytes()),
+                       "functions/", routes, rebasing="english")
+        project_chrome(browse, dictionary(TOOLS / "locales/pt-BR-site-chrome.tsv"), LOCALE)
+        pt_br_browse.render_browse(browse, index)
+        pt_br_browse.project_runtime(english, local / "assets")
+        pt_br_browse.use_runtime(browse, PREFIX, browse=True)
+        (local / "functions").mkdir()
+        (local / "functions/index.html").write_bytes(encode(browse))
         events = set()
         total = 0
         for fid, transcript in transcripts.items():
