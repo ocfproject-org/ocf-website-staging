@@ -1,0 +1,82 @@
+Edit routine	Editar rutina	Editar rotina
+My own cue	Mi comando personal	Meu comando personalizado
+Public archive command reference	Referencia del comando en el archivo público	Referência do comando no acervo público
+Pinned project legacy record	Referencia histórica con revisión fija del proyecto	Registro histórico na revisão fixada do projeto
+Alternate mode	Modo alternativo	Modo alternativo
+Activation	Activación	Ativação
+Saved learned guide	Guía aprendida guardada	Guia aprendido salvo
+Chosen current guide	Guía actual elegida	Guia atual escolhido
+Current instructions	Instrucciones actuales	Instruções atuais
+Saved source revision	Revisión de la fuente guardada	Revisão salva da fonte
+No cues saved. Open Edit routine to choose functions or add your own cue.	No hay comandos guardados. Abre Editar rutina para elegir una función o añadir un comando propio.	Nenhum comando salvo. Abra Editar rotina para escolher uma função ou adicionar um comando personalizado.
+This command is no longer supported in the current guide. Its saved entry is retained; review or remove it in Edit routine.	La guía actual ya no admite este comando. Su entrada guardada se conserva. Puedes revisarla o eliminarla en Editar rutina.	O guia atual não oferece mais este comando. O item salvo foi mantido. Você pode revisá-lo ou removê-lo em Editar rotina.
+Routine editor closed.	Editor de rutina cerrado.	Editor da rotina fechado.
+Discard unfinished custom cue text? Closing does not undo completed actions.	¿Descartar el texto sin terminar del comando personalizado? Cerrar el editor no deshace las acciones ya guardadas.	Descartar o texto inacabado do comando personalizado? Fechar o editor não desfaz ações já salvas.
+Search OCF activation/mode cues and optional original Human Plus cues. Favorites use the current guide; Learned choices use the saved guide snapshot. Audio edition does not determine cue text. Imported snapshots are not independently verified.	Busca comandos de activación o de modo de OCF y, si quieres, los comandos originales de Human Plus. Los favoritos usan la guía actual; las funciones aprendidas usan su versión guardada. La edición de audio no determina el texto del comando. Las versiones importadas no se verifican por separado.	Pesquise comandos de ativação ou modo do OCF e, se quiser, comandos originais do Human Plus. Os favoritos usam o guia atual; as funções aprendidas usam a versão salva. A edição de áudio não determina o texto do comando. As versões importadas não são verificadas separadamente.
+Each completed action saves in this browser. Use Move up and Move down to choose the reading order. Unfinished custom text is not saved. Nothing is added to Favorites or Learned.	Cada acción completada se guarda en este navegador. Usa Subir y Bajar para ordenar la lectura. El texto personalizado sin terminar no se guarda. No se añade nada a Favoritos ni a Aprendidas.	Cada ação concluída é salva neste navegador. Use Mover para cima e Mover para baixo para definir a ordem de leitura. O texto personalizado inacabado não é salvo. Nada é adicionado aos Favoritos ou às funções aprendidas.
+Learned — saved guides	Aprendidas — guías guardadas	Aprendidas — guias salvos
+Favorite functions — current guides	Funciones favoritas — guías actuales	Funções favoritas — guias atuais
+All other functions — current guides	Otras funciones — guías actuales	Demais funções — guias atuais
+Original Human Plus — historical cues	Human Plus original — comandos históricos	Human Plus original — comandos históricos
+ Show original Human Plus cues	 Mostrar los comandos originales de Human Plus	 Mostrar comandos originais do Human Plus
+Original cue coverage	Comandos originales incluidos	Comandos originais incluídos
+Optional, for cues you already learned: 65 historical cues across 55 original titles. Twelve command wordings are individually corroborated in public archive command fields; the other 53 are project-recorded, not individually archive-verified. Roles distinguish function/mode cues, Close, Retrieval, Short Fix release, standalone Release and Cancel. These are not OCF recording cues. Availability and audio equivalence are not verified. Only Attention/Focus shares an existing choice; saved sources never change.	Opcional, para los comandos que ya aprendiste: 65 comandos históricos de 55 títulos originales. Doce están corroborados individualmente en los campos del archivo público; el proyecto registró los otros 53 sin verificarlos allí de forma individual. Se distinguen los comandos de función o modo, cierre, recuperación, liberación de Short Fix, liberación independiente y cancelación. No son comandos de las grabaciones de OCF. La disponibilidad y la equivalencia con el audio no se han verificado. Solo Attention/Focus comparte una opción existente; las fuentes guardadas nunca cambian.	Opcional, para comandos que você já aprendeu: 65 comandos históricos de 55 títulos originais. Doze são confirmados individualmente nos campos do acervo público; os outros 53 foram registrados pelo projeto, sem verificação individual no acervo. Os papéis distinguem função ou modo, fechamento, recuperação, liberação de Short Fix, liberação independente e cancelamento. Esses não são comandos das gravações do OCF. A disponibilidade e a equivalência com o áudio não foram verificadas. Apenas Attention/Focus compartilha uma opção existente; as fontes salvas nunca mudam.
+Search function cues	Buscar comandos de funciones	Pesquisar comandos de funções
+Function name, cue or role	Nombre de la función, comando o tipo	Nome da função, comando ou tipo
+Choose a function cue	Elegir un comando de función	Escolher um comando de função
+Choose explicitly…	Elige un comando…	Escolha um comando…
+learned snapshot	versión aprendida guardada	versão aprendida salva
+current guide	guía actual	guia atual
+No eligible cues match. Try a function name or activation wording.	No hay comandos que coincidan. Prueba con el nombre de una función o el texto de activación.	Nenhum comando corresponde à busca. Tente o nome de uma função ou o texto de ativação.
+Some learned snapshots have no supported activation command. No replacement cue has been substituted.	Algunas versiones aprendidas no tienen un comando de activación compatible. No se ha sustituido ninguno.	Algumas versões aprendidas não têm um comando de ativação compatível. Nenhum comando foi substituído.
+Private backups include your cue text. Backups containing Human Plus cues need this version of the site or newer (schema 5).	Las copias de seguridad privadas incluyen el texto de tus comandos. Las que contienen comandos de Human Plus requieren esta versión del sitio o una posterior (esquema 5).	Os backups privados incluem o texto dos seus comandos. Backups com comandos do Human Plus precisam desta versão do site ou de uma versão mais nova (esquema 5).
+Reload saved routine	Volver a cargar la rutina guardada	Recarregar rotina salva
+Discard unfinished custom cue text and reload the saved routine?	¿Descartar el texto sin terminar y volver a cargar la rutina guardada?	Descartar o texto inacabado e recarregar a rotina salva?
+Routine changed in another tab. Your input is kept here, but no action was saved. Reload the saved routine before making changes.	La rutina cambió en otra pestaña. Tu texto sigue aquí, pero no se guardó ninguna acción. Vuelve a cargar la rutina guardada antes de hacer cambios.	A rotina mudou em outra aba. Seu texto continua aqui, mas nenhuma ação foi salva. Recarregue a rotina salva antes de fazer alterações.
+Not saved. 	No se guardó. 	Não foi salvo. 
+Not saved in this browser. A page-only copy is available; keep or export it before leaving. Your input has been kept. 	No se guardó en este navegador. La copia solo está disponible en esta página. Consérvala o expórtala antes de salir. Se ha conservado tu texto. 	Não foi salvo neste navegador. A cópia só está disponível nesta página. Guarde-a ou exporte-a antes de sair. Seu texto foi preservado. 
+Unavailable command — retained until you remove it	Comando no disponible: se conserva hasta que lo elimines	Comando indisponível: permanece salvo até você removê-lo
+Edit custom cue	Editar comando personalizado	Editar comando personalizado
+Move up	Subir	Mover para cima
+Move down	Bajar	Mover para baixo
+Remove	Eliminar	Remover
+Remove this cue from your saved routine?	¿Eliminar este comando de tu rutina guardada?	Remover este comando da sua rotina salva?
+Cue removed and saved.	Comando eliminado. Se guardó la rutina.	Comando removido. A rotina foi salva.
+Add selected cue	Añadir comando seleccionado	Adicionar comando selecionado
+Choose a function cue first.	Elige primero un comando de función.	Escolha primeiro um comando de função.
+That guide command is already in your routine.	El comando de esa guía ya está en tu rutina.	Esse comando do guia já faz parte da sua rotina.
+The routine limit is 50 cues.	El límite de la rutina es de 50 comandos.	O limite da rotina é de 50 comandos.
+Cue added and saved. Choose another cue.	Comando añadido y guardado. Puedes elegir otro.	Comando adicionado e salvo. Você pode escolher outro.
+Add custom cue	Añadir comando personalizado	Adicionar comando personalizado
+Custom cue	Comando personalizado	Comando personalizado
+Discard unfinished custom cue text?	¿Descartar el texto sin terminar del comando personalizado?	Descartar o texto inacabado do comando personalizado?
+Apply custom edit	Guardar cambio del comando	Salvar alteração do comando
+This cue was removed. Your unfinished text is still here; cancel this edit before adding a new cue.	Este comando se eliminó. El texto sin terminar sigue aquí; cancela la edición antes de añadir otro comando.	Este comando foi removido. O texto inacabado continua aqui. Cancele a edição antes de adicionar outro comando.
+Enter a custom cue first.	Escribe primero un comando personalizado.	Digite primeiro um comando personalizado.
+Custom edit saved.	Cambio del comando guardado.	A alteração do comando foi salva.
+Custom cue added and saved.	Comando personalizado añadido y guardado.	Comando personalizado adicionado e salvo.
+Cancel custom edit	Cancelar edición	Cancelar alteração
+Done	Listo	Concluir
+Archive command corroborated	Comando corroborado en el archivo	Comando confirmado no acervo
+Project-recorded	Registrado por el proyecto	Registrado pelo projeto
+Cancel	Cancelación	Cancelamento
+Close	Cierre	Fechamento
+Historical function / mode	Función o modo histórico	Função ou modo histórico
+Retrieval	Recuperación	Recuperação
+Short Fix release	Liberación de Short Fix	Liberação de Short Fix
+Standalone release	Liberación independiente	Liberação independente
+mode	modo	modo
+activation	activación	ativação
+Saved morning routine is unreadable; it has not been overwritten.	No se puede leer la rutina guardada; no se ha sobrescrito.	Não é possível ler a rotina salva. Ela não foi sobrescrita.
+Saved local data changed. Reopen the routine or preview the backup again.	Los datos locales cambiaron. Vuelve a abrir la rutina o vuelve a revisar la copia de seguridad.	Os dados locais mudaram. Reabra a rotina ou confira o backup novamente.
+Saved local data changed. Reopen the routine before saving.	Los datos locales cambiaron. Vuelve a abrir la rutina antes de guardar.	Os dados locais mudaram. Reabra a rotina antes de salvar.
+Morning routine changed in another tab. Reopen it before saving.	La rutina de la mañana cambió en otra pestaña. Vuelve a abrirla antes de guardar.	A rotina da manhã mudou em outra aba. Reabra a rotina antes de salvar.
+Morning routine exceeds 2 MiB.	La rutina de la mañana supera los 2 MiB.	A rotina da manhã excede 2 MiB.
+Unsupported or corrupt morning routine. Existing cues have not been replaced.	La rutina de la mañana no es compatible o está dañada. Los comandos guardados no se han sustituido.	A rotina da manhã não é compatível ou está corrompida. Os comandos salvos não foram substituídos.
+Changes are only in memory and will be lost when you leave this page. Browser storage is unavailable; saved data in other tabs may differ.	Los cambios están solo en memoria y se perderán al salir de esta página. El almacenamiento del navegador no está disponible; puede haber datos distintos en otras pestañas.	As alterações estão apenas na memória e serão perdidas ao sair desta página. O armazenamento do navegador está indisponível; outras abas podem ter dados diferentes.
+Stored learned settings are unsupported or corrupt. They have not been overwritten. Export any readable records before deliberately resetting.	Los ajustes de aprendizaje guardados no son compatibles o están dañados. No se han sobrescrito. Exporta los registros legibles antes de restablecerlos.	As configurações de aprendizado salvas não são compatíveis ou estão corrompidas. Elas não foram sobrescritas. Exporte os registros legíveis antes de redefini-las.
+Some stored records are corrupt or unsupported and were not loaded or deleted. Export readable records before resetting.	Algunos registros guardados están dañados o no son compatibles. No se cargaron ni se eliminaron. Exporta los registros legibles antes de restablecerlos.	Alguns registros salvos estão corrompidos ou são incompatíveis. Não foram carregados nem excluídos. Exporte os registros legíveis antes de redefini-los.
+Too many stored records; only the first 500 were loaded. Export before resetting.	Hay demasiados registros guardados: solo se cargaron los primeros 500. Exporta los registros antes de restablecerlos.	Há registros salvos demais: só os primeiros 500 foram carregados. Exporte os registros antes de redefini-los.
+Some personal flags are corrupt or unsupported and were not loaded or deleted.	Algunas marcas personales están dañadas o no son compatibles. No se cargaron ni se eliminaron.	Algumas marcações pessoais estão corrompidas ou são incompatíveis. Não foram carregadas nem excluídas.
+Saved morning routine is corrupt or unsupported. It has not been overwritten. Export other readable data before deliberately resetting.	La rutina de la mañana guardada está dañada o no es compatible. No se ha sobrescrito. Exporta los demás datos legibles antes de restablecerla.	A rotina da manhã salva está corrompida ou é incompatível. Ela não foi sobrescrita. Exporte os outros dados legíveis antes de redefinir a rotina.
+Add custom cue now	Añadir y guardar comando personalizado	Adicionar e salvar comando personalizado
