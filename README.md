@@ -98,11 +98,14 @@ script as both on-page text and a TXT download. English audio identity and
 timed transcript companions are unchanged. Browse uses Portuguese titles, commands, and category labels from the pinned
 locale data, while release recordings retain their exact English identity and
 links. Core guide recording controls and transcript labels are localized without
-changing any audio ID, file URL, edition or subtitle language. The exact 783-ID affirmation
+changing any audio ID, file URL, edition or subtitle language. Guide editorial
+coverage includes 212 use examples, 34 relationships, 72 command scopes,
+59 lifecycle summaries, 73 lifecycle descriptions and 13 site-specific
+editorial passages, preserving the original linked sources. The exact 783-ID affirmation
 display overlay preserves the canonical storage model and existing favorites.
 
 This is neither a public language switch nor full site localization: the
-remaining non-Learn pages, guide narrative/editorial supplements, and some
-secondary dynamic controls are not yet localized. Those routes still lead to their real
+remaining non-Learn pages and some secondary dynamic controls are not yet
+localized. Those routes still lead to their real
 English equivalents where present. Do not deploy the output or register the
 locale from this receipt alone.

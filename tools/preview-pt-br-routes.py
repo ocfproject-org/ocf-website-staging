@@ -18,6 +18,7 @@ from lxml import etree, html
 
 from site_chrome import dictionary, project_chrome
 import pt_br_browse
+from pt_br_guide_supplements import Supplements
 
 TOOLS = Path(__file__).resolve().parent
 LOCALE = "pt-BR"
@@ -142,7 +143,7 @@ def shell(doc, route, routes, *, rebasing, practice=False):
     return doc
 
 
-def render_guide(source, en, localized, route, transcript, routes, out):
+def render_guide(source, en, localized, route, transcript, routes, out, supplements):
     item, filename = localized
     fid = item["function_id"]
     original = document(source)
@@ -195,6 +196,7 @@ def render_guide(source, en, localized, route, transcript, routes, out):
                 previous = value
         else:
             etree.SubElement(block, "p", attrib={"class": "not-specified"}).text = "Não há passos de ativação publicados para este comando."
+    supplements.apply(doc, item)
     pt_br_browse.project_recordings(doc)
     pt_br_browse.use_runtime(doc, PREFIX)
     if recording_identity(doc) != official:
@@ -394,13 +396,14 @@ def build(english, core, audio, receipt, out):
         pt_br_browse.use_runtime(browse, PREFIX, browse=True)
         (local / "functions").mkdir()
         (local / "functions/index.html").write_bytes(encode(browse))
+        supplements = Supplements(rows)
         events = set()
         total = 0
         for fid, transcript in transcripts.items():
             route = f"functions/{fid}/"
             page = local / route / "index.html"
             page.parent.mkdir(parents=True)
-            page.write_bytes(render_guide((english / route / "index.html").read_bytes(), rows["en-US"][fid], rows[LOCALE][fid], route, transcript, routes, rendered))
+            page.write_bytes(render_guide((english / route / "index.html").read_bytes(), rows["en-US"][fid], rows[LOCALE][fid], route, transcript, routes, rendered, supplements))
             events.update(e["key"] for e in transcript["events"])
             total += len(transcript["events"])
         if (total, len(events)) != (2556, 235):
@@ -410,7 +413,7 @@ def build(english, core, audio, receipt, out):
         report = {"site": "private route composition", "publicActivation": False,
                   "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
                   "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
-                  "script_events": total, "script_keys": len(events), "learn": learn}
+                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt()}
         (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rendered.rename(out)
     return report
