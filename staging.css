@@ -1,3 +1,4 @@
 #ocf-staging-language { padding: .6rem 1rem; text-align: center; background-color: #172033; color: #fff; }
 #ocf-staging-language a { color: #bde1ff; text-decoration: underline; margin-inline: .2rem; }
 #ocf-staging-language a[aria-current="page"] { font-weight: bold; text-decoration-thickness: .13em; }
+#ocf-staging-language .theme-toggle { display: inline-block; position: static; margin-inline-start: .5rem; padding: .2rem .45rem; color: #fff; background: #29394f; border: 1px solid #bde1ff; border-radius: .3rem; }
