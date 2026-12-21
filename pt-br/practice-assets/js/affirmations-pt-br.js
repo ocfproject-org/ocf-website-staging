@@ -6,6 +6,15 @@
   // Presentation only: the canonical model still owns validation and storage.
   const pack=window.ocfStagedPtBrAffirmations;
   let displayLines=data.lines;
+  let categories=data.categories;
+  if (pack!==undefined) {
+    const keys=Object.keys(data.categories);
+    if (!pack.categories || Object.keys(pack.categories).length!==keys.length ||
+        keys.some(key=>!Object.hasOwn(pack.categories,key) ||
+          typeof pack.categories[key]!=='string' || !pack.categories[key].trim()))
+      throw Error('Invalid affirmation category display labels.');
+    categories=pack.categories;
+  }
   if(pack!==undefined){
     if(document.documentElement.lang!=='pt-BR' || pack.locale!=='pt-BR' ||
        pack.status!=='draft-not-enabled' || !Array.isArray(pack.lines) ||
@@ -30,14 +39,20 @@
     const list=root.querySelector('[data-affirmation-list]'), status=root.querySelector('[data-affirmation-status]'), count=root.querySelector('[data-affirmation-count]');
     count.setAttribute('role','status');count.tabIndex=-1;
     const PAGE=50;let visible=PAGE;
-    const more=button('Show 50 more lines',list.parentElement,()=>{const before=visible;visible+=PAGE;render();const next=list.children[before]?.querySelector('.affirmation-text');if(next){next.tabIndex=-1;next.focus({preventScroll:true});}else status.focus();});more.hidden=true;list.after(more);
+    const more=button('Mostrar mais 50 afirmações',list.parentElement,()=>{const before=visible;visible+=PAGE;render();const next=list.children[before]?.querySelector('.affirmation-text');if(next){next.tabIndex=-1;next.focus({preventScroll:true});}else status.focus();});more.hidden=true;list.after(more);
     const search=root.querySelector('[data-affirmation-search]'), category=root.querySelector('[data-affirmation-category]');
     let collection=null, collectionHelp=null;
     if(!morning && data.lines.some(item=>item.archived)){
       const label=node('label','Coleção',category.parentElement.parentElement);collection=node('select',undefined,label);collection.setAttribute('aria-label','Coleção');
-      for(const [value,text] of [['public','Public library only'],['current','Current library & my lines'],['archive','Archived lines / original starters'],['custom','My own lines'],['all','All, including archive']])node('option',text,collection).value=value;
-      collectionHelp=node('p','Original starters remain available here and in saved favorites.',root.querySelector('[data-affirmation-controls]'));collectionHelp.className='affirmation-help';collectionHelp.hidden=true;
+      for(const [value,text] of [['public','Só a biblioteca pública'],['current','Biblioteca atual e minhas afirmações'],['archive','Afirmações arquivadas e iniciais'],['custom','Minhas afirmações'],['all','Todas, inclusive as arquivadas']])node('option',text,collection).value=value;
+      collectionHelp=node('p','As afirmações iniciais continuam disponíveis aqui e nos seus favoritos.',root.querySelector('[data-affirmation-controls]'));collectionHelp.className='affirmation-help';collectionHelp.hidden=true;
     }
+    // The URL may select an existing public category ID only. Never write
+    // private search text, lines, favorites or draft state to a URL.
+    const categoryFromUrl=()=>{
+      const slug=new URLSearchParams(location.search).get('category');
+      if(category) category.value=slug && Object.hasOwn(data.categories,slug) ? slug : '';
+    };
     const add=root.querySelector('[data-affirmation-add]');
     let managing=false;
     if(morning){
@@ -48,11 +63,12 @@
 
     const dialog=node('dialog',undefined,document.body);dialog.className='affirmation-dialog';dialog.setAttribute('aria-labelledby','affirmation-editor-title');
     const form=node('form',undefined,dialog), title=node('h2','Adicionar minha afirmação',form);title.id='affirmation-editor-title';
-    const label=node('label','My affirmation (up to 500 characters)',form), text=node('textarea',undefined,label);text.maxLength=500;text.required=true;
+    const label=node('label','Minha afirmação (até 500 caracteres)',form), text=node('textarea',undefined,label);text.maxLength=500;text.required=true;
     const catLabel=node('label','Categoria',form), cat=node('select',undefined,catLabel);cat.setAttribute('aria-label','Categoria');
-    for(const [id,label] of Object.entries(data.categories)){node('option',label,cat).value=id;if(category)node('option',label,category).value=id;}
-    const favoriteLabel=node('label',undefined,form);favoriteLabel.className='affirmation-check';const favorite=node('input',undefined,favoriteLabel);favorite.type='checkbox';node('span','Save straight to My Morning',favoriteLabel);
-    node('p','Only saved in this browser. Private backups can contain this personal text. You choose whether to include a line in My Morning.',form);
+    for(const [id,label] of Object.entries(categories)){node('option',label,cat).value=id;if(category)node('option',label,category).value=id;}
+    categoryFromUrl();
+    const favoriteLabel=node('label',undefined,form);favoriteLabel.className='affirmation-check';const favorite=node('input',undefined,favoriteLabel);favorite.type='checkbox';node('span','Salvar diretamente em Minha manhã',favoriteLabel);
+    node('p','Fica salva apenas neste navegador. Backups privados podem incluir este texto pessoal. Você decide se quer adicioná-lo a Minha manhã.',form);
     const editorStatus=node('p','',form);editorStatus.setAttribute('role','status');
     const actions=node('div',undefined,form);actions.className='affirmation-actions';
     let original=null, epoch=null, opener=null, originalFavorite=false;
@@ -60,7 +76,7 @@
     button('Cancelar',actions,close);const save=node('button','Salvar afirmação',actions);save.type='submit';
     function edit(item,trigger){
       original=item?{...item}:null;epoch=store.affirmationConfig()?.epoch??null;opener=trigger;
-      title.textContent=item?'Edit my line':'Adicionar minha afirmação';text.value=item?.text||'';cat.value=item?.category||Object.keys(data.categories)[0];
+      title.textContent=item?'Editar minha afirmação':'Adicionar minha afirmação';text.value=item?.text||'';cat.value=item?.category||Object.keys(data.categories)[0];
       favorite.checked=item?store.readAffirmations().favorites.includes(item.id):morning;originalFavorite=favorite.checked;editorStatus.textContent='Nothing changes until you save.';
       dialog.showModal();text.focus();
     }
@@ -74,11 +90,11 @@
       try {
         const item={id:original?.id||`custom:${crypto.randomUUID()}`,text:text.value.trim(),category:cat.value};
         model.line(item);
-        if((store.affirmationConfig()?.epoch??null)!==epoch)throw Error('Saved local data changed in another tab. Reopen the editor before saving.');
+        if((store.affirmationConfig()?.epoch??null)!==epoch)throw Error('Os dados locais mudaram em outra aba. Abra o editor novamente antes de salvar.');
         if(!epoch)epoch=store.enableAffirmations().epoch;
         store.saveCustom(item,original,epoch);if(!original||favorite.checked!==originalFavorite)store.favoriteAffirmation(item.id,favorite.checked,epoch);
         if(collection&&!original)collection.value='custom';
-        close();say(store.storage?'Your line is saved. '+(store.readAffirmations().favorites.includes(item.id)?'It is in My Morning.':'It is in your library.'):'Your line is available on this page only; it was not saved in this browser.');render();refreshPrivate();
+        close();say(store.storage?'Sua afirmação foi salva. '+(store.readAffirmations().favorites.includes(item.id)?'Ela está em Minha manhã.':'Ela está na sua biblioteca.'):'Sua afirmação só está disponível nesta página; ela não foi salva neste navegador.');render();refreshPrivate();
       }catch(error){editorStatus.textContent=error.message+' '+store.warning;}
     });
     function render(){
@@ -89,37 +105,37 @@
       const favoriteIds=new Set(current.favorites);
       const query=(search?.value||'').trim().toLocaleLowerCase();
       const candidates=morning?[...displayLines,...current.custom]:[...current.custom,...displayLines];
-      const items=candidates.filter(item=>(!morning||favoriteIds.has(item.id))&&(!collection||collection.value==='all'||(collection.value==='current'&&!item.archived)||(collection.value==='public'&&!item.archived&&!model.customId(item.id))||(collection.value==='archive'&&item.archived)||(collection.value==='custom'&&model.customId(item.id)))&&(!category?.value||item.category===category.value)&&(!query||`${item.text} ${data.categories[item.category]} ${item.subtopic||''}`.toLocaleLowerCase().includes(query)));
-      count.textContent=morning?`${items.length} ${items.length===1?'afirmação salva':'afirmações salvas'} neste dispositivo`:`${items.length} matching lines`;
+      const items=candidates.filter(item=>(!morning||favoriteIds.has(item.id))&&(!collection||collection.value==='all'||(collection.value==='current'&&!item.archived)||(collection.value==='public'&&!item.archived&&!model.customId(item.id))||(collection.value==='archive'&&item.archived)||(collection.value==='custom'&&model.customId(item.id)))&&(!category?.value||item.category===category.value)&&(!query||`${item.text} ${categories[item.category]} ${item.subtopic||''}`.toLocaleLowerCase().includes(query)));
+      count.textContent=morning?`${items.length} ${items.length===1?'afirmação salva':'afirmações salvas'} neste dispositivo`:`${items.length} ${items.length===1?'afirmação encontrada':'afirmações encontradas'}`;
       if(!items.length)node('li',morning?'Your morning affirmation list is empty. Choose hearts in the library or add a line of your own.':'Nenhuma afirmação encontrada. Tente outra palavra ou limpe os filtros.',list);
       more.hidden=items.length<=visible;
-      if(!more.hidden)more.textContent=`Show ${Math.min(PAGE,items.length-visible)} more lines`;
-      if(items.length>visible)count.textContent+=` · Showing ${visible}`;
+      if(!more.hidden)more.textContent=`Mostrar mais ${Math.min(PAGE,items.length-visible)} afirmações`;
+      if(items.length>visible)count.textContent+=` · Mostrando ${visible}`;
       items.slice(0,visible).forEach(item=>{
         if(morning&&!managing){const row=node('li',undefined,list);row.className='morning-affirmation';node('p',item.text,row).className='affirmation-text';return;}
         const card=node('li',undefined,list);card.className='affirmation-card';card.dataset.affirmationId=item.id;
         node('p',item.text,card).className='affirmation-text';
         const categoryRow=node('p',undefined,card);categoryRow.className='affirmation-category';
-        if(category){const choose=button(data.categories[item.category],categoryRow,()=>{category.value=item.category;visible=PAGE;render();count.focus();});choose.className='affirmation-category-filter';choose.setAttribute('aria-label',`Filter category: ${data.categories[item.category]}`);}
-        else node('span',data.categories[item.category],categoryRow);
-        node('span',`${item.subtopic?' · '+item.subtopic:''}${item.archived?(item.id.startsWith('starter:')?' · Archived starter':' · Archived line'):''}${model.customId(item.id)?' · My own line':''}`,categoryRow);
+        if(category){const choose=button(categories[item.category],categoryRow,()=>{category.value=item.category;visible=PAGE;render();count.focus();});choose.className='affirmation-category-filter';choose.setAttribute('aria-label',`Filtrar por categoria: ${categories[item.category]}`);}
+        else node('span',categories[item.category],categoryRow);
+        node('span',`${item.subtopic?' · '+item.subtopic:''}${item.archived?(item.id.startsWith('starter:')?' · Afirmação inicial arquivada':' · Afirmação arquivada'):''}${model.customId(item.id)?' · Minha afirmação':''}`,categoryRow);
         const actions=node('div',undefined,card);actions.className='affirmation-actions';const on=favoriteIds.has(item.id);
         const heart=button(on?'♥':'♡',actions,()=>{
-          act(()=>{const state=store.readAffirmations();const selected=!state.favorites.includes(item.id);store.chooseAffirmationFavorite(item.id,selected);return store.storage?(selected?'Saved to My Morning in this browser.':'Removed from My Morning.'):(selected?'Selected for this page only; not saved in this browser.':'Removed on this page only; the browser copy may remain.');});
-        });heart.className='affirmation-heart';heart.setAttribute('aria-pressed',String(on));heart.setAttribute('aria-label',`Favorite: ${item.text}`);heart.title=on?'Remover de Minha manhã':'Salvar em Minha manhã';heart.dataset.affirmationId=item.id;heart.dataset.action='favorite';
+          act(()=>{const state=store.readAffirmations();const selected=!state.favorites.includes(item.id);store.chooseAffirmationFavorite(item.id,selected);return store.storage?(selected?'Salva em Minha manhã neste navegador.':'Removida de Minha manhã.'):(selected?'Selecionada só nesta página; não foi salva neste navegador.':'Removida só nesta página; a cópia no navegador pode continuar salva.');});
+        });heart.className='affirmation-heart';heart.setAttribute('aria-pressed',String(on));heart.setAttribute('aria-label',`Favorita: ${item.text}`);heart.title=on?'Remover de Minha manhã':'Salvar em Minha manhã';heart.dataset.affirmationId=item.id;heart.dataset.action='favorite';
         if(model.customId(item.id)){
-          const editButton=button('Editar',actions,()=>edit(item,editButton));editButton.setAttribute('aria-label',`Edit: ${item.text}`);editButton.dataset.affirmationId=item.id;editButton.dataset.action='edit';
-          const remove=button('Remover',actions,()=>act(()=>{const currentEpoch=store.affirmationConfig()?.epoch;if(!confirm('Remove this custom line and its My Morning favorite? Export a private backup first to keep a copy.'))return '';store.removeCustom(item,currentEpoch);return 'Custom line removed.';}));remove.setAttribute('aria-label',`Remove: ${item.text}`);remove.dataset.affirmationId=item.id;remove.dataset.action='remove';
+          const editButton=button('Editar',actions,()=>edit(item,editButton));editButton.setAttribute('aria-label',`Editar: ${item.text}`);editButton.dataset.affirmationId=item.id;editButton.dataset.action='edit';
+          const remove=button('Remover',actions,()=>act(()=>{const currentEpoch=store.affirmationConfig()?.epoch;if(!confirm('Excluir esta afirmação e removê-la dos favoritos de Minha manhã? Exporte antes um backup privado se quiser guardar uma cópia.'))return '';store.removeCustom(item,currentEpoch);return 'Afirmação pessoal removida.';}));remove.setAttribute('aria-label',`Remover: ${item.text}`);remove.dataset.affirmationId=item.id;remove.dataset.action='remove';
         }
       });
       if(focusId&&focused&&!focused.isConnected){const replacement=[...list.querySelectorAll('button')].find(b=>b.dataset.affirmationId===focusId&&b.dataset.action===focusAction);(replacement||status).focus({preventScroll:true});}
-      if(dialog.open&&(store.affirmationConfig()?.epoch??null)!==epoch){close();say('Saved local data changed in another tab. The unsaved editor was closed.');}
+      if(dialog.open&&(store.affirmationConfig()?.epoch??null)!==epoch){close();say('Os dados locais mudaram em outra aba. O editor foi fechado sem salvar.');}
     }
     collection?.addEventListener('change',()=>{visible=PAGE;render();});
     search?.addEventListener('input',()=>{visible=PAGE;render();});category?.addEventListener('change',()=>{visible=PAGE;render();});
     root.querySelector('[data-affirmation-clear]')?.addEventListener('click',()=>{search.value='';category.value='';if(collection)collection.value='public';visible=PAGE;render();search.focus();});
     document.addEventListener('ocf-private-library-change',()=>{render();if(store.warning)say(lastMessage);});
-    window.addEventListener('popstate',()=>{if(dialog.open)close();render();});window.addEventListener('pageshow',()=>{if(dialog.open)close();render();});
+    window.addEventListener('popstate',()=>{if(dialog.open)close();categoryFromUrl();visible=PAGE;render();});window.addEventListener('pageshow',()=>{if(dialog.open)close();render();});
     root.querySelector('[data-affirmation-controls]').hidden=false;render();say('');
   }
   document.addEventListener('ocf-private-library-ready',start);start();
