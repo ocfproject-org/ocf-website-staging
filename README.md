@@ -32,3 +32,21 @@ The browser acceptance in `tools/test-spanish-help.cjs` checks search and
 hash links, localized sharing, saved preparation across languages, and both
 stereo channels. Matching structural counts alone does not prove translated
 content or interaction parity.
+
+### Brazilian Portuguese static shared chrome
+
+The `pt-BR` translations in `tools/locales/pt-BR-site-chrome.tsv` cover
+the shared header/navigation, footer, and static Preferences dialog. Run
+`python tools/site_chrome.py .` and `python tools/test-site-chrome.py`
+to audit the exact shared staging shell. The audit fails on new untranslated
+shell labels and never writes a page, enables a locale, or changes the
+existing English and Spanish outputs. A locale build can call
+`project_chrome` on an isolated locale document and retain the existing DOM
+hooks, links and settings.
+
+This is a build input, not a Portuguese preview or rollout. The localized page
+bodies, dynamic controls, equivalent routes, and browser acceptance must still
+be integrated and checked before adding the locale to the picker. When added,
+Brazilian Portuguese must match the exact `pt-BR` browser tag. This does not
+authorize Portuguese from Portugal as a browser fallback or re-label the
+official English recordings.
