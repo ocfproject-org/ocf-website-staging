@@ -524,7 +524,7 @@
         if (index === currentMatch) mark.setAttribute('aria-current', 'true');
         else mark.removeAttribute('aria-current');
       });
-      if (matchStatus) matchStatus.textContent = matches.length ? `Match ${currentMatch + 1} of ${matches.length}` : (search?.value ? 'No matches' : '');
+      if (matchStatus) matchStatus.textContent = matches.length ? `Coincidencia ${currentMatch + 1} de ${matches.length}` : (search?.value ? 'No hay coincidencias' : '');
       if (previous) previous.disabled = matches.length === 0;
       if (next) next.disabled = matches.length === 0;
       if (navigation) navigation.hidden = !loaded || !search?.value;
@@ -551,10 +551,10 @@
       if (!details.open || loaded || loading) return;
       const path = safeTranscript(pre?.dataset.transcriptSrc, location.href);
       if (!pre || !path) {
-        if (pre) pre.textContent = 'This transcript path is not available.';
+        if (pre) pre.textContent = 'No se puede abrir esta transcripción.';
         if (status) {
           status.hidden = false;
-          status.textContent = 'This transcript link is not available. Use the exact-edition download below.';
+          status.textContent = 'Enlace no disponible. Usa la descarga de esta edición.';
         }
         loaded = true;
         return;
@@ -562,22 +562,24 @@
       loading = true;
       if (status) {
         status.hidden = false;
-        status.textContent = 'Loading the published transcript for this edition…';
+        status.textContent = 'Cargando la transcripción publicada de esta edición…';
       }
       if (retry) retry.hidden = true;
       if (search) search.disabled = true;
-      pre.textContent = 'Loading edition-matched transcript…';
+      pre.textContent = 'Cargando la transcripción de esta edición…';
       try {
         const response = await fetch(path, {credentials: 'omit'});
         if (!response.ok) throw new Error('Transcript unavailable');
         transcriptText = await response.text();
+        if (pre.dataset.transcriptLanguage) pre.lang = pre.dataset.transcriptLanguage;
         if (search) search.disabled = false;
         loaded = true;
         updateMatches();
-        if (status) status.textContent = 'Published transcript loaded.';
+        if (status) status.textContent = 'Se cargó la transcripción publicada.';
       } catch (_) {
-        pre.textContent = 'The published transcript could not be loaded.';
-        if (status) status.textContent = 'Transcript unavailable. Retry, or use the exact-edition text and timed-subtitle links below.';
+        pre.removeAttribute('lang');
+        pre.textContent = 'No se pudo cargar la transcripción publicada.';
+        if (status) status.textContent = 'Transcripción no disponible. Vuelve a intentarlo o usa los enlaces al texto y a los subtítulos de esta edición.';
         if (retry) retry.hidden = false;
       } finally {
         loading = false;
@@ -589,14 +591,15 @@
 
   for (const button of document.querySelectorAll('[data-copy]')) {
     button.addEventListener('click', async () => {
+      const original = button.textContent;
       const value = button.dataset.copy || '';
       try {
         await navigator.clipboard.writeText(value);
-        button.textContent = 'Copied';
+        button.textContent = 'Copiado';
       } catch (_) {
         button.textContent = value;
       }
-      window.setTimeout(() => { button.textContent = 'Copy'; }, 1200);
+      window.setTimeout(() => { button.textContent = original; }, 1200);
     });
   }
 

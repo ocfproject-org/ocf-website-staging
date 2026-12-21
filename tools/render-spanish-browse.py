@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from urllib.parse import urljoin, urlsplit
 from lxml import html, etree
+from guide_recording_ui import localize_guide_recording_controls
 import yaml
 
 PREFIX = "/ocf-website-staging/"
@@ -227,8 +228,7 @@ def render(root, core):
                 block.append(ol)
             else:
                 node=html.Element("p",{"class":"not-specified"});node.text="No hay pasos de activación publicados para este comando.";block.append(node)
-        for node in doc.xpath("//*[@id='listening']/following-sibling::article"):
-            node.set("lang","en")
+        localize_guide_recording_controls(doc)
         write(doc,root/"es"/filename)
 
 if __name__=="__main__":
