@@ -3,5 +3,8 @@
   "locales": {
     "en-US": {"path": "", "name": "English", "browserBases": ["en"], "label": "Language", "automatic": "Browser default", "apply": "Apply"},
     "es": {"path": "es", "name": "Español", "browserBases": ["es"], "label": "Idioma", "automatic": "Idioma del navegador", "apply": "Aplicar"}
+  },
+  "privateLocales": {
+    "pt-BR": {"path": "pt-br", "name": "Português (Brasil)", "browserBases": [], "label": "Idioma", "automatic": "Idioma do navegador", "apply": "Aplicar"}
   }
 }
