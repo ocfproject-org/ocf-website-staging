@@ -1,0 +1,71 @@
+On this page	Nesta página
+Private library actions	Ações da biblioteca privada
+Android	Android
+Download directly from GitHub	Baixe diretamente do GitHub
+Closed Alpha on Google Play	Alfa fechado no Google Play
+Linux	Linux
+Windows	Windows
+macOS	macOS
+iPhone and iPad	iPhone e iPad
+Keep your data when updating	Preserve seus dados ao atualizar
+Source code and contributions	Código-fonte e contribuições
+Install OCF apps	Instale os aplicativos do OCF
+Choose your platform below. These are preview builds for testing. Direct downloads come from GitHub and don’t require joining the Google Play test.	Escolha sua plataforma abaixo. Estas são versões de prévia para testes. Os downloads diretos são do GitHub e não exigem participação no teste do Google Play.
+Browse all GitHub releases	Veja todas as versões no GitHub
+for newer builds and release notes. Want no install? Use the	para conferir versões mais recentes e notas de lançamento. Prefere não instalar nada? Use a
+OCF listening library	biblioteca de áudio do OCF
+in your browser.	no navegador.
+Download the signed Android APK	Baixe o APK assinado para Android
+— Alpha.238, Android 7 or later, ARM64. Check the	— Alpha.238, Android 7 ou posterior, ARM64. Confira a
+SHA-256 checksum	soma de verificação SHA-256
+before opening the APK. Android may ask you to allow installs from the browser or file manager that opened it. If you already use OCF Preview, install the update over it. Don’t uninstall first.	antes de abrir o APK. O Android pode pedir autorização para instalar pelo navegador ou gerenciador de arquivos que abriu o APK. Se você já usa o OCF Preview, instale a atualização sobre a versão existente. Não desinstale o aplicativo antes.
+This installs	Isso instala o
+OCF Preview	OCF Preview
+separately from the Google Play Closed Alpha. It updates a compatible existing Preview install, not the Play app.	separadamente do alfa fechado do Google Play. O APK atualiza uma instalação compatível do Preview, não o aplicativo do Google Play.
+The Android Preview above includes	A prévia para Android acima inclui o
+Eyes Open	Eyes Open
+, an optional visualizer for audio playing in OCF. Open it with the	, um visualizador opcional para o áudio reproduzido no OCF. Para abri-lo, toque em
+Visualizer	Visualizador
+button in	na tela
+Now Playing	Em reprodução
+. The first use downloads the preset pack; after that, the cached presets work offline.	. No primeiro uso, o pacote de predefinições é baixado. Depois, as predefinições salvas funcionam sem internet.
+Closed Alpha on Google Play.	Alfa fechado no Google Play.
+This is a tester release, not a public production listing.	Esta versão é para teste e não está disponível ao público na loja.
+Join the OCF Android Testers group	Entre no grupo de testadores do OCF para Android
+with the Google account you use in the Play Store.	com a conta Google que você usa na Play Store.
+With that same account,	Com essa mesma conta,
+opt into the Closed Alpha on Google Play	participe do alfa fechado no Google Play
+.	.
+Follow Google Play's install link after opting in. If Play says the app isn't available, confirm the account and group membership, then try again after Play has registered access.	Depois de entrar no teste, siga o link de instalação do Google Play. Se o aplicativo aparecer como indisponível, confirme a conta e sua participação no grupo. Tente novamente quando o Google Play reconhecer seu acesso.
+Read the	Leia a
+Android app privacy policy	política de privacidade do aplicativo para Android
+. An F-Droid listing is not available yet.	. O aplicativo ainda não está disponível no F-Droid.
+Download the Linux DEB	Baixe o pacote DEB para Linux
+— Alpha.238, Ubuntu or Pop!_OS 24.04, x86-64. Check the	— Alpha.238, Ubuntu ou Pop!_OS 24.04, x86-64. Confira a
+. Open the package using your software installer, or run	. Abra o pacote com seu instalador de programas ou execute o comando
+from the download folder. Install the update over your existing copy; don’t uninstall it first.	na pasta de downloads. Instale a atualização sobre a versão existente, sem desinstalá-la antes.
+The Linux Preview above includes	A prévia para Linux acima inclui o
+, an optional visualizer. Open it with the	, um visualizador opcional. Para abri-lo, selecione
+. You can keep listening without it. If you choose to start visuals, first use needs an internet connection to download the preset pack; later opens use the offline cache. Some Original MilkDrop presets flash rapidly.	. Você pode continuar ouvindo sem ele. Se usar o visualizador, será necessário ter internet na primeira vez para baixar o pacote de predefinições. Depois, elas ficam disponíveis sem internet. Algumas predefinições Original MilkDrop piscam rapidamente.
+Download the Windows portable ZIP	Baixe o ZIP portátil para Windows
+— Alpha.238, Windows 11, x64. Check the	— Alpha.238, Windows 11, x64. Confira a
+. Extract the entire ZIP to a new folder, then open	. Extraia todo o ZIP para uma nova pasta e abra o arquivo
+from that folder. Keep the old copy and your app data until you’ve checked the update. The Windows download does not include Eyes Open. There’s no Microsoft Store listing yet.	nessa pasta. Guarde a versão anterior e os dados do aplicativo até verificar se a atualização funciona. A versão para Windows não inclui o Eyes Open e ainda não está disponível na Microsoft Store.
+No public macOS installer yet. macOS builds are in development; a signed and notarized download and a Mac App Store listing are not available.	Ainda não há instalador público para macOS. As versões para macOS estão em desenvolvimento. Não há um download assinado e notarizado nem uma versão na Mac App Store.
+Check GitHub releases	Confira as versões no GitHub
+for future packages.	para encontrar os próximos pacotes.
+Download the iPhone and iPad IPA	Baixe o IPA para iPhone e iPad
+— Alpha.238, iOS or iPadOS 15 or later, ARM64. This preview is for people comfortable signing with their own Apple development identity and using separate install tools. Read the	— Alpha.238, iOS ou iPadOS 15 ou posterior, ARM64. Esta prévia é para quem sabe assinar com a própria identidade de desenvolvedor da Apple e usar uma ferramenta externa para instalar o aplicativo. Leia as
+personal-signing and install instructions	instruções de assinatura pessoal e instalação
+and check the	e confira a
+If you use SideStore with a free Apple account, refresh the app before its seven-day signing period expires. SideStore counts toward the limit of three active sideloaded apps.	Se você usar o SideStore com uma conta Apple gratuita, renove a assinatura antes do fim do prazo de sete dias. O SideStore ocupa uma das três vagas para aplicativos ativos instalados por fora da App Store.
+This is a playback preview. Local audio import, recording, and the Visualizer are not available. There’s no one-tap install in Safari. This is a device build, not a Simulator package, and it isn’t offered through TestFlight or the App Store. Installation on a physical Apple device hasn’t been verified.	Esta prévia é para reprodução de áudio. A importação de arquivos locais, a gravação e o Visualizador não estão disponíveis. Não há instalação com um toque pelo Safari. Esta versão foi feita para aparelhos reais, não para o Simulador, e não está disponível no TestFlight nem na App Store. A instalação em um aparelho Apple físico ainda não foi verificada.
+Updating an existing iPhone or iPad copy:	Para atualizar uma instalação no iPhone ou iPad:
+Use the same Apple account, signing tool, and app identity. There’s no portable OCF backup on iPhone or iPad. If your signing tool can’t update the existing app in place, stop rather than uninstalling it.	Use a mesma conta Apple, ferramenta de assinatura e identidade do aplicativo. Não há backup portátil do OCF no iPhone ou iPad. Se a ferramenta não conseguir atualizar o aplicativo sem removê-lo, pare e não o desinstale.
+On Android, Linux, and Windows, back up your recordings, sessions, and settings in	No Android, Linux e Windows, faça backup das suas gravações, sessões e configurações em
+Settings → App backup and restore	Configurações → Backup e restauração do aplicativo
+before changing channels or signing identities. Keep the backup and your existing copy until you’ve opened the new copy and checked your data. Don’t uninstall first.	antes de mudar de canal ou de identidade de assinatura. Guarde o backup e a versão atual até abrir a nova versão e conferir seus dados. Não desinstale o aplicativo antes.
+Browse the OCF app source	Consulte o código-fonte do aplicativo OCF
+or	ou
+get involved	participe do projeto
+to see the source repositories, report an issue, or contribute.	para ver os repositórios, relatar um problema ou contribuir.

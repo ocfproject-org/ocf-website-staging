@@ -7,7 +7,7 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,68);
+assert.equal(Object.keys(receipt.routes).length,70);
 assert.equal(receipt.publicActivation,false);
 assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
   lifecycle_summaries:59,lifecycle_scopes:73,editorial:13});
@@ -99,6 +99,24 @@ const server = http.createServer((req, res) => {
       assert.match(await rebal.innerText(),/Ative a esfera de energia/);
       assert.match(await rebal.innerText(),/Ative o recolhimento da esfera de energia/);
       assert.doesNotMatch(await rebal.innerText(),/Plus Inflate/);
+      await page.goto(root+'start/');
+      const markButtons=page.locator('main [data-preparation-mark]');
+      const originalMarks=await markButtons.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-preparation-mark')));
+      assert.ok(originalMarks.includes('external') && originalMarks.includes('ocf'));
+      await page.goto(root+'pt-br/start/');
+      assert.equal(await page.locator('h1').textContent(),'Comece aqui');
+      assert.deepEqual(await markButtons.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-preparation-mark'))),originalMarks);
+      assert.ok((await page.locator('main [data-preparation-mark="external"]').first().textContent()).includes('Human Plus'));
+      assert.ok((await page.locator('main a[href$="/functions/OCF-FND-004/"]').first().getAttribute('href')).includes('/pt-br/'));
+      await page.goto(root+'native-apps/');
+      const checksummed = page.locator('main a[href*="github.com/"][href*="releases/download/"]');
+      const originalDownloads = await checksummed.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+      assert.ok(originalDownloads.length>=8);
+      await page.goto(root+'pt-br/native-apps/');
+      assert.equal(await page.locator('h1').textContent(),'Instale os aplicativos do OCF');
+      assert.deepEqual(await checksummed.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),originalDownloads);
+      assert.ok((await page.locator('main').innerText()).includes('Não desinstale'));
+      assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth+1));
       await page.goto(root+'pt-br/affirmations/');
       assert.equal(await page.locator('h1').innerText(),'Afirmações');
       const pack=await page.evaluate(()=>window.ocfStagedPtBrAffirmations);
@@ -166,7 +184,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 68 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 70 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();
