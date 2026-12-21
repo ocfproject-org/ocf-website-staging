@@ -7,8 +7,9 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,71);
+assert.equal(Object.keys(receipt.routes).length,73);
 assert.equal(receipt.publicActivation,false);
+assert.deepEqual(receipt.chains,{chains:17,steps:69,cue_occurrences:70,staging_links_and_fragments:285});
 assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
   lifecycle_summaries:59,lifecycle_scopes:73,editorial:13});
 const prefix = '/ocf-website-staging/';
@@ -128,6 +129,33 @@ const server = http.createServer((req, res) => {
       assert.equal(await originals.count(),32);
       assert.equal(await originals.first().innerText(),'See-Be');
       assert.equal(await originals.first().getAttribute('lang'),'en-US');
+      const citationSelector='main a[href^="https://"]';
+      const chainCitations=()=>page.locator(citationSelector).evaluateAll(items=>items.map(a=>[a.getAttribute('href'),a.textContent]));
+      await page.goto(root+'function-chains/');
+      const originalCitations=await chainCitations();
+      assert.ok(originalCitations.length>0);
+      await page.goto(root+'pt-br/practice-chains/?source=legacy#weight-management');
+      await page.waitForURL(root+'pt-br/function-chains/?source=legacy#weight-management');
+      assert.equal(await page.locator('h1').innerText(),'Sequências de funções');
+      assert.equal(await page.locator('[data-chain-card]').count(),17);
+      assert.equal(await page.locator('.chain-original > ol > li').count(),69);
+      assert.equal(await page.locator('.chain-original .chain-spoken-cue').count(),70);
+      assert.deepEqual(await chainCitations(),originalCitations);
+      await page.locator('#chain-search').fill('menor retencao');
+      assert.equal(await page.locator('[data-chain-card]:visible').count(),1);
+      assert.match(await page.locator('#chain-count').innerText(),/1 de 17 sequências/);
+      const weight=page.locator('[data-chain-card]:visible');
+      assert.match(await weight.innerText(),/quando necessário.*\(opcional\)/s);
+      await page.locator('#chain-goal').selectOption({label:'Descanso'});
+      assert.equal(await page.locator('[data-chain-card]:visible').count(),0);
+      await page.locator('#chain-clear').click();
+      assert.equal(await page.locator('[data-chain-card]:visible').count(),17);
+      const weightBlock=page.locator('.chain-original').filter({has:page.locator('#weight-management')});
+      const chainFirst=weightBlock.locator('ol > li').first();
+      assert.match(await chainFirst.innerText(),/Nutricia\s+\(Ative o modo de menor retenção\)/);
+      assert.doesNotMatch(await chainFirst.innerText(),/maior aproveitamento|Plus Food More/);
+      assert.ok(await page.locator('a[href*="/pt-br/functions/OCF-BOD-010/#listening"]').count()>0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       await page.goto(root+'pt-br/affirmations/');
       assert.equal(await page.locator('h1').innerText(),'Afirmações');
       const pack=await page.evaluate(()=>window.ocfStagedPtBrAffirmations);
@@ -185,7 +213,7 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator('[data-learn-entry]').count(),50);
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples, canonical Energy Ball cues, and Quick Reference search/links');
+      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples, canonical Energy Ball cues, Quick Reference, and Function Chains search/compatibility links');
     }
     const request=await browser.newContext();
     for(const route of Object.values(receipt.routes)){
@@ -195,7 +223,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 71 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 73 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();
