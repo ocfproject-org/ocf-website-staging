@@ -1,0 +1,67 @@
+Website changelog	Registro de cambios del sitio
+Recent changes to the OCF website, newest first. For changes to the recordings themselves, see the	Cambios recientes en el sitio de OCF, empezando por el más nuevo. Para conocer los cambios de las grabaciones, consulta
+published audio release notes	las notas de las ediciones de audio publicadas
+December 20, 2026: Updated direct app downloads	20 de diciembre de 2026: actualización de las descargas directas
+now links to Alpha.238 for Android, Linux, Windows, and personal-signing iPhone and iPad previews. Android install steps are on the page. Google Play Closed Alpha access is unchanged.	ahora enlaza a Alpha.238 para Android, Linux, Windows y las versiones preliminares de iPhone y iPad que requieren firma personal. La página incluye los pasos de instalación en Android. El acceso a la alfa cerrada de Google Play no cambia.
+December 17, 2026: New health affirmations	17 de diciembre de 2026: nuevas afirmaciones sobre la salud
+adds three lines about health, digestion, and immune defenses in	incorpora tres afirmaciones sobre la salud, la digestión y las defensas inmunitarias en
+Self-kindness & body respect	Amabilidad contigo y respeto al cuerpo
+December 17, 2026: New affirmation	17 de diciembre de 2026: una nueva afirmación
+has a new line in	incluye una nueva afirmación en
+Gratitude & opportunity	Gratitud y oportunidades
+: “I am happy, healthy, wealthy, and abundant in all things in all ways!!”	: «¡Soy feliz, tengo salud y riqueza, y vivo en abundancia en todas las cosas, de todas las maneras!!»
+December 13, 2026: Direct app downloads	13 de diciembre de 2026: descargas directas de las aplicaciones
+now links directly to Android, Linux, Windows, and personal-signing iPhone and iPad preview packages on GitHub, with checksums and setup instructions. The Google Play Closed Alpha steps are still on the same page.	ahora enlaza directamente a los paquetes de prueba de Android, Linux, Windows y de firma personal para iPhone y iPad en GitHub. Incluye sumas de verificación e instrucciones de instalación. Los pasos para la alfa cerrada de Google Play siguen en esa misma página.
+December 6, 2026: Community Discord	6 de diciembre de 2026: Discord de la comunidad
+Get involved → Share feedback	Participa → Envía tus comentarios
+and the site footer now link to the official OCF Community Discord for questions, listening tips, and ideas. Email and GitHub issue reporting are still available.	y el pie de página enlazan al Discord oficial de OCF para preguntas, consejos de escucha e ideas. Puedes seguir escribiendo por correo o informando de problemas en GitHub.
+December 6, 2026: App installation and project source links	6 de diciembre de 2026: instalación de aplicaciones y código fuente
+explains how to join the Android Closed Alpha and shows the status of other platforms.	explica cómo unirte a la alfa cerrada de Android y muestra el estado de las demás plataformas.
+now lists the native app, website, and function source repositories and explains how to contribute to each.	ahora enumera los repositorios de la aplicación nativa, el sitio web y las funciones, y explica cómo contribuir a cada uno.
+December 5, 2026: Android app privacy policy	5 de diciembre de 2026: política de privacidad de la aplicación para Android
+Android app privacy policy	política de privacidad de la aplicación para Android
+explains what stays on your device, what the download hosts see, and what happens when you export a file.	explica qué queda en tu dispositivo, qué información reciben los servidores de descarga y qué ocurre al exportar un archivo.
+December 5, 2026: One site backup	5 de diciembre de 2026: una copia de seguridad para el sitio
+Preferences → Site backup	Preferencias → Copia de seguridad del sitio
+to export one file with site and audio preferences, Smart Play settings, and saved items. All are included by default; uncheck anything you want to exclude. The same import accepts older separate files.	para exportar un solo archivo con las preferencias del sitio y del audio, los ajustes de Smart Play y el contenido guardado. Todo se incluye de forma predeterminada; desmarca lo que quieras excluir. Puedes importar también archivos separados de versiones anteriores.
+November 26, 2026: Learn, glossary, and listening updates	26 de noviembre de 2026: novedades en Aprende, el glosario y la escucha
+Search the new	Busca en el nuevo
+glossary	glosario
+and	y las
+FAQ	preguntas frecuentes
+, or browse the	, o consulta el
+source directory	directorio de fuentes
+explains the audio, learned cues, and what a typical session includes.	explica el audio, los comandos aprendidos y qué incluye una sesión típica.
+left/right stereo check	prueba estéreo izquierda/derecha
+is now part of the Listening Guide. It folds away after you play both tones and can be opened again anytime.	ahora forma parte de la Guía de escucha. Se contrae tras reproducir ambos tonos y puedes abrirla de nuevo cuando quieras.
+Energy Ball guide	guía de la Bola de Energía
+adds an aphantasia-friendly tip, common-use examples, and optional Access to Energy preparation. Function guides with multiple cues now list primary activation first.	añade una sugerencia que no requiere imágenes mentales, ejemplos de uso y la preparación opcional de Acceso a la Energía. Las guías con varios comandos muestran primero la activación principal.
+November 25, 2026: Smart Play	25 de noviembre de 2026: Smart Play
+Open the gear on an eligible 0.3.0 recording to choose how it plays. The original recording is still the default. See	Abre el engranaje de una grabación compatible de la edición 0.3.0 para elegir cómo reproducirla. La grabación original sigue siendo la opción predeterminada. Consulta
+the Listening Guide	la Guía de escucha
+November 24, 2026: Compact player on older editions	24 de noviembre de 2026: reproductor compacto en ediciones anteriores
+The same compact player controls are available when you select an older audio edition.	Los mismos controles del reproductor compacto están disponibles si eliges una edición anterior del audio.
+Try the player on Relax	Prueba el reproductor con Relajarse
+November 22, 2026: One-click page sharing	22 de noviembre de 2026: compartir páginas con un clic
+Select	Selecciona
+Share this page	Compartir esta página
+to copy the page's public link. The link leaves out search and section details so it opens the same page for anyone.	para copiar el enlace público de la página. El enlace no incluye la búsqueda ni la sección, así que cualquiera puede abrir la misma página.
+November 20, 2026: Original Human Plus cues in My Morning	20 de noviembre de 2026: comandos originales de Human Plus en Mi mañana
+Turn on	Activa
+Show original Human Plus cues	Mostrar comandos originales de Human Plus
+My Morning cue picker	selector de comandos de Mi mañana
+to browse 65 original cues across 55 titles.	para explorar 65 comandos originales de 55 títulos.
+November 19, 2026: Affirmations and a morning checklist	19 de noviembre de 2026: afirmaciones y lista de la mañana
+Browse affirmations by category	Explora las afirmaciones por categoría
+, save lines to My Morning, and arrange an activation checklist in your browser.	, guarda las que quieras en Mi mañana y organiza una lista de activaciones en el navegador.
+November 18, 2026: Remember your audio edition	18 de noviembre de 2026: recordar la edición de audio
+The site opens with the latest audio edition and remembers a different edition you choose across pages and reloads.	El sitio se abre con la edición de audio más reciente. Si eliges otra, la recuerda al cambiar de página o recargar.
+to compare editions.	para comparar ediciones.
+Find a renamed function	Encuentra una función que cambió de nombre
+Historical names	Nombres históricos
+Earlier titles are listed below their current OCF names. Follow a link for the current function guide. Unchanged names and cue history are not included here.	Los títulos anteriores aparecen debajo del nombre actual de OCF. Abre un enlace para consultar la guía vigente. Aquí no se incluyen nombres sin cambios ni el historial de comandos.
+Historical name reference	Referencia de nombres históricos
+Earlier title:	Título anterior:
+Source-approved relationships	Relaciones aprobadas en la fuente
+These 34 links are optional and one-way. They are not prerequisites, sequences, or claims of combined effects.	Estos 34 vínculos son opcionales y van en un solo sentido. No indican requisitos previos, secuencias ni efectos combinados.
+Explore related practices	Explorar prácticas relacionadas
