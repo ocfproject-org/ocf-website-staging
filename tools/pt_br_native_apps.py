@@ -2,8 +2,7 @@
 from site_chrome import dictionary
 
 
-def translate_native_apps(doc, labels_path):
-    labels = dictionary(labels_path)
+def translate_main(doc, labels):
     missing = set()
     used = set()
 
@@ -29,8 +28,13 @@ def translate_native_apps(doc, labels_path):
         if node is not main and node.tail:
             node.tail = translate(node.tail)
     if missing or labels.keys() - used:
-        raise ValueError(f"Portuguese install page text drift: missing={sorted(missing)}, stale={sorted(labels.keys() - used)}")
+        raise ValueError(f"Portuguese page text drift: missing={sorted(missing)}, stale={sorted(labels.keys() - used)}")
 
+    return main
+
+
+def translate_native_apps(doc, labels_path):
+    main = translate_main(doc, dictionary(labels_path))
     heading, = main.xpath(".//h1")
     name = heading.text_content()
     title, = doc.xpath("//title")
