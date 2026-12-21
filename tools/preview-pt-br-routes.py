@@ -17,6 +17,7 @@ import yaml
 from lxml import etree, html
 
 from site_chrome import dictionary, project_chrome
+from pt_br_native_apps import translate_native_apps
 
 TOOLS = Path(__file__).resolve().parent
 LOCALE = "pt-BR"
@@ -343,7 +344,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES}
+    routes = {"", "affirmations/", "my-morning/", "native-apps/", *guide_routes, *LEARN_ROUTES}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -367,6 +368,13 @@ def build(english, core, audio, receipt, out):
             page.write_bytes(encode(shell(document(page.read_bytes()), route, routes, rebasing="locale", practice=True)))
         home = module(TOOLS / "preview-pt-br-home.py")
         (local / "index.html").write_bytes(encode(shell(document(home.render((english / "index.html").read_bytes())), "", routes, rebasing="locale")))
+        route = "native-apps/"
+        install = document((english / route / "index.html").read_bytes())
+        project_chrome(install, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
+        translate_native_apps(install, TOOLS / "locales" / "pt-BR-native-apps.tsv")
+        page = local / route / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_bytes(encode(shell(install, route, routes, rebasing="english")))
         learn = render_learn(repo, english, rendered, routes)
         events = set()
         total = 0
