@@ -108,7 +108,7 @@
     let context = null;
     let source = null;
     let generation = 0;
-    const stop = (message = 'Test stopped.') => {
+    const stop = (message = 'Prueba detenida.') => {
       generation += 1;
       if (source) {
         source.onended = null;
@@ -122,11 +122,11 @@
     };
     if (!AudioContextClass) {
       channelButtons.forEach(button => { button.disabled = true; });
-      status.textContent = 'This browser does not support the interactive audio test. Use the device setup guides below.';
+      status.textContent = 'Este navegador no admite la prueba de audio interactiva. Usa las guías de configuración del dispositivo.';
     } else channelButtons.forEach(button => {
       button.setAttribute('aria-pressed', 'false');
       button.addEventListener('click', async () => {
-        stop('Preparing test…');
+        stop('Preparando la prueba…');
         const ticket = generation;
         stopButton.disabled = false; // Stop also cancels a pending resume request.
         const channel = Number(button.dataset.testChannel);
@@ -153,16 +153,16 @@
               stereoTested = true;
               try { localStorage.setItem(stereoKey, 'true'); } catch (_) { /* Storage is optional. */ }
               if (firstVisit) firstVisit.hidden = true;
-              stop('Both tones played. You can run the test again any time.');
+              stop('Se reprodujeron ambos tonos. Puedes repetir la prueba cuando quieras.');
             } else {
-              stop('Test finished. Choose a channel to play again.');
+              stop('Prueba terminada. Elige un canal para repetirla.');
             }
           };
           source.start();
           button.setAttribute('aria-pressed', 'true');
-          status.textContent = `Playing ${channel === 0 ? 'left' : 'right'} channel only.`;
+          status.textContent = `Solo se reproduce el canal ${channel === 0 ? 'izquierdo' : 'derecho'}.`;
         } catch (_) {
-          if (ticket === generation) stop('The audio test could not start. Check your browser audio permissions and try again.');
+          if (ticket === generation) stop('No se pudo iniciar la prueba. Comprueba los permisos de audio del navegador e inténtalo de nuevo.');
         }
       });
     });

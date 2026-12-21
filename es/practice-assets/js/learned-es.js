@@ -556,29 +556,29 @@
     const recordsDisclosure = node('details', undefined, settings); node('summary', 'Revisar versiones aprendidas guardadas', recordsDisclosure);
     const settingsRecords = node('div', undefined, recordsDisclosure);
     const modal = node('dialog', undefined, document.body); modal.className = 'personal-dialog'; modal.id = 'mark-learned-dialog'; modal.setAttribute('aria-labelledby','mark-learned-heading');
-    const heading = node('h2', 'Mark learned', modal); heading.id = 'mark-learned-heading';
+    const heading = node('h2', 'Marcar como aprendida', modal); heading.id = 'mark-learned-heading';
     const modalNotice = node('p','',modal); modalNotice.setAttribute('role','status');
     const target = node('div','',modal); target.className = 'personal-target';
-    const choiceLabel = node('label','Learning target ',modal);
-    const selection = node('select',undefined,choiceLabel); selection.id = 'learned-version'; selection.setAttribute('aria-label','Learning target');
-    const external = node('details',undefined,modal); node('summary','Optional external preparation details',external);
-    const editionLabel = node('label','External edition (otherwise unknown) ',external);
+    const choiceLabel = node('label','Práctica que quieres marcar ',modal);
+    const selection = node('select',undefined,choiceLabel); selection.id = 'learned-version'; selection.setAttribute('aria-label','Práctica que quieres marcar');
+    const external = node('details',undefined,modal); node('summary','Detalles opcionales de la preparación externa',external);
+    const editionLabel = node('label','Edición externa (si se conoce) ',external);
     const externalEdition = node('input',undefined,editionLabel); externalEdition.maxLength = 120;
-    const dateLabel = node('label','External learning date (otherwise unknown) ',external);
+    const dateLabel = node('label','Fecha de aprendizaje externo (si se conoce) ',external);
     const externalDate = node('input',undefined,dateLabel); externalDate.type='date';
-    node('p','Self-report only. Guide and recording sources are separate; teaching changes are not verified. Your global audio edition stays unchanged.',modal);
+    node('p','Es un registro personal. La guía y la grabación tienen fuentes distintas y no se comprueban sus cambios de contenido. Tu edición general de audio no cambia.',modal);
     const actions = node('div',undefined,modal); actions.className='personal-dialog-actions';
     let activeSubject = '', opener = null, pendingEpoch = null, explicitChoice = false, previewChoice = false;
     const close = () => { if (modal.open) modal.close(); if (opener?.isConnected && !opener.closest('[hidden]')) opener.focus(); };
     button('Cancelar',actions,close);
-    const save = button('Save learned version',actions,()=>act(async()=>{
+    const save = button('Guardar versión aprendida',actions,()=>act(async()=>{
       if ((store.config()?.epoch ?? null) !== pendingEpoch) throw Error('Saved items changed. Review this choice before saving.');
       if (selection.value === '') throw Error('Choose a learning target before saving.');
       const current = data.subjects[activeSubject]; const isExternal = selection.value === 'external';
       const record = {id:crypto.randomUUID(),subject:isExternal?'preparation:human-plus':activeSubject,markedAt:new Date().toISOString(),guide:isExternal?null:current.guide,recording:isExternal||selection.value==='guide'?null:current.recordings[Number(selection.value)],external:isExternal?{edition:externalEdition.value.trim()||null,date:externalDate.value||null}:null};
-      const added=await store.merge([record],pendingEpoch); close(); return added?'Learned version saved; previous versions retained.':'That learned version is already saved.';
+      const added=await store.merge([record],pendingEpoch); close(); return added?'Versión aprendida guardada. Se conservan las versiones anteriores.':'Esa versión aprendida ya está guardada.';
     }));
-    const versions = node('details',undefined,modal); node('summary','Saved versions and changes',versions);
+    const versions = node('details',undefined,modal); node('summary','Versiones guardadas y cambios',versions);
     const saved = node('div',undefined,versions);
     modal.addEventListener('cancel',event=>{event.preventDefault();close();});
     window.addEventListener('popstate',close);
@@ -589,7 +589,7 @@
       save.disabled=store.blocked||selection.value==='';
       if(selection.value===''){
         target.replaceChildren();
-        node('span','Choose a published recording or official Human Plus preparation.',target);
+        node('span','Elige una grabación publicada o la preparación oficial de Human Plus.',target);
         return;
       }
       const recording=selection.value==='guide'||selection.value==='external'?null:current.recordings[Number(selection.value)];
@@ -621,10 +621,10 @@
         placeholder.value='';placeholder.disabled=true;
       }
       current.recordings.forEach((r,i)=>{node('option',(previewChoice?'Published recording: ':'')+audioLabel(r),selection).value=String(i);});
-      if(id.startsWith('OCF-'))node('option','Website guide only — no recording claim',selection).value='guide';
-      if(id==='preparation:ocf')node('option','Already learned official Human Plus preparation',selection).value='external';
+      if(id.startsWith('OCF-'))node('option','Solo la guía web, sin marcar una grabación',selection).value='guide';
+      if(id==='preparation:ocf')node('option','Ya aprendí la preparación oficial de Human Plus',selection).value='external';
       defaultChoice(edition);if(externalChoice)selection.value='external';externalEdition.value='';externalDate.value='';external.open=false;versions.open=false;
-      heading.textContent=`Mark learned: ${current.title}`;updateTarget();renderRecords(saved,records.filter(r=>r.subject===id||(id==='preparation:ocf'&&r.subject==='preparation:human-plus')));
+      heading.textContent=`Marcar como aprendida: ${current.title}`;updateTarget();renderRecords(saved,records.filter(r=>r.subject===id||(id==='preparation:ocf'&&r.subject==='preparation:human-plus')));
       modalNotice.textContent=savePrompt();
       if(!modal.open)modal.showModal();selection.focus();
     }
