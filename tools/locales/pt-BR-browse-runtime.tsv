@@ -1,0 +1,23 @@
+${action} ${String(format || 'file').toUpperCase()} for ${item.title}, ${item.locale}, ${item.voice}, edition ${item.edition}	${action} ${String(format || 'file').toUpperCase()} de ${item.title}, ${item.locale}, ${item.voice}, edição ${item.edition}
+${selection.size} ${selection.size === 1 ? 'file' : 'files'} selected${hiddenCount ? ` (${hiddenCount} hidden by filters)` : ''}	${selection.size} ${selection.size === 1 ? 'arquivo selecionado' : 'arquivos selecionados'}${hiddenCount ? ` (${hiddenCount} ocultos pelos filtros)` : ''}
+Review selected files (${selection.size}${hiddenCount ? `; ${hiddenCount} hidden by filters` : ''})	Revisar arquivos selecionados (${selection.size}${hiddenCount ? `; ${hiddenCount} ocultos pelos filtros` : ''})
+Open ${file.format.toUpperCase()} download	Abrir download ${file.format.toUpperCase()}
+Remove ${file.format.toUpperCase()}	Remover ${file.format.toUpperCase()}
+${catalogItems.filter(item => item.assets.length && item.edition === currentEdition()).length} recordings	${catalogItems.filter(item => item.assets.length && item.edition === currentEdition()).length} gravações
+${visible.size} matching session ${visible.size === 1 ? 'edition' : 'editions'}${pinned ? `; ${pinned} nonmatching ${pinned === 1 ? 'edition remains' : 'editions remain'} available below` : ''}	${visible.size} ${visible.size === 1 ? 'edição correspondente' : 'edições correspondentes'}${pinned ? `; ${pinned} ${pinned === 1 ? 'edição fora do filtro continua' : 'edições fora do filtro continuam'} disponível abaixo` : ''}
+No session editions match these filters${pinned ? `; ${pinned} nonmatching ${pinned === 1 ? 'edition remains' : 'editions remain'} available below` : ''}.	Nenhuma edição corresponde a esses filtros${pinned ? `; ${pinned} ${pinned === 1 ? 'edição fora do filtro continua disponível' : 'edições fora do filtro continuam disponíveis'} abaixo` : ''}.
+Report an issue with ${session.title}, ${session.locale}, ${session.voice}, edition ${session.edition} (opens GitHub)	Comunicar um problema com ${session.title}, ${session.locale}, ${session.voice}, edição ${session.edition} (abre o GitHub)
+Player format: ${player.dataset.sessionFormat.toUpperCase()}	Formato de reprodução: ${player.dataset.sessionFormat.toUpperCase()}
+Listen to ${current.title}, ${current.locale}, ${current.voice}, edition ${current.edition}	Ouvir ${current.title}, ${current.locale}, ${current.voice}, edição ${current.edition}
+Edition ${current.edition}	Edição ${current.edition}
+No ${currentFormat().toUpperCase()} function sessions are available in edition ${currentEdition()}. Choose another format or edition.	Nenhuma sessão em ${currentFormat().toUpperCase()} está disponível na edição ${currentEdition()}. Escolha outro formato ou edição.
+Open ${item.title} guide	Abrir o guia de ${item.guideTitle || item.title}
+Artwork unavailable. ${guideLabel}	Capa indisponível. ${guideLabel}
+Spoken cue: ${item.cues.join(' · ')}	Comando em português: ${item.cues.join(' · ')}
+Show player for ${item.title}, ${item.locale}, ${item.voice}, edition ${item.edition}	Mostrar reprodutor de ${item.title}, ${item.locale}, ${item.voice}, edição ${item.edition}
+Listen to ${item.title}, ${item.locale}, ${item.voice}, edition ${item.edition}	Ouvir ${item.title}, ${item.locale}, ${item.voice}, edição ${item.edition}
+ Select ${format}	 Selecionar ${format}
+Download ${format}	Baixar ${format}
+${format} file details	Detalhes do arquivo ${format}
+Collections and companion files — v${release.version}	Coleções e arquivos complementares — v${release.version}
+${audioItems.length} recordings	${audioItems.length} gravações
