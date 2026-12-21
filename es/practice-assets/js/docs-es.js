@@ -590,8 +590,9 @@
   }
 
   for (const button of document.querySelectorAll('[data-copy]')) {
+    const original = button.textContent;
+    let reset;
     button.addEventListener('click', async () => {
-      const original = button.textContent;
       const value = button.dataset.copy || '';
       try {
         await navigator.clipboard.writeText(value);
@@ -599,7 +600,8 @@
       } catch (_) {
         button.textContent = value;
       }
-      window.setTimeout(() => { button.textContent = original; }, 1200);
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => { button.textContent = original; }, 1200);
     });
   }
 

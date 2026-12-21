@@ -55,7 +55,7 @@ def localize_guide_recording_controls(doc):
                         "Si JavaScript está habilitado, también se carga aquí al expandirla."
                     )
     for script in doc.xpath("//script[contains(@src,'/es/practice-assets/js/docs-es.js?')]"):
-        script.set("src", BASE + "es/practice-assets/js/docs-es.js?v=guide-recordings-2")
+        script.set("src", BASE + "es/practice-assets/js/docs-es.js?v=guide-recordings-3")
     return len(cards)
 
 
