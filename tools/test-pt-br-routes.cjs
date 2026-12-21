@@ -7,8 +7,9 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,73);
+assert.equal(Object.keys(receipt.routes).length,75);
 assert.equal(receipt.publicActivation,false);
+assert.equal(receipt.project_page_links_and_fragments,40);
 assert.deepEqual(receipt.chains,{chains:17,steps:69,cue_occurrences:70,staging_links_and_fragments:285});
 assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
   lifecycle_summaries:59,lifecycle_scopes:73,editorial:13});
@@ -211,6 +212,23 @@ const server = http.createServer((req, res) => {
       assert.match(await page.locator('#W77 > details > summary').innerText(),/Gateway Intermediate Workbook/);
       await page.goto(learn+'history/miranon/');
       assert.equal(await page.locator('[data-learn-entry]').count(),50);
+      await page.goto(root+'how-it-works/');
+      const upstreamProjectLinks=await page.locator('main a[href^="https:"]').evaluateAll(a=>a.map(x=>x.href));
+      await page.goto(root+'pt-br/how-it-works/');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+      assert.equal(await page.locator('main h1').innerText(),'Como o OCF funciona');
+      assert.deepEqual(await page.locator('main a[href^="https:"]').evaluateAll(a=>a.map(x=>x.href)),upstreamProjectLinks);
+      for(const [cue,id] of [['Ative o relaxamento','FND-004'],['Ative o foco','FND-002'],['Ative o poder interior','PRF-002']]){
+        assert.equal(await page.getByRole('link',{name:cue,exact:true}).getAttribute('href'),prefix+'pt-br/functions/OCF-'+id+'/');
+      }
+      assert(await page.locator('main ol li').count()>=5);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(root+'pt-br/privacy/#keeping-and-deleting-data');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+      assert.equal(await page.locator('#keeping-and-deleting-data').innerText(),'Armazenamento e exclusão de dados');
+      assert.match(await page.locator('main').innerText(),/Contato: ocf-app@ocfproject.org/);
+      assert.match(await page.locator('main').innerText(),/não lê dados do Health Connect do Android nem outros dados de sono/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(errors,[]);
       await ctx.close();
       console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples, canonical Energy Ball cues, Quick Reference, and Function Chains search/compatibility links');
@@ -223,7 +241,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 73 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 75 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();
