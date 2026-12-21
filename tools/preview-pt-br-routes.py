@@ -1,0 +1,273 @@
+"""Compose actual staging-layout Portuguese routes without enabling the locale."""
+import argparse
+from hashlib import sha256
+import importlib.util
+import itertools
+import json
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+import tempfile
+from urllib.parse import urljoin, urlsplit, urlunsplit
+
+import yaml
+from lxml import etree, html
+
+from site_chrome import dictionary, project_chrome
+
+TOOLS = Path(__file__).resolve().parent
+LOCALE = "pt-BR"
+CORE = "cd221c5d39d21a071419607753f546948287b13e"
+AUDIO = "3a2951a282f305903ff48ffcb2b4a6a7cda74f70"
+PACK = "8c1acffbe9c549af78a1ab8047bc539e67716534cd6057e1cba103df007ce920"
+GUIDE_IDS = re.compile(r"OCF-[A-Z]+-\d{3}")
+SECTIONS = {
+    "body-comfort": "Conforto do corpo", "close": "Encerramento",
+    "focus-ten": "Focus 10", "focus11-body": "Prática em Focus 11",
+    "focus20-enter": "Entrada no Focus 20", "function-closer": "Encerramento da função",
+    "function-opener": "Abertura da função", "guided-practice": "Prática guiada",
+    "open": "Abertura", "relaxation": "Relaxamento", "resonant-tuning": "Sintonia ressonante",
+    "return": "Retorno", "sleep20-body": "Prática de sono em Focus 20",
+    "transmutation-box": "Caixa de Transmutação",
+}
+GUIDE_UI = {
+    "How to use this function": "Como usar esta função",
+    "Primary activation": "Ativação principal",
+    "Secondary command": "Comando secundário",
+    "Activation steps": "Passos de ativação",
+    "Use and duration": "Uso e duração",
+    "Listen and download": "Ouvir e baixar",
+    "Explore related practices": "Explorar práticas relacionadas",
+    "Help improve this guide": "Ajude a melhorar este guia",
+}
+PREFIX = "/ocf-website-staging/"
+CUE_BOX = "guia-transcricao-pt-br"
+TRANSCRIPT_HEADING = "Transcrição da sessão em português do Brasil"
+TRANSCRIPT_NOTE = "Texto provisório, sem marcações de tempo. As gravações oficiais e suas transcrições sincronizadas continuam em inglês."
+
+
+def module(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", repo, *args])
+
+
+def one(doc, xpath):
+    node, = doc.xpath(xpath)
+    return node
+
+
+def title(row, field):
+    value = row[field]["text"]
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Missing canonical {field}")
+    return value
+
+
+def commands(row):
+    return [c for c in [row["activation"], *row.get("secondary_commands", [])]
+            if c.get("spoken_cue") and c.get("control", {}).get("documentation", {}).get("visible", True)]
+
+
+def core_rows(core):
+    result = {}
+    for locale in ("en-US", LOCALE):
+        rows = {}
+        for f in sorted((core / "locales" / locale).glob("OCF-*.yaml")):
+            item = yaml.safe_load(f.read_text(encoding="utf-8"))
+            fid = item["function_id"]
+            if not GUIDE_IDS.fullmatch(fid) or fid in rows or item["locale"] != locale:
+                raise ValueError(f"Invalid canonical function row {f}")
+            rows[fid] = (item, f.name)
+        if len(rows) != 59:
+            raise ValueError(f"Expected 59 canonical guides for {locale}")
+        result[locale] = rows
+    if result["en-US"].keys() != result[LOCALE].keys():
+        raise ValueError("Canonical function IDs differ")
+    return result
+
+
+def document(raw):
+    return html.document_fromstring(raw, parser=html.HTMLParser(encoding="utf-8"))
+
+
+def encode(doc):
+    return html.tostring(doc, encoding="utf-8", doctype="<!doctype html>") + b"\n"
+
+
+def shell(doc, route, routes, *, rebasing, practice=False):
+    doc.set("lang", LOCALE)
+    doc.set("data-ocf-private-preview", "pt-br-route-rehearsal")
+    for node in doc.xpath("//*[@id='ocf-staging-language']|//script[@data-locale-config]|//meta[@property='og:url']|//meta[@name='robots']"):
+        node.getparent().remove(node)
+    etree.SubElement(one(doc, "//head"), "meta", name="robots", content="noindex,nofollow,noarchive")
+    base = "/pt-br/" + route if rebasing != "english" else "/" + route
+    for node in doc.xpath("//*[@href or @src or @data-transcript-src or @data-learned-src]"):
+        for attr in ("href", "src", "data-transcript-src", "data-learned-src"):
+            value = node.get(attr)
+            if not value or value.startswith(("#", "?", "//")) or urlsplit(value).scheme:
+                continue
+            resolved = urlsplit(urljoin(base, value))
+            address = resolved.path.removeprefix(PREFIX).lstrip("/")
+            if address == "index.html":
+                address = ""
+            elif address.endswith("/index.html"):
+                address = address.removesuffix("index.html")
+            if attr == "href" and node.tag == "a" and address in routes:
+                address = "pt-br/" + address
+                node.set("hreflang", LOCALE)
+            elif attr == "href" and node.tag == "a" and not address.startswith("pt-br/"):
+                node.set("hreflang", "en-US")
+            if practice and address.startswith("pt-br/practice-assets/"):
+                tail = address.removeprefix("pt-br/practice-assets/")
+                if not tail.startswith("js/"):
+                    address = "assets/" + tail
+            node.set(attr, urlunsplit(("", "", PREFIX + address, resolved.query, resolved.fragment)))
+    return doc
+
+
+def render_guide(source, en, localized, route, transcript, routes, out):
+    item, filename = localized
+    fid = item["function_id"]
+    doc = shell(document(source), route, routes, rebasing="english")
+    project_chrome(doc, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
+    name = title(item, "title")
+    description = title(item, "description")
+    one(doc, "//title").text = name + " — OCF"
+    for n in doc.xpath("//meta[@name='description' or @property='og:description']"):
+        n.set("content", description)
+    for n in doc.xpath("//meta[@property='og:title']"):
+        n.set("content", name + " — OCF")
+    one(doc, "//h1").text = name
+    one(doc, "//*[@id='overview']").text = description
+    one(doc, "//nav[contains(@class,'breadcrumbs')]/span").text = name
+    for n in doc.xpath("//main//*[self::h2 or self::h3 or self::h4]"):
+        if n.text in GUIDE_UI:
+            n.text = GUIDE_UI[n.text]
+    source_ids = {title(c, "spoken_cue").strip().casefold(): c["command_id"] for c in commands(en[0])}
+    target = {c["command_id"]: c for c in commands(item)}
+    for block in doc.xpath("//section[contains(concat(' ',normalize-space(@class),' '),' command-block ')]"):
+        cue = one(block, "./p[@class='spoken-cue']/strong")
+        command = target[source_ids[cue.text_content().strip().casefold()]]
+        cue.text = title(command, "spoken_cue")
+        heading = one(block, "./h4")
+        for n in block.xpath("./p[not(@class)]|./ol|./p[@class='not-specified']"):
+            n.getparent().remove(n)
+        for field in ("usage", "explanation"):
+            if field in command:
+                node = html.Element("p")
+                node.text = title(command, field)
+                heading.addprevious(node)
+        procedure = command.get("control", {}).get("procedure", {})
+        if procedure.get("status", "documented" if command.get("procedure_steps") else "") == "documented":
+            previous = None
+            steps = etree.SubElement(block, "ol")
+            for step in command.get("procedure_steps", []):
+                value = (step["operation"], title(step, "instruction"))
+                if previous != value:
+                    etree.SubElement(steps, "li").text = value[1]
+                previous = value
+        else:
+            etree.SubElement(block, "p", attrib={"class": "not-specified"}).text = "Não há passos de ativação publicados para este comando."
+    if transcript["title"] != name or transcript["status"] != "ready-for-text-preview":
+        raise ValueError(f"Transcript identity mismatch: {fid}")
+    anchor = one(doc, "//*[@id='overview']")
+    box = etree.Element("section", id=CUE_BOX)
+    anchor.addnext(box)
+    etree.SubElement(box, "h2").text = TRANSCRIPT_HEADING
+    etree.SubElement(box, "p").text = TRANSCRIPT_NOTE
+    file = f"{fid}-pt-BR.txt"
+    etree.SubElement(box, "a", href=PREFIX + "pt-br/transcriptions/" + file, download=file).text = "Baixar transcrição em texto"
+    etree.SubElement(box, "a", href=f"https://github.com/ocfproject-org/open-consciousness-functions/blob/{CORE}/locales/{LOCALE}/{filename}").text = "Consultar a fonte canônica"
+    fold = etree.SubElement(box, "details")
+    etree.SubElement(fold, "summary").text = "Ler a transcrição completa"
+    lines = [name, TRANSCRIPT_HEADING, "", TRANSCRIPT_NOTE, ""]
+    for section, group in itertools.groupby(transcript["events"], key=lambda e: e["section"]):
+        heading = SECTIONS[section]
+        etree.SubElement(fold, "h3").text = heading
+        lines.extend((heading, ""))
+        for event in group:
+            text = event["text"]
+            if event["locale"] != LOCALE or sha256(text.encode()).hexdigest() != event["revision"]:
+                raise ValueError(f"Foreign or changed script event in {fid}")
+            etree.SubElement(fold, "p", attrib={"data-prompt-key": event["key"]}).text = text
+            lines.extend((text, ""))
+    (out / "pt-br/transcriptions" / file).write_text("\n".join(lines), encoding="utf-8")
+    return encode(doc)
+
+
+def build(english, core, audio, receipt, out):
+    if out.exists() or any(out.resolve().is_relative_to(p.resolve()) for p in (english, core, audio)):
+        raise ValueError("Need new scratch output outside all inputs")
+    if git(core, "rev-parse", "HEAD").decode().strip() != CORE or git(core, "status", "--porcelain"):
+        raise ValueError("Need exact clean Core source")
+    raw = receipt.read_bytes()
+    if sha256(raw).hexdigest() != PACK:
+        raise ValueError("Exact Portuguese script pack required")
+    scripts = json.loads(raw)
+    if scripts["locale"] != LOCALE or scripts["core_revision"] != CORE or scripts["official_audio_available"] or scripts["production_authorized"]:
+        raise ValueError("Wrong locale script provenance")
+    rows = core_rows(core)
+    transcripts = {row["id"]:row for row in scripts["functions"]}
+    guide_ids = rows[LOCALE].keys()
+    if transcripts.keys() != guide_ids:
+        raise ValueError("Missing transcript routes")
+    guide_routes = {f"functions/{fid}/" for fid in guide_ids}
+    routes = {"", "affirmations/", "my-morning/", *guide_routes}
+    with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
+        work = Path(temp)
+        repo = work / "audio"
+        repo.mkdir()
+        archive = work / "audio.tar"
+        archive.write_bytes(git(audio, "archive", AUDIO, "docs", "scripts", "site"))
+        with tarfile.open(archive) as tar:
+            tar.extractall(repo, filter="data")
+        rendered = work / "preview"
+        local = rendered / "pt-br"
+        (local / "transcriptions").mkdir(parents=True)
+        stage = module(repo / "scripts/pt_br_affirmation_preview.py")
+        stage.install(repo, local, english)
+        # The pinned affirmation code keeps canonical data for stable local
+        # favorites and uses a separate exact 783-ID overlay for display/search.
+        canonical = english / "assets/js/affirmations-data.js"
+        if canonical.read_bytes() != (local / "practice-assets/js/affirmations-data.js").read_bytes():
+            raise ValueError("Affirmation authority drifted from the exact English site")
+        for route in ("affirmations/", "my-morning/"):
+            page = local / route / "index.html"
+            page.write_bytes(encode(shell(document(page.read_bytes()), route, routes, rebasing="locale", practice=True)))
+        home = module(TOOLS / "preview-pt-br-home.py")
+        (local / "index.html").write_bytes(encode(shell(document(home.render((english / "index.html").read_bytes())), "", routes, rebasing="locale")))
+        events = set()
+        total = 0
+        for fid, transcript in transcripts.items():
+            route = f"functions/{fid}/"
+            page = local / route / "index.html"
+            page.parent.mkdir(parents=True)
+            page.write_bytes(render_guide((english / route / "index.html").read_bytes(), rows["en-US"][fid], rows[LOCALE][fid], route, transcript, routes, rendered))
+            events.update(e["key"] for e in transcript["events"])
+            total += len(transcript["events"])
+        if (total, len(events)) != (2556, 235):
+            raise ValueError("Transcript projection is incomplete")
+        (rendered / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+        report = {"site": "private route composition", "publicActivation": False,
+                  "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
+                  "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
+                  "script_events": total, "script_keys": len(events)}
+        (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        rendered.rename(out)
+    return report
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for option in ("english", "core", "audio", "receipt", "out"):
+        p.add_argument(f"--{option}", type=Path, required=True)
+    a = p.parse_args()
+    result = build(a.english, a.core, a.audio, a.receipt, a.out)
+    print(f"{len(result['routes'])} equivalent routes; {result['script_events']} exact transcript events; locale not enabled")
