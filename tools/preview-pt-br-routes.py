@@ -17,6 +17,8 @@ import yaml
 from lxml import etree, html
 
 from site_chrome import dictionary, project_chrome
+from pt_br_native_apps import translate_main, translate_native_apps
+from pt_br_listening import Listening, ROUTES as LISTENING_ROUTES, translate_stereo_runtime
 import pt_br_browse
 from pt_br_guide_supplements import Supplements
 from pt_br_reference import ROUTES as REFERENCE_ROUTES, build_reference
@@ -363,7 +365,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "functions/", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES, *REFERENCE_ROUTES, *CHAIN_ROUTES, *PROJECT_ROUTES}
+    routes = {"", "functions/", "affirmations/", "my-morning/", "native-apps/", "start/", *guide_routes, *LEARN_ROUTES, *REFERENCE_ROUTES, *CHAIN_ROUTES, *PROJECT_ROUTES, *LISTENING_ROUTES}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -387,7 +389,44 @@ def build(english, core, audio, receipt, out):
             page.write_bytes(encode(shell(document(page.read_bytes()), route, routes, rebasing="locale", practice=True)))
         home = module(TOOLS / "preview-pt-br-home.py")
         (local / "index.html").write_bytes(encode(shell(document(home.render((english / "index.html").read_bytes())), "", routes, rebasing="locale")))
+        route = "native-apps/"
+        install = document((english / route / "index.html").read_bytes())
+        project_chrome(install, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
+        translate_native_apps(install, TOOLS / "locales" / "pt-BR-native-apps.tsv")
+        page = local / route / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_bytes(encode(shell(install, route, routes, rebasing="english")))
+        route = "start/"
+        start = document((english / route / "index.html").read_bytes())
+        project_chrome(start, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
+        labels = dictionary(TOOLS / "locales" / "pt-BR-start.tsv")
+        for displayed in ("Relax", "Focus", "Imprint", "Recall", "Think Fast"):
+            match, = [fid for fid, (row, _) in rows["en-US"].items()
+                      if title(row, "title") == displayed]
+            labels[f"{displayed} — {match}"] = f"{title(rows[LOCALE][match][0], 'title')} — {match}"
+        translate_main(start, labels)
+        one(start, "//title").text = "Comece aqui — OCF"
+        for node in start.xpath("//meta[@property='og:title']"):
+            node.set("content", "Comece aqui — OCF")
+        for node in start.xpath("//meta[@name='description' or @property='og:description']"):
+            node.set("content", "Aprenda a se preparar, escolha uma função e comece a ouvir os áudios guiados do OCF.")
+        page = local / route / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_bytes(encode(shell(start, route, routes, rebasing="english")))
         learn = render_learn(repo, english, rendered, routes)
+        listening = Listening()
+        translate_stereo_runtime(english, local / "assets/listening-docs.js")
+        for route in LISTENING_ROUTES:
+            doc = document((english / route / "index.html").read_bytes())
+            project_chrome(doc, dictionary(TOOLS / "locales" / "pt-BR-site-chrome.tsv"), LOCALE)
+            listening.project(doc, route)
+            doc = shell(doc, route, routes, rebasing="english")
+            if route == "listening/":
+                script = one(doc, "//script[contains(@src,'/docs.js')]")
+                script.set("src", PREFIX + "pt-br/assets/listening-docs.js")
+            path = local / route / "index.html"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(encode(doc))
         index = pt_br_browse.project_index((english / "documentation-index.json").read_bytes(),
                                            rows[LOCALE], commands, title)
         (local / "documentation-index.json").write_text(json.dumps(index, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -452,7 +491,7 @@ def build(english, core, audio, receipt, out):
         report = {"site": "private route composition", "publicActivation": False,
                   "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
                   "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
-                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "reference": reference, "chains": chains, "project_page_links_and_fragments": project_link_count}
+                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "reference": reference, "chains": chains, "project_page_links_and_fragments": project_link_count, "listening": listening.receipt()}
         (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rendered.rename(out)
     return report
