@@ -7,7 +7,7 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,68);
+assert.equal(Object.keys(receipt.routes).length,71);
 assert.equal(receipt.publicActivation,false);
 assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
   lifecycle_summaries:59,lifecycle_scopes:73,editorial:13});
@@ -99,6 +99,35 @@ const server = http.createServer((req, res) => {
       assert.match(await rebal.innerText(),/Ative a esfera de energia/);
       assert.match(await rebal.innerText(),/Ative o recolhimento da esfera de energia/);
       assert.doesNotMatch(await rebal.innerText(),/Plus Inflate/);
+      await page.goto(root+'pt-br/quick-reference/');
+      assert.equal(await page.locator('h1').innerText(),'Referência rápida');
+      assert.equal(await page.locator('[data-reference-row]').count(),59);
+      assert.equal(await page.locator('[data-reference-row] td:first-of-type strong').count(),74);
+      const refQuery=page.locator('[data-reference-search]');
+      const nutricia=page.locator('[data-reference-row][data-learned-id="OCF-BOD-010"]');
+      await refQuery.fill('ative o modo de menor retencao');
+      await nutricia.waitFor();
+      assert.match(await nutricia.innerText(),/Ative o modo de menor retenção/);
+      assert.match(await page.locator('[data-reference-count]').innerText(),/funç(ão|ões)/);
+      await page.locator('[data-reference-category]').selectOption({label:'Sono'});
+      assert.equal(await nutricia.isVisible(),false);
+      await page.locator('[data-reference-clear]').click();
+      const extra=page.locator('[data-reference-row][data-learned-id="OCF-FND-001"]');
+      assert.match(await extra.innerText(),/Ative o fechamento do canal do Foco Onze/);
+      await extra.getByRole('link',{name:'Ver a transcrição em português',exact:true}).click();
+      await page.waitForURL(root+'pt-br/functions/OCF-FND-001/#guia-transcricao-pt-br');
+      assert.ok(await page.locator('#guia-transcricao-pt-br').isVisible());
+      await page.goto(root+'pt-br/relationships/');
+      assert.equal(await page.locator('.relationship-card').count(),34);
+      const edge=page.locator('.relationship-card').first();
+      assert.match(await edge.innerText(),/Fluxo Cerebral.*Circulação/s);
+      await edge.getByRole('link',{name:'Circulação',exact:true}).click();
+      await page.waitForURL(root+'pt-br/functions/OCF-BOD-002/');
+      await page.goto(root+'pt-br/historical-names/');
+      const originals=page.locator('.historical-name-text');
+      assert.equal(await originals.count(),32);
+      assert.equal(await originals.first().innerText(),'See-Be');
+      assert.equal(await originals.first().getAttribute('lang'),'en-US');
       await page.goto(root+'pt-br/affirmations/');
       assert.equal(await page.locator('h1').innerText(),'Afirmações');
       const pack=await page.evaluate(()=>window.ocfStagedPtBrAffirmations);
@@ -156,7 +185,7 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator('[data-learn-entry]').count(),50);
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples and canonical Energy Ball cues');
+      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples, canonical Energy Ball cues, and Quick Reference search/links');
     }
     const request=await browser.newContext();
     for(const route of Object.values(receipt.routes)){
@@ -166,7 +195,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 68 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 71 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();
