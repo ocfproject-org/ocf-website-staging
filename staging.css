@@ -5,3 +5,5 @@
 #ocf-staging-language [data-ocf-language-picker]:not([hidden]) { display: inline-flex; gap: .35rem; margin-inline-start: .45rem; align-items: baseline; flex-wrap: wrap; }
 #ocf-staging-language [data-ocf-language-picker] label { display: inline-flex; gap: .35rem; align-items: baseline; }
 #ocf-staging-language select, #ocf-staging-language form button { font: inherit; }
+.localized-session-transcript p { white-space: pre-line; }
+.transcript-source { margin-inline-start: .8rem; }

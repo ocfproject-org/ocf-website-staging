@@ -22,7 +22,7 @@ const root=process.env.STAGE_URL||'http://127.0.0.1:38479/ocf-website-staging/';
   assert.match(await p.locator('#search').getAttribute('placeholder'),/Buscar/);
   await p.goto(root+'es/functions/OCF-BOD-003/');
   const guide=p.locator('#guion-es');
-  assert.match(await guide.innerText(),/Guion en español/);
+  assert.match(await guide.innerText(),/Transcripción de la sesión en español/);
   assert.match(await guide.getByRole('link').getAttribute('href'),/7beb692e.*\/locales\/es\/OCF-BOD-003-Comfort.yaml$/);
   assert(await p.locator('audio[data-session-locale="en-US"]').count()>0);
   assert(await p.getByRole('button',{name:'Reproducir',exact:true}).count()>0);
