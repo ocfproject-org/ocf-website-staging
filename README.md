@@ -69,3 +69,32 @@ their real English routes and are marked `hreflang="en-US"`. No picker
 registration, automatic redirect, generated page in the repository, or
 production publication occurs. Dynamic messages and the full set of localized
 routes remain to be integrated.
+
+### Private Portuguese home, guide, and affirmation route rehearsal
+
+Use `tools/preview-pt-br-routes.py` with an isolated generated staging tree,
+the clean Core commit pinned in the script, a read-only Git repository
+containing the pinned Audio affirmation stage, and the exact `pt-BR.json`
+Personal Function projection. Generate that projection with the App
+`tool/project-private-personal-receipts.py` runner and its existing source
+pins; do not publish the input pack or receipt. Run:
+
+```sh
+python tools/preview-pt-br-routes.py --english . --core /tmp/pinned-core \
+  --audio /tmp/pinned-audio --receipt /tmp/pinned-projections/pt-BR.json \
+  --out /tmp/ocf-pt-br-routes
+node tools/test-pt-br-routes.cjs . /tmp/ocf-pt-br-routes
+```
+
+The receipt maps 62 equivalent routes: home, 59 function guides, Affirmations,
+and My Morning. Each guide uses its real static page layout, canonical title,
+description and eligible cue IDs, and includes the complete untimed Portuguese
+script as both on-page text and a TXT download. English audio identity and
+timed transcript companions are unchanged. The exact 783-ID affirmation
+display overlay preserves the canonical storage model and existing favorites.
+
+This is neither a public language switch nor full site localization: the
+guide directory, FAQ, Glossary, remaining pages, and some explanatory and
+dynamic guide UI are not yet localized. Those routes still lead to their real
+English equivalents where present. Do not deploy the output or register the
+locale from this receipt alone.
