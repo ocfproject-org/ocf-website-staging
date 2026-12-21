@@ -9,6 +9,8 @@ const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
 assert.equal(Object.keys(receipt.routes).length,68);
 assert.equal(receipt.publicActivation,false);
+assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
+  lifecycle_summaries:59,lifecycle_scopes:73,editorial:13});
 const prefix = '/ocf-website-staging/';
 const mime = {'.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript',
   '.css':'text/css', '.json':'application/json', '.txt':'text/plain; charset=utf-8', '.png':'image/png', '.svg':'image/svg+xml'};
@@ -87,6 +89,16 @@ const server = http.createServer((req, res) => {
       const text=await download.text();
       assert.ok(download.ok() && script.every(line=>text.includes(line)));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      const examples=page.locator('details.discovery-details').filter({hasText:'Exemplos de uso'});
+      await examples.locator('summary').click();
+      assert.match(await examples.innerText(),/incômodo leve e conhecido/);
+      assert.doesNotMatch(await examples.innerText(),/minor familiar discomfort/);
+      assert.match(await page.locator('#behavior').locator('..').locator('.technical-popover').textContent(),/Ativação: /);
+      await page.goto(root+'pt-br/functions/OCF-EXP-007/');
+      const rebal=page.locator('main p').filter({hasText:/Resonant Energy Balloon/}).first();
+      assert.match(await rebal.innerText(),/Ative a esfera de energia/);
+      assert.match(await rebal.innerText(),/Ative o recolhimento da esfera de energia/);
+      assert.doesNotMatch(await rebal.innerText(),/Plus Inflate/);
       await page.goto(root+'pt-br/affirmations/');
       assert.equal(await page.locator('h1').innerText(),'Afirmações');
       const pack=await page.evaluate(()=>window.ocfStagedPtBrAffirmations);
@@ -144,7 +156,7 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator('[data-learn-entry]').count(),50);
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity');
+      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples and canonical Energy Ball cues');
     }
     const request=await browser.newContext();
     for(const route of Object.values(receipt.routes)){

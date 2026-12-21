@@ -75,14 +75,15 @@ INLINE_COPY = {
 }
 
 
-def replace_text(node, translated):
+def replace_text(node, translated, inline_copy=None):
+    inline_copy = INLINE_COPY if inline_copy is None else inline_copy
     remaining = translated
     last = None
     for child in node:
         inline = normalize(child.text_content())
         if not inline:
             raise ValueError("Unexpected empty inline element")
-        localized = INLINE_COPY.get(inline, inline)
+        localized = inline_copy.get(inline, inline)
         if localized != inline:
             if len(child):
                 raise ValueError("Nested inline localization needs a structural rule")
