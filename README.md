@@ -116,3 +116,28 @@ remaining non-Learn pages and some secondary dynamic controls are not yet
 localized. Those routes still lead to their real
 English equivalents where present. Do not deploy the output or register the
 locale from this receipt alone.
+
+### Private three-language rehearsal
+
+Generate the pinned private Portuguese routes with `tools/preview-pt-br-routes.py` first. Then run:
+
+```sh
+python3 tools/compose-selectable-preview.py --stage . --private /path/to/private-pt-br --out /path/to/new-selectable-preview
+node tools/test-selectable-preview.cjs /path/to/new-selectable-preview
+node tools/test-pt-br-smart-play.cjs /path/to/new-selectable-preview /path/to/new-selectable-preview
+```
+
+The report gives the shared-header route count and hashes of the app-facing
+catalog, documentation index, source manifest, and Smart Play registry.
+The selected layout uses the compact header CSS from Audio #124
+(`393c362`), keeping all three languages on equivalent generated routes.
+The browser negotiates exact Brazilian Portuguese only, with an explicit
+picker choice taking precedence on subsequent visits to default routes.
+The no-index Portuguese shared-clips experiment is intentionally outside
+the shared header; the supplemental Spanish Stereo Check reflection is not
+treated as an equivalent route.
+
+This output is for loopback testing, not publication. Portuguese is listed
+under the private registry, not the staging Pages locale registry. Do not
+copy the generated files onto the Pages branch or production without
+re-running the release gates against the intended artifact.

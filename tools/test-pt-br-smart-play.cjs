@@ -71,7 +71,7 @@ const server=http.createServer((req,res)=>{
    const bookmarks=p.getByText('Marcadores do Smart Play',{exact:true});
    await bookmarks.click();
    assert.ok(await p.getByRole('button',{name:/Relaxamento ·/}).count()>0);
-   await p.goto(base+'functions/OCF-BOD-003/');
+   await p.goto(base+'functions/OCF-BOD-003/?ocf-lang=en-US');
    assert.equal(await p.locator('script[data-ocf-smart-play]').getAttribute('data-service-worker'),worker);
    assert.equal(await p.locator('audio[data-local-smart="OCF-BOD-003"]').getAttribute('data-format-sources'),formats);
    await p.getByRole('button',{name:'Smart Play settings',exact:true}).click();
