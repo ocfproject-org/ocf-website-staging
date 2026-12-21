@@ -1,5 +1,6 @@
 """Compose actual staging-layout Portuguese routes without enabling the locale."""
 import argparse
+from functools import lru_cache
 from hashlib import sha256
 import importlib.util
 import itertools
@@ -7,9 +8,10 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 
 import yaml
 from lxml import etree, html
@@ -44,6 +46,13 @@ GUIDE_UI = {
 PREFIX = "/ocf-website-staging/"
 CUE_BOX = "guia-transcricao-pt-br"
 TRANSCRIPT_HEADING = "Transcrição da sessão em português do Brasil"
+LEARN_ROUTES = {
+    "learn/": ("learn", 0, "Aprenda"),
+    "learn/glossary/": ("learn/glossary", 154, "Glossário completo"),
+    "learn/faq/": ("learn/faq", 118, "Perguntas frequentes sobre as práticas"),
+    "learn/sources/": ("learn/sources", 130, "Diretório de fontes"),
+    "learn/history/miranon/": ("learn/history/miranon", 50, "Apêndice histórico de Miranon"),
+}
 TRANSCRIPT_NOTE = "Texto provisório, sem marcações de tempo. As gravações oficiais e suas transcrições sincronizadas continuam em inglês."
 
 
@@ -202,6 +211,121 @@ def render_guide(source, en, localized, route, transcript, routes, out):
     return encode(doc)
 
 
+def render_learn(repo, english, rendered, routes):
+    """Port exact Portuguese entries into the current documentation shell."""
+    # The subprocess imports only the previously verified Audio snapshot.
+    projection = subprocess.check_output(
+        [sys.executable, "-c",
+         "import json; from pt_br_learn_projection import compile_learn; "
+         "from preview_pt_br_install import DATA, DRAFTS; "
+         "_, counts, copy, _, draw = compile_learn(DATA, DRAFTS); "
+         "print(json.dumps([counts, copy, draw()], ensure_ascii=False))"],
+        cwd=repo / "scripts", text=True,
+    )
+    counts, copy, pages = json.loads(projection)
+    common = dictionary(TOOLS / "locales/pt-BR-site-chrome.tsv")
+    local = rendered / "pt-br"
+    asset = local / "assets/knowledge-base.js"
+    asset.parent.mkdir()
+    runtime = (english / "assets/js/knowledge-base.js").read_text(encoding="utf-8")
+    status = 'visible + (visible === 1 ? " entry" : " entries")'
+    if runtime.count(status) != 1:
+        raise ValueError("Shared knowledge search status changed")
+    labels = [json.dumps(" " + copy[key], ensure_ascii=False)
+              for key in ("preview.count-one", "preview.count-many")]
+    asset.write_text(runtime.replace(status, f"visible + (visible === 1 ? {labels[0]} : {labels[1]})"), encoding="utf-8")
+    route_counts = {}
+    hooks = ("data-learn-directory", "data-learn-controls", "data-learn-query",
+             "data-learn-category", "data-learn-type", "data-learn-entry")
+    article = "//main//article[contains(@class,'docs-content')]"
+    entry_ids = ".//*[contains(concat(' ',normalize-space(@class),' '),' learn-row ')]/@id"
+    for route, (key, expected, page_title) in LEARN_ROUTES.items():
+        doc = document((english / route / "index.html").read_bytes())
+        target = one(doc, article)
+        hook_counts = {hook: len(target.xpath(f".//*[@{hook}]")) for hook in hooks}
+        original_ids = target.xpath(entry_ids)
+        if hook_counts["data-learn-entry"] != expected:
+            raise ValueError(f"English Learn inventory changed: {route}")
+        project_chrome(doc, common, LOCALE)
+        for old in list(target):
+            target.remove(old)
+        target.text = None
+        fragment = html.fragment_fromstring(pages[key], create_parent=True)
+        if fragment.text and fragment.text.strip():
+            raise ValueError(f"Unexpected text outside Learn fragment: {route}")
+        for child in list(fragment):
+            target.append(child)
+        localized_ids = target.xpath(entry_ids)
+        if localized_ids != original_ids or any(
+            len(target.xpath(f".//*[@{hook}]")) != value for hook, value in hook_counts.items()
+        ):
+            raise ValueError(f"Portuguese Learn hook or anchor mismatch: {route}")
+        if route == "learn/faq/":
+            categories = {option.get("value"):option.text_content() for option in
+                          target.xpath(".//*[@data-learn-category]/option[@value]")}
+            for badge in target.xpath(".//*[@data-learn-entry]/summary/small"):
+                row = badge.getparent().getparent().getparent()
+                category = row.get("data-category")
+                if category not in categories:
+                    raise ValueError("Untranslated FAQ category")
+                badge.text = categories[category]
+        for node in doc.xpath("//nav[contains(@class,'breadcrumbs')]//a"):
+            if node.text_content().strip() == "Home":
+                node.text = "Início"
+        for node in doc.xpath("//nav[contains(@class,'breadcrumbs')]//span"):
+            node.text = page_title
+        one(doc, "//title").text = page_title + " — OCF"
+        intro = target.find(".//p")
+        if intro is None:
+            raise ValueError(f"Missing Portuguese Learn intro: {route}")
+        for n in doc.xpath("//meta[@name='description' or @property='og:description']"):
+            n.set("content", intro.text_content())
+        for n in doc.xpath("//meta[@property='og:title']"):
+            n.set("content", page_title + " — OCF")
+        # Retarget only exact local site pages already present in the checked
+        # locale map. Preserve citations, external URLs and unknown routes.
+        for anchor in target.xpath(".//a[@href]"):
+            parts = urlsplit(anchor.get("href"))
+            if parts.netloc == "ocfproject.org" and parts.path.lstrip("/") in routes:
+                anchor.set("href", urlunsplit(("", "", PREFIX + "pt-br/" + parts.path.lstrip("/"), parts.query, parts.fragment)))
+                anchor.set("hreflang", LOCALE)
+        doc = shell(doc, route, routes, rebasing="english")
+        script = one(doc, "//script[contains(@src,'knowledge-base.js')]")
+        script.set("src", PREFIX + "pt-br/assets/knowledge-base.js")
+        output = local / route / "index.html"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(encode(doc))
+        route_counts[route] = expected
+    return {"canonical_counts":counts, "route_entries":route_counts}
+
+
+def audit_learn_links(english, rendered):
+    """Verify local Learn targets and fragments without contacting citations."""
+    @lru_cache
+    def ids(path):
+        return set(document(path.read_bytes()).xpath("//@id"))
+
+    checked = 0
+    for route in LEARN_ROUTES:
+        base = PREFIX + "pt-br/" + route
+        page = rendered / "pt-br" / route / "index.html"
+        for href in document(page.read_bytes()).xpath("//main//a/@href"):
+            url = urlsplit(urljoin(base, href))
+            if url.netloc or not url.path.startswith(PREFIX):
+                continue
+            relative = url.path.removeprefix(PREFIX)
+            root = rendered if relative.startswith("pt-br/") else english
+            target = root / relative
+            if target.is_dir():
+                target /= "index.html"
+            if not target.is_file() or (
+                url.fragment and target.suffix == ".html" and unquote(url.fragment) not in ids(target)
+            ):
+                raise ValueError(f"Broken Learn target in {route}: {href}")
+            checked += 1
+    return checked
+
+
 def build(english, core, audio, receipt, out):
     if out.exists() or any(out.resolve().is_relative_to(p.resolve()) for p in (english, core, audio)):
         raise ValueError("Need new scratch output outside all inputs")
@@ -219,7 +343,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "affirmations/", "my-morning/", *guide_routes}
+    routes = {"", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -243,6 +367,7 @@ def build(english, core, audio, receipt, out):
             page.write_bytes(encode(shell(document(page.read_bytes()), route, routes, rebasing="locale", practice=True)))
         home = module(TOOLS / "preview-pt-br-home.py")
         (local / "index.html").write_bytes(encode(shell(document(home.render((english / "index.html").read_bytes())), "", routes, rebasing="locale")))
+        learn = render_learn(repo, english, rendered, routes)
         events = set()
         total = 0
         for fid, transcript in transcripts.items():
@@ -254,11 +379,12 @@ def build(english, core, audio, receipt, out):
             total += len(transcript["events"])
         if (total, len(events)) != (2556, 235):
             raise ValueError("Transcript projection is incomplete")
+        learn["staging_links_and_fragments"] = audit_learn_links(english, rendered)
         (rendered / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         report = {"site": "private route composition", "publicActivation": False,
                   "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
                   "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
-                  "script_events": total, "script_keys": len(events)}
+                  "script_events": total, "script_keys": len(events), "learn": learn}
         (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rendered.rename(out)
     return report

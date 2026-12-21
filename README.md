@@ -86,15 +86,20 @@ python tools/preview-pt-br-routes.py --english . --core /tmp/pinned-core \
 node tools/test-pt-br-routes.cjs . /tmp/ocf-pt-br-routes
 ```
 
-The receipt maps 62 equivalent routes: home, 59 function guides, Affirmations,
-and My Morning. Each guide uses its real static page layout, canonical title,
+The receipt maps 67 equivalent routes: home, 59 function guides, Affirmations,
+My Morning, and five Learn pages. The Learn pages preserve 154 Glossary entries,
+118 FAQ and practical tips, 130 source records and 50 Miranon records by
+stable ID on the existing documentation shell. A link audit checks staged
+Learn paths and fragments without fetching or modifying external citations.
+Chrome checks the accent-insensitive search, translated category/status labels,
+and automatic opening of deep-linked results. Each guide uses its real static page layout, canonical title,
 description and eligible cue IDs, and includes the complete untimed Portuguese
 script as both on-page text and a TXT download. English audio identity and
 timed transcript companions are unchanged. The exact 783-ID affirmation
 display overlay preserves the canonical storage model and existing favorites.
 
 This is neither a public language switch nor full site localization: the
-guide directory, FAQ, Glossary, remaining pages, and some explanatory and
-dynamic guide UI are not yet localized. Those routes still lead to their real
+guide directory, remaining non-Learn pages, and some explanatory and dynamic
+guide UI are not yet localized. Those routes still lead to their real
 English equivalents where present. Do not deploy the output or register the
 locale from this receipt alone.
