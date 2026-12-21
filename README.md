@@ -50,3 +50,22 @@ be integrated and checked before adding the locale to the picker. When added,
 Brazilian Portuguese must match the exact `pt-BR` browser tag. This does not
 authorize Portuguese from Portugal as a browser fallback or re-label the
 official English recordings.
+
+The private home-route rehearsal uses those same chrome translations and
+the full Portuguese home text, including the exact pinned Portuguese function
+names and Relax cue from Core `cd221c5d39d21a071419607753f546948287b13e`.
+Run these commands against the generated staging tree from an isolated
+checkout:
+
+```sh
+python tools/preview-pt-br-home.py --english-site . --output /tmp/ocf-pt-br-preview
+node tools/test-pt-br-home.cjs . /tmp/ocf-pt-br-preview
+```
+
+The output is intentionally a home-only preview, not a standalone copy of the
+site. The browser test serves it under the real staging path using the original
+shared CSS, theme and other assets; untranslated destinations still lead to
+their real English routes and are marked `hreflang="en-US"`. No picker
+registration, automatic redirect, generated page in the repository, or
+production publication occurs. Dynamic messages and the full set of localized
+routes remain to be integrated.
