@@ -1,0 +1,52 @@
+{
+  "approved_relationship_count": 34,
+  "audio_asset_count": 356,
+  "builder": "ocf.audio-library-pages/1",
+  "catalog_schema_version": 3,
+  "catalog_sha256": "ad49e049bf49964a8ddf300a2352d58a66a4a99ccde553f6f1c1600fd2cc5eee",
+  "category_count": 12,
+  "file_count": 569,
+  "function_count": 59,
+  "function_session_count": 175,
+  "guide_export_sha256": "919077999127294f4db1bed4e9fbf4c3437794cc07321924b2a029777aa5c91b",
+  "guide_exporter": "ocf.public-site-guides/1",
+  "historical_mapping_count": 44,
+  "historical_name_count": 95,
+  "historical_name_kind_counts": {
+    "former-primary": 24,
+    "former-teaching": 35,
+    "former-title": 34,
+    "legacy-phrase": 2
+  },
+  "historical_reference_sha256": "98e3a8e6dc4058c07b08291bcc79ba069eeba015590a5f9e5ba72eb46e09714a",
+  "locale": "en-US",
+  "preparation_session_count": 3,
+  "publication_or_listening_approval_inferred": false,
+  "published_releases": [
+    {
+      "publication_manifest_sha256": "d8570d6083d7253a47da93f3cc6a819c19c8e1af7a21d9f4024bb8286793bab0",
+      "source_ocf_commit": "b9bc478b1fecf527b1c855809364ee9235753c78",
+      "tag": "audio-0.3.0"
+    },
+    {
+      "publication_manifest_sha256": "d75262e2ebd70fcb768bfb6f7cca207fa644bfbee83d6be9cfa94924319e3c43",
+      "source_ocf_commit": "3bcb8c13214d4d934fb1cddfbe360103c7be0778",
+      "tag": "audio-0.2.0"
+    },
+    {
+      "publication_manifest_sha256": "48cb39bcc3dfd7f7e211b3093cd927c3a790cd9ad28d6b47faad956014c85c14",
+      "source_ocf_commit": "0e7ca1199969f41f282b8cff5a5fb0ee459fdb46",
+      "tag": "audio-0.1.0-a6-20261111"
+    }
+  ],
+  "published_session_count": 178,
+  "schema_version": 1,
+  "site_inventory_sha256": "f9c28cfc26dc832587ad3563675df3d5a72ba3dd6ff5e0a9d5bb89a7e8ead875",
+  "source_commit": "22e65458a575e0a876a46f5d76b779521f758dc4",
+  "source_repository": "https://github.com/ocfproject-org/open-consciousness-functions",
+  "source_version": "0.1.0",
+  "transcript_counts": {
+    "txt": 178,
+    "vtt": 178
+  }
+}

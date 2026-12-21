@@ -1,0 +1,1256 @@
+{
+  "functions": [
+    {
+      "audio_available": true,
+      "categories": [
+        "automation"
+      ],
+      "cues": [
+        "Plus Automate"
+      ],
+      "description": "Perform learned skills and activities naturally and automatically, with less conscious effort.",
+      "function_id": "OCF-AUT-001",
+      "href": "functions/OCF-AUT-001/",
+      "primary_category": "automation",
+      "primary_category_label": "Automation",
+      "search_terms": [
+        "Before a recurring situation, choose the response you want to practice making more automatic, such as pausing before answering.",
+        "In a familiar social situation that repeatedly brings up an unwanted response, rehearse a preferred way of responding and later observe what happens.",
+        "Practice a consistent starting routine for a daily activity so that the first step needs less deliberation.",
+        "After identifying an unwanted habit, choose a specific replacement behavior to practice rather than focusing only on what to stop.",
+        "Before a familiar sport or skill drill, rehearse the response you want to become more consistent under ordinary practice conditions."
+      ],
+      "title": "Automatic Action"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body",
+        "foundation"
+      ],
+      "cues": [
+        "Plus Brain Flow"
+      ],
+      "description": "Improve circulation and natural maintenance throughout the brain and neck blood vessels for clearer thinking and concentration.",
+      "function_id": "OCF-BOD-001",
+      "href": "functions/OCF-BOD-001/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "During a quiet wellness practice, direct attention toward a comfortable sense of steadiness in the head and neck without targeting a medical symptom.",
+        "After mentally demanding work, use Brain Flow as a short reflective body-awareness exercise before returning to the task.",
+        "Compare the experience of Brain Flow with Circulation as distinct practices; historical users described using these themes together.",
+        "At rest after a physically demanding day, explore a sense of head-and-neck comfort as part of ordinary recovery.",
+        "After Relax, bring attention to the Brain Flow intention during a calm, nonmedical self-care session."
+      ],
+      "title": "Brain Flow"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body",
+        "foundation"
+      ],
+      "cues": [
+        "Plus Circulate"
+      ],
+      "description": "Improve blood circulation throughout the body, delivering oxygen and nutrients while maintaining healthy blood vessels.",
+      "function_id": "OCF-BOD-002",
+      "href": "functions/OCF-BOD-002/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "While resting comfortably, explore the feeling or imagery of smooth circulation through your arms and legs.",
+        "Following a long period of sitting, use Circulation as an optional awareness practice alongside ordinary movement breaks.",
+        "Compare Circulation with Brain Flow to learn which purpose and imagery each function actually teaches.",
+        "Include Circulation as a distinct optional practice when exploring the historical Tune-Up-centered self-care suggestions."
+      ],
+      "title": "Circulation"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Comfort"
+      ],
+      "description": "Ease physical discomfort in a selected area of the body.",
+      "function_id": "OCF-BOD-003",
+      "href": "functions/OCF-BOD-003/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "In a safe, nonurgent situation involving familiar mild discomfort, practice shifting attention toward a sense of ease while remaining aware of symptoms.",
+        "After Relax, use Comfort to explore a calmer relationship with everyday muscular tension.",
+        "For an ordinary minor itch, explore the temporary comfort intention without ignoring a continuing or worsening cause.",
+        "When minor familiar discomfort interferes with winding down, use Comfort as an optional settling practice before bedtime."
+      ],
+      "title": "Comfort"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body",
+        "lifestyle"
+      ],
+      "cues": [
+        "Plus Detox"
+      ],
+      "description": "Enhance the body's natural cleansing, detoxification, and renewal processes.",
+      "function_id": "OCF-BOD-004",
+      "href": "functions/OCF-BOD-004/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "After an occasion of overeating or overindulgence, choose a gentle reset-oriented self-care intention without interpreting the practice as toxin removal."
+      ],
+      "title": "Detox"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body",
+        "lifestyle"
+      ],
+      "cues": [
+        "Plus Satisfied"
+      ],
+      "description": "Control unnecessary food cravings, recognize genuine hunger, and make deliberate eating choices.",
+      "function_id": "OCF-BOD-005",
+      "href": "functions/OCF-BOD-005/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "Before deciding to eat, pause and distinguish physical hunger from an automatic urge to snack.",
+        "At a regular meal, practice noticing satisfaction and choosing an amount that meets your needs.",
+        "Explore Appetite Choice alongside Nutricia in the historically documented weight-management pairing described by Barbara Bullard, while keeping adequate nourishment central.",
+        "If a repeated eating pattern is the main concern, compare Appetite Choice with the distinct Habit Freedom practice.",
+        "When deciding whether to have a treat, use the function as a moment for conscious choice rather than a rigid food rule."
+      ],
+      "title": "Appetite Choice"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Heart Flow"
+      ],
+      "description": "Improve heart function, circulation, and natural cardiovascular maintenance.",
+      "function_id": "OCF-BOD-006",
+      "href": "functions/OCF-BOD-006/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "Explore Heart Flow and Body Tune-Up as separate practices; the 1990 wishlist specifically proposed that pairing for overnight listening.",
+        "Compare Heart Flow with Circulation to distinguish their intended attention targets rather than treating them as medical interventions.",
+        "At the end of a stressful day, use Heart Flow as a calm body-awareness reflection.",
+        "During an easy, unforced breathing period, pair a calm heart-centered intention with ordinary breathing awareness."
+      ],
+      "title": "Heart Flow"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Balance Blood Pressure"
+      ],
+      "description": "Regulate blood pressure naturally, adapting heart and blood vessel function to the body's changing needs.",
+      "function_id": "OCF-BOD-007",
+      "href": "functions/OCF-BOD-007/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "Note how stressful situations feel in your body and compare the experience with a separate Relax session.",
+        "Use a gentle bedtime relaxation intention while maintaining any prescribed monitoring and care."
+      ],
+      "title": "Blood Pressure Balance"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Immune Ready"
+      ],
+      "description": "Improve immune readiness, threat recognition, protective responses, and recovery while preserving healthy tissue.",
+      "function_id": "OCF-BOD-008",
+      "href": "functions/OCF-BOD-008/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "During a wellness meditation, imagine coordinated protective processes and a return to ordinary balance.",
+        "Review the 1991 report describing Immunizing, Circulation and De-Discomfort as a historical combination, not a proven therapeutic protocol.",
+        "Compare Immune Readiness with Body Tune-Up when choosing the intended theme for a nonmedical self-care session."
+      ],
+      "title": "Immune Readiness"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Breathe Better"
+      ],
+      "description": "Improve breathing efficiency, respiratory function, and natural airway maintenance.",
+      "function_id": "OCF-BOD-009",
+      "href": "functions/OCF-BOD-009/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "While relaxed, notice easy, natural breathing without forcing a longer inhale, exhale or breath hold.",
+        "After Relax, explore Breathe Better as a separate practice focused on respiratory comfort.",
+        "Compare the focused breathing intention with the broader Body Tune-Up intention to choose which practice suits a quiet session."
+      ],
+      "title": "Breathe Better"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body",
+        "lifestyle"
+      ],
+      "cues": [
+        "Plus Food More",
+        "Plus Food Less"
+      ],
+      "description": "Adjust how your body utilizes food energy and nourishment, from fuller utilization to reduced unnecessary storage.",
+      "function_id": "OCF-BOD-010",
+      "href": "functions/OCF-BOD-010/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "When choosing the Food More mode, reflect on adequate nourishment and a sense of receiving what you need from regular meals.",
+        "When choosing the Food Less mode, reflect on satisfaction and avoiding unnecessary retention without restricting required nutrition.",
+        "Explore Nutricia and Eat/No Eat together for a weight-management intention, as Barbara Bullard explicitly described in the 1993 Odyssey Part II account.",
+        "In the existing OCF weight-management chain, use Nutricia before Appetite Choice, with Habit Freedom when needed and Detox as an optional separate final practice."
+      ],
+      "title": "Nutricia"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body",
+        "lifestyle"
+      ],
+      "cues": [
+        "Plus Hormone Balance"
+      ],
+      "description": "Balance hormonal changes throughout life for greater physical comfort, emotional stability, and mental clarity.",
+      "function_id": "OCF-BOD-011",
+      "href": "functions/OCF-BOD-011/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "For menopause-related changes, use this as an optional emotional and body-awareness reflection, separate from medical symptom management."
+      ],
+      "title": "Hormonal Transitions"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body",
+        "sensory"
+      ],
+      "cues": [
+        "Plus Sex More",
+        "Plus Sex Less"
+      ],
+      "description": "Increase or decrease sexual desire, arousal, and responsiveness.",
+      "function_id": "OCF-BOD-012",
+      "href": "functions/OCF-BOD-012/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "Reflect on your own level of sexual interest and whether you want a subjective shift toward MORE or LESS."
+      ],
+      "title": "Sex Drive"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Tune Up"
+      ],
+      "description": "Enhance whole-body healing, repair, regeneration, and maintenance, with optional attention to specific areas.",
+      "function_id": "OCF-BOD-013",
+      "href": "functions/OCF-BOD-013/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "Use Body Tune-Up as a broad, nonmedical self-care exercise when no single body area is the intended focus.",
+        "At the end of an active day, explore Body Tune-Up as a reflective practice before a separate Restorative Sleep session.",
+        "When choosing between body-oriented functions, use Body Tune-Up for broad awareness rather than a specific Circulation or Seeing intention.",
+        "Explore the 1990 requested Heart Flow and Tune-Up pairing as separate, optional practices for evening relaxation."
+      ],
+      "title": "Body Tune-Up"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Regenerate"
+      ],
+      "description": "Regenerate and restore damaged, weakened, or missing structures in a selected body part.",
+      "function_id": "OCF-BOD-014",
+      "href": "functions/OCF-BOD-014/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "Compare Regenerate with Body Tune-Up to choose between a renewal theme and a maintenance theme.",
+        "Explore Inner Power separately when the intended goal is confidence or vitality rather than physical regeneration imagery."
+      ],
+      "title": "Regenerate"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "body"
+      ],
+      "cues": [
+        "Plus Numb",
+        "Plus Release"
+      ],
+      "description": "Temporarily reduce sensation and discomfort in a selected body area, restoring normal sensitivity when desired.",
+      "function_id": "OCF-BOD-015",
+      "href": "functions/OCF-BOD-015/",
+      "primary_category": "body",
+      "primary_category_label": "Body",
+      "search_terms": [
+        "For a nonurgent, minor itch, explore temporary changes in perceived sensation while staying aware of any underlying cause.",
+        "If you practice temporary numbing, explicitly return to normal awareness afterward using the documented release procedure.",
+        "Compare Temporary Numbing and Comfort so you can choose the appropriate nonmedical, reversible practice instead of treating them as interchangeable."
+      ],
+      "title": "Temporary Numbing"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "cognition",
+        "experimental"
+      ],
+      "cues": [
+        "Plus Access Info"
+      ],
+      "description": "Access stored knowledge, memories, and information, connecting what you've learned to answer questions.",
+      "function_id": "OCF-COG-001",
+      "href": "functions/OCF-COG-001/",
+      "primary_category": "cognition",
+      "primary_category_label": "Cognition",
+      "search_terms": [
+        "When trying to remember a detail you have encountered before, use Information Access as a prompt to search your own memory and verify the result.",
+        "During brainstorming, let relevant associations arise before checking them against your notes or other reliable sources.",
+        "With a clearly stated question, explore what memories or intuitions feel relevant without assuming the answer is externally sourced knowledge.",
+        "Compare Information Access with Recall: one invites broader associations, while the other targets remembered material.",
+        "Record an apparent insight along with what you already knew and what would be needed to confirm it."
+      ],
+      "title": "Information Access"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "cognition"
+      ],
+      "cues": [
+        "Plus Calculate"
+      ],
+      "description": "Improve mathematical understanding, memory, calculation speed, accuracy, pattern recognition, and problem-solving.",
+      "function_id": "OCF-COG-002",
+      "href": "functions/OCF-COG-002/",
+      "primary_category": "cognition",
+      "primary_category_label": "Cognition",
+      "search_terms": [
+        "During routine mental arithmetic practice, work with simple numbers and check the answers afterward.",
+        "While estimating a household budget, use the practice to keep attention on the numbers and verify totals with a calculator.",
+        "Experiment with logical or symbolic reasoning exercises, an extension explicitly requested in the 1990 wishlist.",
+        "Before a low-stakes math practice session, use the function as an intention for calmer engagement rather than as a substitute for learning the method.",
+        "When making a quick numerical estimate, calculate mentally and then compare it with an exact result."
+      ],
+      "title": "Mental Calculation"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "cognition"
+      ],
+      "cues": [
+        "Plus Open",
+        "Plus Closed"
+      ],
+      "description": "Open communication with your total self for deeper reflection, insight, and understanding.",
+      "function_id": "OCF-COG-003",
+      "href": "functions/OCF-COG-003/",
+      "primary_category": "cognition",
+      "primary_category_label": "Cognition",
+      "search_terms": [
+        "Explore Contemplation as part of a grounding or centering practice, a use suggested in the 1990 wishlist.",
+        "In a safe resting place outdoors, use Contemplation to observe concerns and settle before continuing an activity.",
+        "Use a Contemplation session to examine a mental image or creative question without requiring unusual sensory experiences.",
+        "Start with a clear question, use the documented opening command, and finish by using the appropriate closing command."
+      ],
+      "title": "Contemplation"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "cognition"
+      ],
+      "cues": [
+        "Plus Imprint",
+        "Plus Recall"
+      ],
+      "description": "Capture and retain information and experiences for clear, reliable recall.",
+      "function_id": "OCF-COG-004",
+      "href": "functions/OCF-COG-004/",
+      "primary_category": "cognition",
+      "primary_category_label": "Cognition",
+      "search_terms": [
+        "After studying a key concept, deliberately select it for Imprint and return to the material later to test retrieval.",
+        "Use Imprint to remember when to use another learned function; a 1989 participant described doing this with Nutricia.",
+        "After an important experience, select a few concrete details you want to remember and later compare your recollection with written notes.",
+        "During foreign-language study, use Imprint with a small set of vocabulary and check retention during later recall practice.",
+        "After deliberately imprinting selected information, use Recall at a later time to practice retrieving it."
+      ],
+      "title": "Imprint"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "cognition"
+      ],
+      "cues": [
+        "Plus Options"
+      ],
+      "description": "Discover new possibilities, explore alternative choices, and understand potential outcomes.",
+      "function_id": "OCF-COG-005",
+      "href": "functions/OCF-COG-005/",
+      "primary_category": "cognition",
+      "primary_category_label": "Cognition",
+      "search_terms": [
+        "When facing several plausible choices, use Options to list alternatives before deciding.",
+        "While exploring a possible vocation change, use Options to brainstorm realistic alternatives and research them afterward.",
+        "Before future-oriented visualization or planning, use Options to make room for more than one possible direction.",
+        "When a project seems blocked, identify three alternative approaches before selecting a next step.",
+        "Explore Options before Manifest when you want to compare possible goals before selecting one intention."
+      ],
+      "title": "Options"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "cognition"
+      ],
+      "cues": [
+        "Plus Recall"
+      ],
+      "description": "Recall past experiences, memories, and learned information with greater clarity and detail.",
+      "function_id": "OCF-COG-006",
+      "href": "functions/OCF-COG-006/",
+      "primary_category": "cognition",
+      "primary_category_label": "Cognition",
+      "search_terms": [
+        "Before a practice quiz, use Recall to bring to mind material you have already learned, then verify your answer.",
+        "While practicing a new language, try to retrieve previously learned words before looking at the answer.",
+        "Try to remember a name or detail from a recent conversation and check your recollection if accuracy matters.",
+        "Recall a constructive group experience or pleasant memory as part of a personal appreciation practice.",
+        "After an Imprint session, return at a later interval and practice recall without treating a vivid memory as infallible."
+      ],
+      "title": "Recall"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "cognition",
+        "performance"
+      ],
+      "cues": [
+        "Plus Think"
+      ],
+      "description": "Faster, clearer thinking, sharper reasoning, and more accurate problem-solving.",
+      "function_id": "OCF-COG-007",
+      "href": "functions/OCF-COG-007/",
+      "primary_category": "cognition",
+      "primary_category_label": "Cognition",
+      "search_terms": [
+        "Before a conversation, use Think Fast as a mental-fluency intention and take time to listen carefully as well.",
+        "During a study session, compare Think Fast with Imprint to distinguish processing ideas from retaining them.",
+        "During a short, low-stakes brainstorm, generate several options before evaluating their quality.",
+        "While rehearsing foreign-language responses, explore Think Fast alongside ordinary speaking and retrieval practice."
+      ],
+      "title": "Think Fast"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "communication"
+      ],
+      "cues": [
+        "Plus Speak Up"
+      ],
+      "description": "Clear, fluent, confident speaking and reading aloud, with natural expression and precise pronunciation.",
+      "function_id": "OCF-COM-001",
+      "href": "functions/OCF-COM-001/",
+      "primary_category": "communication",
+      "primary_category_label": "Communication",
+      "search_terms": [
+        "Before answering a question in class or a meeting, use Speak Up as a confidence and expression intention.",
+        "When you need to explain a concern respectfully, use Speak Up to prepare clear words rather than to control the other person's reaction.",
+        "During foreign-language conversation practice, focus on expressing familiar material even if mistakes happen."
+      ],
+      "title": "Speak Up"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "emergency",
+        "foundation"
+      ],
+      "cues": [
+        "Plus Injury Response"
+      ],
+      "description": "Enhance automatic protection, healing, and recovery following physical injury.",
+      "function_id": "OCF-EMG-001",
+      "href": "functions/OCF-EMG-001/",
+      "primary_category": "emergency",
+      "primary_category_label": "Emergency",
+      "search_terms": [
+        "After contacting emergency services or beginning appropriate first aid for an injury, use Injury Response only as an optional composure cue if it does not interrupt care.",
+        "During a nonemergency rehearsal, review which real-world first-aid actions come before any optional self-regulation practice."
+      ],
+      "title": "Injury Response"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "emergency"
+      ],
+      "cues": [
+        "Plus Toxic Clear"
+      ],
+      "description": "Enhance the body's response to harmful substances through protection, detoxification, and elimination.",
+      "function_id": "OCF-EMG-002",
+      "href": "functions/OCF-EMG-002/",
+      "primary_category": "emergency",
+      "primary_category_label": "Emergency",
+      "search_terms": [
+        "For a possible toxic exposure, contact Poison Control or emergency services first; use Toxic Exposure Response only as an optional composure practice that does not delay assistance.",
+        "While receiving professional exposure instructions, prioritize following them; any self-directed practice must remain secondary.",
+        "During an emergency-readiness review, distinguish Toxic Exposure Response from the unrelated nonmedical Detox imagery function."
+      ],
+      "title": "Toxic Exposure Response"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "emotion",
+        "foundation"
+      ],
+      "cues": [
+        "Plus Let Go"
+      ],
+      "description": "Release unwanted emotions and emotional tension, restoring calm and clarity.",
+      "function_id": "OCF-EMO-001",
+      "href": "functions/OCF-EMO-001/",
+      "primary_category": "emotion",
+      "primary_category_label": "Emotion",
+      "search_terms": [
+        "After a frustrating interaction, explore Let Go to loosen initial anger before choosing what to do next.",
+        "When a minor thought keeps pulling attention away from a task, use Let Go to shift attention without pretending the concern never existed.",
+        "Before a consequential decision, make room for immediate emotions to settle and then revisit the actual evidence.",
+        "Explore Let Go followed by Reset as separate practices; survey participants described using that pairing.",
+        "During grief, use Let Go only for a selected moment of tension if wanted, without trying to erase meaningful feelings or memories."
+      ],
+      "title": "Let Go"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "emotion",
+        "foundation"
+      ],
+      "cues": [
+        "Plus Offload"
+      ],
+      "description": "Release unwanted thoughts and recurring emotional patterns to clear mental interference.",
+      "function_id": "OCF-EMO-002",
+      "href": "functions/OCF-EMO-002/",
+      "primary_category": "emotion",
+      "primary_category_label": "Emotion",
+      "search_terms": [
+        "Identify a recurring thought that interferes with your goals and explore reducing its grip while retaining relevant learning.",
+        "After a conflict continues to occupy attention, use Offload as a distinct longer-pattern practice rather than an immediate Let Go substitute.",
+        "During a period of loss, explore Offload for specific overwhelming mental patterns while preserving memory and allowing feelings to be present.",
+        "When working on a chosen habit, explore Offload for recurring thoughts that make the behavior harder to change."
+      ],
+      "title": "Offload"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "emotion",
+        "communication"
+      ],
+      "cues": [
+        "Plus Empathize"
+      ],
+      "description": "Connect and communicate with another being through empathy, intuition, and total-self awareness beyond physical senses.",
+      "function_id": "OCF-EMO-003",
+      "href": "functions/OCF-EMO-003/",
+      "primary_category": "emotion",
+      "primary_category_label": "Emotion",
+      "search_terms": [
+        "Before a conversation, reflect on what another person might be experiencing without assuming you know their thoughts.",
+        "During disagreement, use Empathize as a reminder to listen and ask questions before offering conclusions.",
+        "Explore Empathize when trying to respond thoughtfully to someone who is disappointed or stressed.",
+        "After a perspective-taking reflection, use Speak Up to communicate your own needs clearly and respectfully.",
+        "When spending time with an animal, observe its actual behavior and practice respectful attention rather than assuming telepathic understanding."
+      ],
+      "title": "Empathize"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "experimental",
+        "foundation"
+      ],
+      "cues": [
+        "Plus Manifest"
+      ],
+      "description": "Manifest a chosen outcome within a desired timeframe through intention and total-self alignment.",
+      "function_id": "OCF-EXP-001",
+      "href": "functions/OCF-EXP-001/",
+      "primary_category": "experimental",
+      "primary_category_label": "Experimental",
+      "search_terms": [
+        "Choose a concrete goal and a realistic completion time, then identify the actions needed to work toward it.",
+        "For a pile of paperwork or assignments, set an intention to finish a defined portion by a selected time, as Barbara Bullard described for grading.",
+        "After considering several alternatives with Options, use Manifest for the one future condition you actually choose.",
+        "While reviewing personal finances, set an intention for a responsible planning action rather than expecting a financial outcome without action."
+      ],
+      "title": "Manifest"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "experimental"
+      ],
+      "cues": [
+        "Plus Insulate",
+        "Plus Cancel",
+        "Plus Release"
+      ],
+      "description": "Adaptively insulate against unwanted physical, environmental, emotional, and energetic influences.",
+      "function_id": "OCF-EXP-002",
+      "href": "functions/OCF-EXP-002/",
+      "primary_category": "experimental",
+      "primary_category_label": "Experimental",
+      "search_terms": [
+        "On an ordinary outdoor break, use temperature-comfort imagery only as a supplement to appropriate clothing and weather precautions.",
+        "Before resting in an unfamiliar room, explore a comfortable temperature intention while also adjusting the actual bedding or thermostat."
+      ],
+      "title": "Insulate"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "experimental"
+      ],
+      "cues": [
+        "Plus Dissolve"
+      ],
+      "description": "Dissolve unwanted beliefs, expectations, emotional responses, and recurring patterns.",
+      "function_id": "OCF-EXP-003",
+      "href": "functions/OCF-EXP-003/",
+      "primary_category": "experimental",
+      "primary_category_label": "Experimental",
+      "search_terms": [
+        "Identify one specific limiting belief and reflect on a more realistic alternative that preserves what you have learned.",
+        "After noticing a repeating reaction to uncertainty, explore loosening the reaction without claiming it will eliminate risk.",
+        "Use Dissolve for a clearly chosen belief or response, and select Offload instead when the target is recurring mental interference."
+      ],
+      "title": "Dissolve"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "experimental"
+      ],
+      "cues": [
+        "Plus Clear Zone",
+        "Plus Clear Zone, Observe",
+        "Plus Clear Zone, Suspend"
+      ],
+      "description": "Maintain a clear personal zone that naturally discourages unwanted insect contact.",
+      "function_id": "OCF-EXP-005",
+      "href": "functions/OCF-EXP-005/",
+      "primary_category": "experimental",
+      "primary_category_label": "Experimental",
+      "search_terms": [],
+      "title": "Clear Zone"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "experimental"
+      ],
+      "cues": [
+        "Plus Intuition"
+      ],
+      "description": "Access intuitive guidance through your total self, higher self, and wider consciousness.",
+      "function_id": "OCF-EXP-006",
+      "href": "functions/OCF-EXP-006/",
+      "primary_category": "experimental",
+      "primary_category_label": "Experimental",
+      "search_terms": [
+        "When you notice a strong hunch, record it and later check whether it corresponded to verifiable information.",
+        "Compare a waking intuitive impression with a separate Sleep Insight question, recording what actually happened afterward."
+      ],
+      "title": "Intuition"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "experimental"
+      ],
+      "cues": [
+        "Plus Inflate",
+        "Plus Deflate"
+      ],
+      "description": "Form a spinning Energy Ball around yourself or a chosen space, fill it with qualities you choose, and keep it around you or draw it back within.",
+      "function_id": "OCF-EXP-007",
+      "href": "functions/OCF-EXP-007/",
+      "primary_category": "experimental",
+      "primary_category_label": "Experimental",
+      "search_terms": [
+        "Set an intention before meditation, or use the familiar image to settle distractions as you begin.",
+        "Take a brief centering pause before public speaking or a difficult conversation.",
+        "As a visualization exercise, choose a quality such as calm or steadiness, and decide whether to keep the image or draw it back within."
+      ],
+      "title": "Energy Ball"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "foundation",
+        "performance"
+      ],
+      "cues": [
+        "Plus Energize"
+      ],
+      "description": "Access and direct M energy toward chosen goals, including vitality, strength, restoration, protection, and mental clarity.",
+      "function_id": "OCF-FND-001",
+      "href": "functions/OCF-FND-001/",
+      "primary_category": "foundation",
+      "primary_category_label": "Foundation",
+      "search_terms": [
+        "Before a routine task that calls for enthusiasm, use Access to Energy as an intention for readiness."
+      ],
+      "title": "Access to Energy"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "foundation",
+        "cognition"
+      ],
+      "cues": [
+        "Plus Focus"
+      ],
+      "description": "Strengthen concentration, sustain attention, and reduce distractions.",
+      "function_id": "OCF-FND-002",
+      "href": "functions/OCF-FND-002/",
+      "primary_category": "foundation",
+      "primary_category_label": "Foundation",
+      "search_terms": [
+        "Before reading a course chapter, use Focus to direct attention to the selected material.",
+        "After an interruption while coding, choose the next concrete problem and use Focus to return attention to it.",
+        "During safe skills practice such as walking a familiar path, keep attention on the immediate task and surroundings.",
+        "While reading something challenging, use Focus to keep attention on the current passage, taking breaks as needed.",
+        "Before using Imprint during study, use Focus as a separate attention-setting practice."
+      ],
+      "title": "Focus"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "foundation",
+        "body"
+      ],
+      "cues": [
+        "Plus Recharge"
+      ],
+      "description": "Enter a short, restorative sleep and awaken refreshed, alert, and energized.",
+      "function_id": "OCF-FND-003",
+      "href": "functions/OCF-FND-003/",
+      "primary_category": "foundation",
+      "primary_category_label": "Foundation",
+      "search_terms": [
+        "After a short rest, use Quick Recharge to return to a routine activity feeling more ready to engage.",
+        "During a sluggish morning, compare Quick Recharge with Reset before choosing which intention fits the moment."
+      ],
+      "title": "Quick Recharge"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "foundation",
+        "body"
+      ],
+      "cues": [
+        "Plus Relax"
+      ],
+      "description": "Release physical and mental tension, restoring deep relaxation and calm.",
+      "function_id": "OCF-FND-004",
+      "href": "functions/OCF-FND-004/",
+      "primary_category": "foundation",
+      "primary_category_label": "Foundation",
+      "search_terms": [
+        "Before a presentation or language-practice session, use Relax to settle ordinary nervousness.",
+        "During an evening wind-down, use Relax to shift out of the day's activity before sleep.",
+        "Following a frustrating conversation, use Relax to notice and release physical tension before deciding what to say next.",
+        "Before focused study, use Relax as an optional preparatory stage rather than duplicating a full induction inside a chain.",
+        "During a safe rest stop, use Relax and Contemplation separately to settle anticipatory worry, as a historical hiker described."
+      ],
+      "title": "Relax"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "foundation"
+      ],
+      "cues": [
+        "Plus Reset"
+      ],
+      "description": "Shift from tiredness and low energy to renewed alertness, clarity, strength, and confidence.",
+      "function_id": "OCF-FND-005",
+      "href": "functions/OCF-FND-005/",
+      "primary_category": "foundation",
+      "primary_category_label": "Foundation",
+      "search_terms": [
+        "When feeling temporarily flat or worn down, use Reset to orient toward a clearer, more active state.",
+        "After waking from ordinary sleep, use Reset as a deliberate transition into daytime activity.",
+        "After using Let Go for immediate frustration, explore Reset as a separate reorientation practice.",
+        "Before the first planned activity of the day, use Reset as an intention to become more alert and ready.",
+        "Choose Reset when the goal is to shift out of an unwanted state, and Quick Recharge when the goal is a brief refresh."
+      ],
+      "title": "Reset"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "foundation"
+      ],
+      "cues": [
+        "Plus Release"
+      ],
+      "description": "End selected temporary OCF applications without losing learned abilities.",
+      "function_id": "OCF-FND-006",
+      "href": "functions/OCF-FND-006/",
+      "primary_category": "foundation",
+      "primary_category_label": "Foundation",
+      "search_terms": [
+        "When a temporary function application is complete, use the appropriate documented release or closing action rather than leaving it ambiguous.",
+        "If a practice feels overstimulating, stop and return to ordinary surroundings; historical users described Release as part of ending activation.",
+        "Check whether a particular function has its own Cancel or close command; do not assume a general Release is interchangeable."
+      ],
+      "title": "Release"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "lifestyle",
+        "emotion"
+      ],
+      "cues": [
+        "Plus Free This Habit"
+      ],
+      "description": "Eliminate unwanted habits and automatic behavior patterns.",
+      "function_id": "OCF-LIF-001",
+      "href": "functions/OCF-LIF-001/",
+      "primary_category": "lifestyle",
+      "primary_category_label": "Lifestyle",
+      "search_terms": [
+        "When addressing an unwanted automatic snack routine, identify the specific behavior and choose an alternative response that respects genuine hunger.",
+        "If you routinely delay starting a chosen task, use Habit Freedom as a reflection on the recurring pattern and practice a small replacement step.",
+        "For a chosen smoking-cessation goal, use Habit Freedom only as optional motivation alongside evidence-based cessation support.",
+        "When reflecting on recurring impulsive financial decisions, use Habit Freedom to recognize the pattern and create a concrete independent decision rule."
+      ],
+      "title": "Habit Freedom"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "performance"
+      ],
+      "cues": [
+        "Plus Do This Now"
+      ],
+      "description": "Turn intentions into action, overcome hesitation, build momentum, and follow through to completion.",
+      "function_id": "OCF-PRF-001",
+      "href": "functions/OCF-PRF-001/",
+      "primary_category": "performance",
+      "primary_category_label": "Performance",
+      "search_terms": [
+        "After choosing one manageable next step, use Do This Now to begin rather than continuing to plan.",
+        "When you notice yourself repeatedly postponing a low-stakes task, pick a two-minute starting action and begin it.",
+        "After exploring alternatives, select one practical action and use Do This Now as a transition into execution.",
+        "Before a study block, put the materials in front of you and begin the first exercise instead of rehearsing the whole workload.",
+        "At the beginning of a work period, choose a single priority and act on its first step."
+      ],
+      "title": "Do This Now"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "performance",
+        "body"
+      ],
+      "cues": [
+        "Plus Inner Power"
+      ],
+      "description": "Draw on your total self's strength, wisdom, and confidence in everyday life.",
+      "function_id": "OCF-PRF-002",
+      "href": "functions/OCF-PRF-002/",
+      "primary_category": "performance",
+      "primary_category_label": "Performance",
+      "search_terms": [
+        "Before a presentation, reflect on personal strengths and then prepare to communicate clearly.",
+        "After a disappointing result, use Inner Power to reconnect with your existing resources and choose a constructive next action.",
+        "Before a social interaction, use Inner Power as a subjective confidence practice without expecting to control others.",
+        "Before a practice examination, explore confidence and Recall as distinct goals, keeping answer accuracy separate from self-belief.",
+        "Before an important day, name a capability you already have and use Inner Power to focus on exercising it."
+      ],
+      "title": "Inner Power"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "performance",
+        "body"
+      ],
+      "cues": [
+        "Plus Coordinate"
+      ],
+      "description": "Move with greater coordination, speed, and precision.",
+      "function_id": "OCF-PRF-003",
+      "href": "functions/OCF-PRF-003/",
+      "primary_category": "performance",
+      "primary_category_label": "Performance",
+      "search_terms": [
+        "During safe movement practice, explore a sense of smooth rhythm while remaining attentive to the environment.",
+        "Before a familiar sport drill, use Coordination as an intention for steadier, more fluid movement.",
+        "Compare Coordination with Light Foot when deciding whether the goal is rhythm or ease of movement."
+      ],
+      "title": "Coordination"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "performance",
+        "body"
+      ],
+      "cues": [
+        "Plus Light Step"
+      ],
+      "description": "Move with lighter, quieter steps, improved balance, and greater efficiency.",
+      "function_id": "OCF-PRF-004",
+      "href": "functions/OCF-PRF-004/",
+      "primary_category": "performance",
+      "primary_category_label": "Performance",
+      "search_terms": [
+        "During comfortable walking practice, use Light Foot as an intention for ease and smoothness, not as physical protection.",
+        "Before a familiar sport's footwork drill, rehearse a feeling of light, controlled movement.",
+        "Compare Light Foot with Coordination to choose between lightness and rhythm as your immediate focus.",
+        "At a rest stop during a hike, reflect on relaxed foot placement while prioritizing terrain awareness and ordinary safety."
+      ],
+      "title": "Light Foot"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "performance"
+      ],
+      "cues": [
+        "Plus This Day"
+      ],
+      "description": "Shape your day through clear intentions, purposeful action, and favorable opportunities and outcomes.",
+      "function_id": "OCF-PRF-005",
+      "href": "functions/OCF-PRF-005/",
+      "primary_category": "performance",
+      "primary_category_label": "Performance",
+      "search_terms": [
+        "At the beginning of the day, choose a practical tone or intention for how you want to respond to events.",
+        "Choose kindness or appreciation as a theme for how you want to engage with other people today.",
+        "When beginning a busy workday, choose a workable priority rather than treating the function as a substitute for planning."
+      ],
+      "title": "Make Your Day"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "performance",
+        "body"
+      ],
+      "cues": [
+        "Plus Strong Quick"
+      ],
+      "description": "Call upon exceptional strength, speed, and coordination when immediate action is needed.",
+      "function_id": "OCF-PRF-006",
+      "href": "functions/OCF-PRF-006/",
+      "primary_category": "performance",
+      "primary_category_label": "Performance",
+      "search_terms": [
+        "During appropriately supervised sport practice, use Strong-Quick as a confidence intention for a familiar strength-and-speed drill.",
+        "Before a routine, correctly loaded lifting task, focus on sound technique rather than attempting extraordinary strength."
+      ],
+      "title": "Strong-Quick"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sensory"
+      ],
+      "cues": [
+        "Plus Hear More",
+        "Plus Hear Less"
+      ],
+      "description": "Enhance or reduce your awareness of external and internal sounds while strengthening auditory memory and imagination.",
+      "function_id": "OCF-SEN-001",
+      "href": "functions/OCF-SEN-001/",
+      "primary_category": "sensory",
+      "primary_category_label": "Sensory",
+      "search_terms": [
+        "During a quiet conversation or lecture, use Hearing MORE as an intention for attentive listening, not as a change in actual hearing acuity.",
+        "When identifying an everyday sound in a safe setting, deliberately attend to its characteristics and then check the source.",
+        "In a distracting environment, explore Hearing LESS only as a subjective attention practice while retaining awareness of important sounds.",
+        "Compare Hearing LESS with Sleep Easy for noisy sleep surroundings while still using practical noise-control measures.",
+        "While listening at a safe volume, focus on one instrument or pattern and notice details you had not attended to before."
+      ],
+      "title": "Hearing"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sensory"
+      ],
+      "cues": [
+        "Plus See Better"
+      ],
+      "description": "Strengthen physical sight, visual processing, visual memory, and the ability to create and manipulate mental images.",
+      "function_id": "OCF-SEN-002",
+      "href": "functions/OCF-SEN-002/",
+      "primary_category": "sensory",
+      "primary_category_label": "Sensory",
+      "search_terms": [
+        "During a safe visual-observation exercise, notice shapes, contrast and details without assuming a change in eyesight.",
+        "During creative planning, imagine an object and deliberately change one feature of the image.",
+        "After viewing a diagram, picture its main parts and compare your visualization with the original.",
+        "Before drawing or making artwork, mentally rehearse colors, layout and composition.",
+        "Explore Seeing and Hearing as separate complementary perception practices; the 1990 wishlist proposed pairing them on a recording."
+      ],
+      "title": "Seeing"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sensory"
+      ],
+      "cues": [
+        "Plus Smell More",
+        "Plus Smell Less"
+      ],
+      "description": "Strengthen your sense of smell, adjust sensitivity to odors, and enhance your ability to remember and imagine scents.",
+      "function_id": "OCF-SEN-003",
+      "href": "functions/OCF-SEN-003/",
+      "primary_category": "sensory",
+      "primary_category_label": "Sensory",
+      "search_terms": [
+        "While smelling a familiar, safe aroma, use Smell MORE to notice subtle differences in the experience.",
+        "In an ordinary setting with an unpleasant but nonhazardous smell, explore Smell LESS as an attention-shifting intention.",
+        "Compare Smell and Taste as separate sensory-awareness exercises without promising improved sensory function."
+      ],
+      "title": "Smell"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sensory"
+      ],
+      "cues": [
+        "Plus Taste More",
+        "Plus Taste Less"
+      ],
+      "description": "Strengthen your sense of taste, adjust sensitivity to flavors, and enhance your ability to remember and imagine tastes.",
+      "function_id": "OCF-SEN-004",
+      "href": "functions/OCF-SEN-004/",
+      "primary_category": "sensory",
+      "primary_category_label": "Sensory",
+      "search_terms": [
+        "When sampling a safe food, use Taste MORE to attend to flavor and texture details.",
+        "While evaluating a familiar recipe, compare small differences in flavor without judging food safety by taste.",
+        "When a safe food tastes unusually intense, explore Taste LESS as a subjective attention practice.",
+        "Explore Taste and Smell in separate sessions to notice how flavor attention and aroma attention differ."
+      ],
+      "title": "Taste"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sensory"
+      ],
+      "cues": [
+        "Plus Touch More",
+        "Plus Touch Less"
+      ],
+      "description": "Strengthen your sense of touch, adjust sensitivity to physical sensations, and enhance your ability to remember and imagine touch.",
+      "function_id": "OCF-SEN-005",
+      "href": "functions/OCF-SEN-005/",
+      "primary_category": "sensory",
+      "primary_category_label": "Sensory",
+      "search_terms": [
+        "While handling a safe object, use Touch MORE to attend to its texture, temperature and pressure.",
+        "During a craft or art activity, use Touch MORE to notice the feel of tools and materials.",
+        "In a safe environment with nonhazardous tactile distraction, use Touch LESS as a brief subjective attention shift while preserving awareness of injury risks."
+      ],
+      "title": "Touch"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sleep",
+        "body"
+      ],
+      "cues": [
+        "Plus Restorative Sleep"
+      ],
+      "description": "Deep, restorative sleep that enhances the body's natural healing, repair, renewal, and regeneration.",
+      "function_id": "OCF-SLP-001",
+      "href": "functions/OCF-SLP-001/",
+      "primary_category": "sleep",
+      "primary_category_label": "Sleep",
+      "search_terms": [
+        "Before an ordinary night's sleep, use Restorative Sleep as a rest-and-recovery intention.",
+        "After a demanding day, explore Body Tune-Up and then Restorative Sleep as separate self-care exercises.",
+        "At bedtime, set aside the day's tasks and focus on the experience of restorative rest without requiring a particular sleep outcome.",
+        "For familiar minor discomfort at night, compare Comfort with Restorative Sleep as separate practices, without ignoring symptoms."
+      ],
+      "title": "Restorative Sleep"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sleep"
+      ],
+      "cues": [
+        "Plus Sleep"
+      ],
+      "description": "Fall asleep naturally, rest deeply, and awaken at your desired time.",
+      "function_id": "OCF-SLP-002",
+      "href": "functions/OCF-SLP-002/",
+      "primary_category": "sleep",
+      "primary_category_label": "Sleep",
+      "search_terms": [
+        "When ready for bed, use Sleep as a deliberate transition away from waking activity.",
+        "After a separate evening Relax practice, use Sleep to focus on natural sleep onset.",
+        "If you plan a dream-themed evening routine, use Dream Theme to choose the theme before a separate Sleep practice."
+      ],
+      "title": "Sleep"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sleep"
+      ],
+      "cues": [
+        "Plus Dream"
+      ],
+      "description": "Choose the dreams you wish to experience and strengthen your ability to remember them upon awakening.",
+      "function_id": "OCF-SLP-003",
+      "href": "functions/OCF-SLP-003/",
+      "primary_category": "sleep",
+      "primary_category_label": "Sleep",
+      "search_terms": [
+        "Before bedtime, choose a comfortable subject you would like to explore in a dream.",
+        "Use Dream Theme to suggest a gentle setting or story idea for imaginative dreaming.",
+        "On waking, record anything you remember about your dreams without assuming that their content was controlled.",
+        "Compare Dream Theme with Sleep Insight: one concerns dream content, while the other concerns reflecting on a question."
+      ],
+      "title": "Dream Theme"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sleep"
+      ],
+      "cues": [
+        "Plus Sleep Insight"
+      ],
+      "description": "Find answers, explore solutions, and gain deeper understanding through sleep.",
+      "function_id": "OCF-SLP-004",
+      "href": "functions/OCF-SLP-004/",
+      "primary_category": "sleep",
+      "primary_category_label": "Sleep",
+      "search_terms": [
+        "Before sleep, select one manageable question and note whether any useful idea emerges on waking.",
+        "When stuck on a creative or technical problem, record the question before bed and check any morning ideas against reality.",
+        "Keep a notebook nearby to record a possible insight, including nights when no answer appears.",
+        "Compare Sleep Insight with Contemplation when you want additional reflection on a choice."
+      ],
+      "title": "Sleep Insight"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sleep"
+      ],
+      "cues": [
+        "Plus Sleep Easy"
+      ],
+      "description": "Fall asleep, stay asleep, and return to restful sleep despite unfamiliar surroundings, noise, or distractions.",
+      "function_id": "OCF-SLP-005",
+      "href": "functions/OCF-SLP-005/",
+      "primary_category": "sleep",
+      "primary_category_label": "Sleep",
+      "search_terms": [
+        "In a safe unfamiliar sleeping environment, use Sleep Easy to support settling into ordinary sleep.",
+        "When harmless background noise makes settling difficult, use Sleep Easy alongside practical noise management.",
+        "After waking unexpectedly, use Sleep Easy to return attention to natural sleep without forcing it.",
+        "During travel, use Sleep Easy as part of a familiar bedtime ritual while respecting actual rest needs.",
+        "Explore Hearing LESS separately for distracting sounds if appropriate, while preserving awareness of alarms and hazards."
+      ],
+      "title": "Sleep Easy"
+    },
+    {
+      "audio_available": true,
+      "categories": [
+        "sleep",
+        "performance"
+      ],
+      "cues": [
+        "Plus Awake"
+      ],
+      "description": "Increase wakefulness, mental clarity, and physical alertness when you need to stay awake.",
+      "function_id": "OCF-SLP-006",
+      "href": "functions/OCF-SLP-006/",
+      "primary_category": "sleep",
+      "primary_category_label": "Sleep",
+      "search_terms": [
+        "Before an ordinary activity requiring attentiveness, use Stay Awake as an intention for alert engagement when you are already adequately rested.",
+        "Review historical alertness stories critically: if you are sleepy while driving or operating machinery, stop and rest rather than using Stay Awake to push through."
+      ],
+      "title": "Stay Awake"
+    }
+  ],
+  "schema_version": 1,
+  "source_commit": "22e65458a575e0a876a46f5d76b779521f758dc4"
+}

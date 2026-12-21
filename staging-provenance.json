@@ -1,0 +1,9 @@
+{
+  "purpose": "isolated public Spanish language QA; not production",
+  "englishSource": "c5f0c8eb6b2c1c777efe3e8c9682360d21263363",
+  "englishBuildRun": 50695363238,
+  "spanishCore": "7beb692e3345855e35010c0faf9e31162ed139df",
+  "spanishWeb": "ec2e3022193e488bfdb53a1be9364dd86be3e13b",
+  "production": "https://ocfproject.org/",
+  "staging": "https://ocfproject-org.github.io/ocf-website-staging/"
+}

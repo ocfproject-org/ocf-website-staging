@@ -1,0 +1,6 @@
+.page-share { max-width: 34rem; margin-block: 0 1rem; }
+.page-share[hidden], .page-share [hidden] { display: none !important; }
+.page-share button { font: inherit; min-height: 44px; padding: .5rem .9rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .4rem; cursor: pointer; }
+.page-share button[aria-disabled="true"] { cursor: wait; }
+.page-share input { display: block; box-sizing: border-box; width: 100%; min-height: 44px; font: inherit; }
+.page-share :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

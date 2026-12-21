@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/ocfproject-org/open-consciousness-functions",
+  "source_commit": "22e65458a575e0a876a46f5d76b779521f758dc4",
+  "source_version": "0.1.0",
+  "locale": "en-US",
+  "exporter": "ocf.public-site-guides/1"
+}

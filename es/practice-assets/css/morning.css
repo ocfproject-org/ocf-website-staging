@@ -1,0 +1,22 @@
+.morning-routine {margin-block:1.5rem 2rem;max-width:52rem}
+.routine-reading,.routine-draft {padding-inline-start:1.5rem}
+.routine-reading>li {padding-block:.8rem;border-bottom:1px solid var(--line,#bbb)}
+.routine-cue {font-size:1.35rem;line-height:1.7;margin-block:.3rem}
+.routine-meta {font-size:.85rem;line-height:1.5;overflow-wrap:anywhere;margin-block:.35rem}
+.routine-editor {margin-block:1rem}
+.routine-editor summary {min-height:44px;cursor:pointer;padding-block:.6rem}
+.routine-editor label {display:block;margin-block:.7rem}
+.routine-editor select,.routine-editor textarea,.routine-editor input[type="search"] {width:100%;max-width:100%;min-height:44px;font:inherit}
+.routine-editor select {white-space:normal;overflow-wrap:anywhere}
+.routine-editor textarea {min-height:5rem}
+.routine-editor button {min-width:44px;min-height:44px;margin-block:.3rem}
+.routine-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.routine-draft>li {padding-block:.8rem;overflow-wrap:anywhere}
+.routine-editor :focus-visible {outline:3px solid currentColor;outline-offset:3px}
+
+.routine-provenance summary {font-size:.85rem;min-height:44px;padding-block:.5rem;cursor:pointer}
+.routine-provenance {overflow-wrap:anywhere}
+
+.routine-cue { white-space: pre-wrap; }
+.routine-editor .routine-original-choice { display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.routine-editor .routine-original-choice input { width: 1.2rem; min-height: 1.2rem; margin: 0; flex: none; }
