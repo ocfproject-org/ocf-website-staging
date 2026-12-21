@@ -30,6 +30,10 @@ def audit(root,locale):
         for hook in HOOKS:
             x,y=[len(d.xpath(f"//*[@{hook}]")) for d in (a,b)]
             if x!=y:differences.append(f"{hook}:{x}/{y}")
+        for tag, token in (("main","docs-main"),("header","docs-header"),("article","docs-content")):
+            query=f"//{tag}[contains(concat(' ',normalize-space(@class),' '),' {token} ')]"
+            x,y=[len(d.xpath(query)) for d in (a,b)]
+            if x!=y:differences.append(f"shared-shell/{token}:{x}/{y}")
         if differences:
             counts["hook_mismatch"]+=1
             print("hook mismatch",route,", ".join(differences))
