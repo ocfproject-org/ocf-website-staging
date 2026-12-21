@@ -7,12 +7,12 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,76);
+assert.equal(Object.keys(receipt.routes).length,81);
 assert.equal(receipt.publicActivation,false);
 assert.deepEqual(receipt.downloads.cards,{'0.3.0':60,'0.2.0':59,'0.1.0':59});
 assert.equal(receipt.downloads.flac_mp3_links,356);
 assert.equal(receipt.downloads.staging_links_and_fragments,180);
-assert.equal(receipt.project_page_links_and_fragments,40);
+assert.equal(receipt.project_page_links_and_fragments,206);
 assert.deepEqual(receipt.chains,{chains:17,steps:69,cue_occurrences:70,staging_links_and_fragments:285});
 assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
   lifecycle_summaries:59,lifecycle_scopes:73,editorial:13});
@@ -232,6 +232,37 @@ const server = http.createServer((req, res) => {
       assert.match(await page.locator('main').innerText(),/Contato: ocf-app@ocfproject.org/);
       assert.match(await page.locator('main').innerText(),/não lê dados do Health Connect do Android nem outros dados de sono/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const mainExternal=()=>page.locator('main a[href^="https:"]').evaluateAll(a=>a.map(n=>n.href));
+      await page.goto(root+'about/');
+      const originalReleases=await mainExternal();
+      const sourceVersions=await page.locator('main code').allTextContents();
+      await page.goto(root+'pt-br/about/');
+      assert.equal(await page.locator('main h1').innerText(),'Sobre o OCF');
+      assert.deepEqual(await mainExternal(),originalReleases);
+      assert.deepEqual(await page.locator('main code').allTextContents(),sourceVersions);
+      assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+      await page.goto(root+'pt-br/get-involved/#feedback');
+      assert.equal(await page.getByRole('link',{name:'Entre no Discord da comunidade OCF'}).getAttribute('href'),'https://discord.gg/kxW8bKbqr');
+      await page.getByRole('button',{name:'Mostrar link de e-mail'}).click();
+      assert.equal(await page.getByRole('link',{name:'feedback@ocfproject.org'}).getAttribute('href'),'mailto:feedback@ocfproject.org');
+      assert.equal(await page.evaluate(()=>document.activeElement.textContent),'feedback@ocfproject.org');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(root+'pt-br/changelog/#december-17-2026-new-affirmation');
+      assert.equal(await page.locator('main h2').count(),15);
+      assert.equal(await page.locator('#december-17-2026-new-affirmation').innerText(),'17 de dezembro de 2026: nova afirmação');
+      assert.match(await page.locator('main').innerText(),/Sou feliz, saudável, tenho riqueza e vivo em abundância em todas as coisas, de todas as maneiras!!/);
+      assert.match(await page.locator('main').innerText(),/O teste dos canais estéreo esquerdo e direito agora faz parte/);
+      await page.goto(root+'glossary/#energy-ball');
+      const originalGlossaryCitations=await mainExternal();
+      await page.goto(root+'pt-br/glossary/#energy-ball');
+      assert.equal(await page.locator('#energy-ball').innerText(),'Esfera de Energia');
+      assert.deepEqual(await mainExternal(),originalGlossaryCitations);
+      assert.match(await page.locator('main').innerText(),/Ative a esfera de energia.+Ative o recolhimento da esfera de energia/);
+      assert.equal(await page.getByRole('link',{name:'Abrir o glossário completo com busca'}).getAttribute('href'),prefix+'pt-br/learn/glossary/');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+      await page.goto(root+'pt-br/experiments/shared-clips-test/');
+      assert.equal(await page.locator('main h1').innerText(),'Prévia do Smart Play desativada');
+      assert.equal(await page.locator('main a').getAttribute('href'),prefix+'pt-br/functions/');
       await page.goto(root+'downloads/');
       const downloadAssets=()=>page.locator('[data-download-card]').evaluateAll(cards=>cards.map(c=>[
         c.dataset.edition, c.dataset.functionId, c.dataset.formatSession,
@@ -274,7 +305,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 76 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 81 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();

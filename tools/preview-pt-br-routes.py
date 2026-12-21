@@ -424,14 +424,15 @@ def build(english, core, audio, receipt, out):
             destination = local / route / "index.html"
             destination.parent.mkdir()
             destination.write_bytes(encode(page))
+        affirmation_strings = json.loads((repo / "docs/localization/affirmations-drafts/pt-BR.json").read_bytes())["entries"]
         for route in PROJECT_ROUTES:
             page = shell(document((english / route / "index.html").read_bytes()),
                          route, routes, rebasing="english")
             project_chrome(page, dictionary(TOOLS / "locales/pt-BR-site-chrome.tsv"), LOCALE)
-            build_project_page(page, route, rows)
+            build_project_page(page, route, rows, affirmation_strings)
             pt_br_browse.use_runtime(page, PREFIX)
             destination = local / route / "index.html"
-            destination.parent.mkdir()
+            destination.parent.mkdir(parents=True)
             destination.write_bytes(encode(page))
 
         route = pt_br_downloads.ROUTE

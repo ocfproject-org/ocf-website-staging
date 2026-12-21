@@ -1,0 +1,145 @@
+About OCF: OCF guides and verified published recordings.	Sobre o OCF: guias do OCF e gravações publicadas verificadas.
+About OCF	Sobre o OCF
+Open Consciousness Functions (OCF) is an independent, open-source guided audio project dedicated to making tools for relaxation, focus, personal exploration, and self-directed practice freely available to everyone.	Open Consciousness Functions (OCF) é um projeto independente de áudio guiado e código aberto que oferece gratuitamente a todos ferramentas de relaxamento, concentração, exploração pessoal e prática autônoma.
+Our growing library of functions offers guided audio sessions with documented instructions, activation cues, and downloadable recordings. You can explore each function, learn how it works, and listen directly in your browser or download recordings for offline use.	Nossa biblioteca de funções, em constante crescimento, oferece sessões de áudio guiadas com instruções documentadas, comandos de ativação e gravações para baixar. Você pode explorar cada função, entender como funciona e ouvir diretamente no navegador ou baixar as gravações para ouvir offline.
+The library currently includes 59 functions and a separate Preparation Learning session, with plans to expand into standalone guided meditations, connected series, additional voices, and more languages.	A biblioteca conta hoje com 59 funções e uma sessão separada de Aprendizado da preparação. Planejamos acrescentar meditações guiadas independentes, séries interligadas, outras vozes e mais idiomas.
+Our Vision	Nossa visão
+Inspired by the	Inspirado pela abordagem
+approach developed by	desenvolvida por
+, OCF seeks to build on these ideas through an open, community-driven project that anyone can explore.	, o OCF busca desenvolver essas ideias em um projeto aberto, conduzido pela comunidade e acessível a quem quiser explorá-lo.
+Our goal is to revisit and expand useful concepts, refine instructions and narration for greater clarity, and make these practices easier to discover, understand, and incorporate into everyday life.	Nosso objetivo é revisitar e ampliar conceitos úteis, melhorar as instruções e a narração para torná-las mais claras e facilitar a descoberta, a compreensão e a integração dessas práticas no dia a dia.
+We believe tools for personal exploration should be	Acreditamos que ferramentas de exploração pessoal devem ser
+freely accessible, clearly documented, and open to improvement	gratuitas, bem documentadas e abertas a melhorias
+. Through community feedback, shared ideas, and contributions, we hope to create a growing collection of guided experiences that people can explore at their own pace.	. Com o retorno, as ideias e as contribuições da comunidade, esperamos criar uma coleção cada vez maior de experiências guiadas que cada pessoa possa explorar no seu ritmo.
+Functions are only the beginning. As OCF grows, we envision a broader library of guided meditations, connected experiences, and new approaches developed with the community.	As funções são só o começo. À medida que o OCF crescer, esperamos ter uma biblioteca mais ampla de meditações guiadas, experiências interligadas e novas abordagens desenvolvidas com a comunidade.
+Sources, versions and publishing details	Fontes, versões e detalhes de publicação
+Documentation and audio sources	Fontes da documentação e do áudio
+Function titles, instructions, cues, lifecycle and approved relationships come from the canonical OCF en-US locale resources at source commit	Títulos, instruções, comandos, etapas de uso e relações aprovadas entre funções vêm dos recursos canônicos do OCF em inglês dos Estados Unidos (en-US), na revisão
+The export contains 59 function records and 34 approved optional directional relationships; it excludes narration text and source-evidence paths.	A exportação contém 59 registros de funções e 34 relações opcionais aprovadas, cada uma com uma direção definida. O texto da narração e os caminhos dos arquivos de referência não fazem parte da exportação.
+Audio editions, original release URLs and SHA-256 digests come from verified published release manifests. The site does not modify or republish the release files.	As edições de áudio, as URLs originais e as somas SHA-256 vêm dos manifestos de versões publicadas verificadas. O site não modifica nem republica os arquivos dessas versões.
+Edition-matched transcripts copied for same-origin reading are checked against the published manifest's size and digest before the Pages artifact is built.	Antes da geração dos arquivos do GitHub Pages, as cópias das transcrições da edição correspondente, usadas para leitura no próprio site, têm seu tamanho e sua soma conferidos com o manifesto publicado.
+Pinned source tree	Revisão fixada do código-fonte
+Source documentation	Documentação do projeto
+Published release versions	Versões publicadas
+— edition 0.3.0; source OCF commit	— edição 0.3.0; revisão do OCF
+— edition 0.2.0; source OCF commit	— edição 0.2.0; revisão do OCF
+— edition 0.1.0; source OCF commit	— edição 0.1.0; revisão do OCF
+Explore and contribute	Explore e contribua
+explains the guidance, learned cues and stereo sound.	explica a orientação, os comandos aprendidos e o som estéreo.
+to suggest a change, help translate or share feedback.	para sugerir uma mudança, ajudar com traduções ou enviar comentários.
+Get involved: OCF guides and verified published recordings.	Participe: guias do OCF e gravações publicadas verificadas.
+Get involved — OCF	Participe — OCF
+Source code	Código-fonte
+Help improve the app	Ajude a melhorar o aplicativo
+Suggest a function improvement	Sugira uma melhoria em uma função
+Help translate	Ajude a traduzir
+Improve the website	Melhore o site
+Share ideas for future listening	Compartilhe ideias para gravações futuras
+OCF is open source. You can help make the practices easier to understand, the website easier to use and the material available to more people.	O OCF é de código aberto. Você pode ajudar a deixar as práticas mais fáceis de entender, o site mais fácil de usar e o material ao alcance de mais pessoas.
+OCF native app source	Código-fonte do aplicativo nativo do OCF
+: the shared Flutter app and its platform packages.	: aplicativo compartilhado em Flutter e pacotes para cada plataforma.
+OCF website source	Código-fonte do site do OCF
+: the public site builder, audio catalog and website tests.	: gerador do site público, catálogo de áudio e testes do site.
+OCF function source	Arquivos-fonte das funções do OCF
+: function guides, cues, locales and audio-generation tools.	: guias das funções, comandos, traduções e ferramentas de geração de áudio.
+Open a native app issue	Abra um chamado no repositório do aplicativo
+for bugs, accessibility feedback or ideas. Include the OS, the app version from	para relatar bugs e problemas de acessibilidade ou sugerir ideias. Inclua o sistema operacional, a versão do aplicativo que aparece em
+Settings → About OCF	Configurações → Sobre o OCF
+, and steps to reproduce the problem. Do not attach private recordings, practice history, or a personal backup to a public issue.	e os passos para reproduzir o problema. Não anexe gravações privadas, histórico de prática nem um backup pessoal a um chamado público.
+To contribute code, fork the	Para contribuir com código, crie um fork do
+native app repository	repositório do aplicativo
+, follow its build instructions, and open a pull request. Add tests for new or corrected behavior and note which platforms you could verify. See	, siga as instruções de compilação e abra um pull request. Inclua testes para comportamentos novos ou corrigidos e indique as plataformas que conseguiu verificar. Consulte
+Install OCF apps	Instale os aplicativos do OCF
+for current availability.	para conferir a disponibilidade atual.
+Each function page has a	A página de cada função tem o link
+Propose an edit	Propor uma alteração
+link to that function's canonical English YAML resource on GitHub. YAML is a structured text file containing the function's content and metadata. Explain what you want to change and why in a pull request; the project reviews proposals before they become a published guide or recording. Editing a source file does not replace an existing audio release.	para o arquivo YAML canônico da função em inglês no GitHub. YAML é um formato de texto estruturado; esse arquivo guarda o conteúdo e os metadados da função. Explique em um pull request o que você quer mudar e por quê. O projeto revisa as propostas antes de publicá-las em um guia ou em uma gravação. Editar o arquivo-fonte não substitui uma versão de áudio já publicada.
+Read the	Leia o
+contribution guide	guia de contribuição
+before submitting. If you prefer not to edit files,	antes de enviar a proposta. Se preferir não editar arquivos,
+open a source-project issue	abra um chamado no repositório do projeto
+with the function name, the passage and your suggested improvement.	com o nome da função, o trecho e a melhoria que você sugere.
+Start with the	Comece pela
+locale overview	visão geral dos idiomas
+localization guide	guia de localização
+. Keep function and command identifiers intact, and follow the project's review process for translated cues and instructions. Translation drafts need language review before being presented as reviewed material.	. Preserve os identificadores das funções e dos comandos e siga o processo de revisão do projeto ao traduzir comandos e instruções. Os rascunhos de tradução precisam de revisão linguística antes de serem apresentados como material revisado.
+Report confusing navigation, accessibility problems or incorrect links in the	Relate problemas de navegação ou acessibilidade e links incorretos no
+website issue tracker	repositório de chamados do site
+. Include the page address, your device and browser, and what you expected to happen. Code contributions go to the	. Inclua o endereço da página, seu dispositivo e navegador, e o que esperava que acontecesse. As contribuições de código vão para o
+audio website repository	repositório do site de áudio
+Guided meditations and connected series are planned. Tell us what kind of session, theme or learning journey you would find useful. You can send feedback below or suggest an idea in the source-project issue tracker.	Estamos planejando meditações guiadas e séries interligadas. Conte que tipo de sessão, tema ou percurso de aprendizado seria útil para você. Envie seus comentários abaixo ou sugira uma ideia no repositório do projeto.
+Share feedback	Envie comentários
+Ask questions, share listening tips, or suggest ideas in the official OCF community.	Tire dúvidas, compartilhe dicas de escuta ou sugira ideias na comunidade oficial do OCF.
+Join the OCF Community Discord	Entre no Discord da comunidade OCF
+Prefer email? Contact	Prefere e-mail? Escreva para
+Show email link	Mostrar link de e-mail
+Replace [at] with @ and [dot] with a period to use the address above.	Para usar o endereço acima, substitua [at] por @ e [dot] por um ponto.
+For a reproducible website issue,	Se for possível reproduzir um problema no site,
+open a website issue on GitHub	abra um chamado sobre o site no GitHub
+Website changelog: OCF guides and verified published recordings.	Histórico de alterações do site: guias do OCF e gravações publicadas verificadas.
+Website changelog — OCF	Histórico de alterações do site — OCF
+Website changelog	Histórico de alterações do site
+December 20, 2026: Updated direct app downloads	20 de dezembro de 2026: downloads diretos atualizados
+December 17, 2026: New health affirmations	17 de dezembro de 2026: novas afirmações sobre saúde
+December 17, 2026: New affirmation	17 de dezembro de 2026: nova afirmação
+December 13, 2026: Direct app downloads	13 de dezembro de 2026: downloads diretos dos aplicativos
+December 6, 2026: Community Discord	6 de dezembro de 2026: Discord da comunidade
+December 6, 2026: App installation and project source links	6 de dezembro de 2026: instalação dos aplicativos e links para os repositórios
+December 5, 2026: Android app privacy policy	5 de dezembro de 2026: política de privacidade do aplicativo Android
+December 5, 2026: One site backup	5 de dezembro de 2026: backup único do site
+November 26, 2026: Learn, glossary, and listening updates	26 de novembro de 2026: novidades em Aprender, no Glossário e no Guia de escuta
+November 25, 2026: Smart Play	25 de novembro de 2026: Smart Play
+November 24, 2026: Compact player on older editions	24 de novembro de 2026: reprodutor compacto em edições anteriores
+November 22, 2026: One-click page sharing	22 de novembro de 2026: compartilhamento de página com um clique
+November 20, 2026: Original Human Plus cues in My Morning	20 de novembro de 2026: comandos originais do Human Plus em Minha manhã
+November 19, 2026: Affirmations and a morning checklist	19 de novembro de 2026: afirmações e lista de verificação matinal
+November 18, 2026: Remember your audio edition	18 de novembro de 2026: sua edição de áudio fica salva
+Recent changes to the OCF website, newest first. For changes to the recordings themselves, see the	Mudanças recentes no site do OCF, da mais nova à mais antiga. Para ver o que mudou nas gravações, consulte as
+published audio release notes	notas publicadas das versões de áudio
+now links to Alpha.238 for Android, Linux, Windows, and personal-signing iPhone and iPad previews. Android install steps are on the page. Google Play Closed Alpha access is unchanged.	agora tem links para a Alpha.238 para Android, Linux e Windows e para as prévias de iPhone e iPad que exigem assinatura pessoal. A página explica a instalação no Android. O acesso ao alfa fechado do Google Play não mudou.
+Affirmations	Afirmações
+adds three lines about health, digestion, and immune defenses in	ganhou três afirmações sobre saúde, digestão e defesa imunológica em
+Self-kindness & body respect	Gentileza consigo e respeito pelo corpo
+has a new line in	ganhou uma nova afirmação em
+Gratitude & opportunity	Gratidão e oportunidades
+now links directly to Android, Linux, Windows, and personal-signing iPhone and iPad preview packages on GitHub, with checksums and setup instructions. The Google Play Closed Alpha steps are still on the same page.	agora tem links diretos para os pacotes de prévia de Android, Linux e Windows e para os de iPhone e iPad com assinatura pessoal no GitHub, com somas de verificação e instruções de instalação. Os passos para participar do alfa fechado do Google Play continuam na mesma página.
+Get involved → Share feedback	Participe → Envie comentários
+and the site footer now link to the official OCF Community Discord for questions, listening tips, and ideas. Email and GitHub issue reporting are still available.	e o rodapé do site agora levam ao Discord oficial da comunidade OCF para dúvidas, dicas de escuta e ideias. O contato por e-mail e os chamados no GitHub continuam disponíveis.
+explains how to join the Android Closed Alpha and shows the status of other platforms.	explica como participar do alfa fechado no Android e mostra a situação das outras plataformas.
+now lists the native app, website, and function source repositories and explains how to contribute to each.	agora lista os repositórios do aplicativo, do site e das funções e explica como contribuir com cada um.
+The	A política
+Android app privacy policy	de privacidade do aplicativo Android
+explains what stays on your device, what the download hosts see, and what happens when you export a file.	explica o que fica no seu dispositivo, o que os servidores de download recebem e o que acontece quando você exporta um arquivo.
+Use	Use
+Preferences → Site backup	Preferências → Backup do site
+to export one file with site and audio preferences, Smart Play settings, and saved items. All are included by default; uncheck anything you want to exclude. The same import accepts older separate files.	para exportar um único arquivo com as preferências do site e de áudio, as configurações do Smart Play e os itens salvos. Tudo fica selecionado por padrão; desmarque o que quiser excluir. A mesma ferramenta de importação aceita os arquivos separados antigos.
+Search the new	Pesquise no novo
+glossary	glossário
+FAQ	nas perguntas frequentes
+, or browse the	ou explore o
+source directory	diretório de fontes
+explains the audio, learned cues, and what a typical session includes.	explica o áudio, os comandos aprendidos e o que uma sessão típica inclui.
+left/right stereo check	teste dos canais estéreo esquerdo e direito
+is now part of the Listening Guide. It folds away after you play both tones and can be opened again anytime.	agora faz parte do Guia de escuta. O teste se recolhe após tocar os dois tons e pode ser aberto novamente quando quiser.
+Energy Ball guide	guia Esfera de Energia
+adds an aphantasia-friendly tip, common-use examples, and optional Access to Energy preparation. Function guides with multiple cues now list primary activation first.	ganhou uma dica para quem tem afantasia, exemplos de uso comuns e a preparação opcional de Acesso à Energia. Os guias com vários comandos agora mostram primeiro a ativação principal.
+Open the gear on an eligible 0.3.0 recording to choose how it plays. The original recording is still the default. See	Abra o ícone de engrenagem em uma gravação compatível da edição 0.3.0 para escolher como reproduzi-la. A gravação original continua sendo o padrão. Consulte
+the Listening Guide	o Guia de escuta
+The same compact player controls are available when you select an older audio edition.	Os mesmos controles do reprodutor compacto estão disponíveis ao selecionar uma edição de áudio anterior.
+Try the player on Relax	Experimente o reprodutor em Relaxe
+Select	Selecione
+Share this page	Compartilhar esta página
+to copy the page's public link. The link leaves out search and section details so it opens the same page for anyone.	para copiar o link público. O link não inclui os detalhes da busca nem da seção, assim qualquer pessoa abre a mesma página.
+Turn on	Ative
+Show original Human Plus cues	Mostrar comandos originais do Human Plus
+in the	no
+My Morning cue picker	seletor de comandos de Minha manhã
+to browse 65 original cues across 55 titles.	para explorar 65 comandos originais de 55 títulos.
+Browse affirmations by category	Explore afirmações por categoria
+, save lines to My Morning, and arrange an activation checklist in your browser.	, salve frases em Minha manhã e organize uma lista de verificação de ativações no navegador.
+The site opens with the latest audio edition and remembers a different edition you choose across pages and reloads.	O site abre na edição de áudio mais recente e guarda sua escolha de outra edição ao navegar ou recarregar páginas.
+Browse & Listen	Explorar e ouvir
+to compare editions.	para comparar as edições.
+Smart Play preview retired | OCF	Prévia do Smart Play desativada | OCF
+Smart Play preview retired	Prévia do Smart Play desativada
+Smart Play is available from eligible recordings on the main site.	O Smart Play está disponível nas gravações compatíveis do site principal.
