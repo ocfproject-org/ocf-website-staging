@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const normalize = value => String(value || '')
-    .normalize('NFKC')
+    .normalize('NFKD').replace(/\p{M}/gu, '')
     .toLocaleLowerCase('en-US')
     .replace(/[\p{P}\p{S}]+/gu, ' ')
     .replace(/\s+/g, ' ')
@@ -16,7 +16,7 @@
     return categoryMatches && audioMatches && languageMatches && voiceMatches && (!terms || normalize(node.dataset.search).includes(terms));
   };
   // Shared Browse/Downloads ranking: retain all direct matches, then offer bounded typo fallback.
-  const normalizeCue = value => normalize(value).replace(/^plus\s+/, '');
+  const normalizeCue = value => normalize(value).replace(/^(?:plus|activa)\s+/, '');
   const editDistance = (left, right) => {
     const rows = Array.from({length: left.length + 1}, (_, i) => [i]);
     for (let j = 1; j <= right.length; j++) rows[0][j] = j;
@@ -401,7 +401,7 @@
       intro.hidden = Boolean(query);
       clear.disabled = !downloadSearch.value;
       more.hidden = matches.length <= limit;
-      count.textContent = `${visible.size} of ${matches.length} sessions · ${format.toUpperCase()} · Edition ${edition}${matches.length ? (ranked.fuzzy ? ' — No direct matches; showing close title or cue matches.' : '') : ' — No matching downloads.'}`;
+      count.textContent = `${visible.size} de ${matches.length} ${matches.length === 1 ? "sesión" : "sesiones"} · ${format.toUpperCase()} · Edición ${edition}${matches.length ? (ranked.fuzzy ? ' — No hay coincidencias exactas; se muestran títulos o comandos similares.' : '') : ' — No se encontraron descargas.'}`;
       try { sessionStorage.setItem(storageKey, JSON.stringify({query: downloadSearch.value, limit, identity})); } catch (_) { /* No storage required to search. */ }
       return matches;
     };

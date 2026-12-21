@@ -154,7 +154,7 @@
   restore();
   if (control) {
     control.replaceChildren();
-    for (const [value, label] of [['latest', `Latest (${latest})`], ...versions.map(version => [version, `Edition ${version}`])]) {
+    for (const [value, label] of [['latest', `Más reciente (${latest})`], ...versions.map(version => [version, `Edición ${version}`])]) {
       const option = document.createElement('option'); option.value = value; option.textContent = label; control.append(option);
     }
     document.querySelector('[data-edition-controls]').hidden = !versions.length;
