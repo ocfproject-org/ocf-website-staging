@@ -1,0 +1,38 @@
+Downloads	Downloads
+Downloads — OCF Audio Library	Downloads — Biblioteca de áudio do OCF
+Downloads — OCF Audio Library: OCF guides and verified published recordings.	Downloads — Biblioteca de áudio do OCF: guias e gravações publicadas verificadas.
+Latest · MP3	Mais recente · MP3
+Audio preferences	Preferências de áudio
+Search by title, cue, description or category	Buscar por título, comando, descrição ou categoria
+Clear search	Limpar busca
+MP3 files are smaller; FLAC is lossless and larger. Choose your format in Audio preferences; all links open the original published files.	Arquivos MP3 são menores; FLAC mantém a qualidade sem perdas, mas ocupa mais espaço. Escolha o formato nas preferências de áudio. Todos os links abrem os arquivos publicados originais.
+Start with Preparation Learning	Comece pelo Aprendizado da preparação
+I completed OCF Preparation Learning	Concluí o Aprendizado da preparação do OCF
+I completed official Human Plus preparation	Concluí a preparação oficial do Human Plus
+Preparation learned.	Preparação aprendida.
+Review Preparation Learning	Rever o Aprendizado da preparação
+Preparation Learning	Aprendizado da preparação
+Show more	Mostrar mais
+What changed in edition 0.3.0	O que mudou na edição 0.3.0
+Adds Energy Ball to the audio library alongside the function guide.	Adiciona Esfera de Energia à biblioteca de áudio, além do guia da função.
+Updates the en-US recording collection with revised guidance and synchronized narration text.	Atualiza a coleção de gravações em inglês dos Estados Unidos (en-US) com orientações revisadas e texto da narração sincronizado.
+Read the published release notes	Ler as notas da versão publicada
+What changed in edition 0.2.0	O que mudou na edição 0.2.0
+Publishes audio edition 0.2.0: all 58 canonical functions plus Preparation Learning, narrated by Mike — Original Voice in en-US.	Publica a edição de áudio 0.2.0: todas as 58 funções canônicas e o Aprendizado da preparação, com narração de Mike — Original Voice em inglês dos Estados Unidos (en-US).
+Provides 59 FLAC masters and 59 MP3 downloads, with matching covers, plain-text transcripts, LRC, SRT and WebVTT sidecars, and embedded measured timed lyrics. Final candidate audio bytes are preserved.	Oferece 59 arquivos mestres em FLAC e 59 downloads em MP3, com capas correspondentes, transcrições em texto simples, arquivos complementares LRC, SRT e WebVTT e letras sincronizadas com tempos medidos incorporadas. Os arquivos de áudio candidatos finais são mantidos sem alteração.
+Adds five split FLAC/MP3 collection ZIPs with individual playable recordings, playlists and checksums; publishes per-session technical receipts and release-wide SHA-256 checksums.	Adiciona cinco arquivos ZIP da coleção em partes, em FLAC e MP3, com gravações individuais reproduzíveis, listas de reprodução e somas de verificação; publica registros técnicos por sessão e somas SHA-256 para toda a versão.
+Coordinates with 206 newly owner-reviewed common-use examples across 57 functions and the updated public website. Historical audio 0.1.0 downloads remain unchanged.	Esta edição acompanha 206 exemplos de uso comuns recém-revisados pelo responsável, distribuídos por 57 funções, e a atualização do site público. Os downloads históricos de áudio 0.1.0 permanecem inalterados.
+Paired source release:	Versão de código-fonte associada:
+, coordination commit c79421aee896c49e7da8e52c9171aa5568274291.	, revisão de integração c79421aee896c49e7da8e52c9171aa5568274291.
+Render provenance remains the frozen working tree based on source 3bcb8c13214d4d934fb1cddfbe360103c7be0778, public snapshot a969b45f4ecb398dab44b528506c7080ce6f86468abf1b007b1e8490e85c81a9. The paired source tag does not claim these recordings were rendered from its clean commit; source software version remains 0.1.0.	A origem da renderização é a árvore de trabalho congelada com base na revisão-fonte 3bcb8c13214d4d934fb1cddfbe360103c7be0778, registrada no instantâneo público a969b45f4ecb398dab44b528506c7080ce6f86468abf1b007b1e8490e85c81a9. A etiqueta de código-fonte associada não indica que as gravações foram renderizadas a partir dessa revisão sem alterações locais. A versão do software-fonte continua sendo 0.1.0.
+Individual session downloads	Downloads de sessões individuais
+Release notes	Notas da versão
+Private library actions	Ações privadas da biblioteca
+Report an issue	Relatar um problema
+Download MP3	Baixar MP3
+Download FLAC	Baixar FLAC
+Release and file details	Detalhes da versão e do arquivo
+Language	Idioma
+Voice	Voz
+Edition	Edição
+Release	Versão publicada

@@ -7,8 +7,11 @@ const {chromium} = require('playwright-core');
 const source = path.resolve(process.argv[2]);
 const preview = path.resolve(process.argv[3]);
 const receipt = JSON.parse(fs.readFileSync(path.join(preview,'preview-receipt.json')));
-assert.equal(Object.keys(receipt.routes).length,75);
+assert.equal(Object.keys(receipt.routes).length,76);
 assert.equal(receipt.publicActivation,false);
+assert.deepEqual(receipt.downloads.cards,{'0.3.0':60,'0.2.0':59,'0.1.0':59});
+assert.equal(receipt.downloads.flac_mp3_links,356);
+assert.equal(receipt.downloads.staging_links_and_fragments,180);
 assert.equal(receipt.project_page_links_and_fragments,40);
 assert.deepEqual(receipt.chains,{chains:17,steps:69,cue_occurrences:70,staging_links_and_fragments:285});
 assert.deepEqual(receipt.guide_supplements,{examples:212,relationships:34,command_scopes:72,
@@ -229,9 +232,39 @@ const server = http.createServer((req, res) => {
       assert.match(await page.locator('main').innerText(),/Contato: ocf-app@ocfproject.org/);
       assert.match(await page.locator('main').innerText(),/não lê dados do Health Connect do Android nem outros dados de sono/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(root+'downloads/');
+      const downloadAssets=()=>page.locator('[data-download-card]').evaluateAll(cards=>cards.map(c=>[
+        c.dataset.edition, c.dataset.functionId, c.dataset.formatSession,
+        [...c.querySelectorAll('a[href^="https:"]')].map(a=>a.href),
+        [...c.querySelectorAll('code,dd')].map(n=>n.textContent)
+      ]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
+      const originalDownloads=await downloadAssets();
+      await page.goto(root+'pt-br/downloads/');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+      assert.equal(await page.locator('[data-download-card]').count(),178);
+      assert.deepEqual(await downloadAssets(),originalDownloads);
+      assert.match(await page.locator('#download-count').innerText(),/12 de 60 sessões · MP3 · Edição 0.3.0/);
+      await page.locator('#downloads-more').click();
+      assert.match(await page.locator('#download-count').innerText(),/24 de 60 sessões/);
+      const search=page.locator('#download-search');
+      await search.fill('ative o modo de menor retencao');
+      assert.equal(await page.locator('[data-download-card]:visible').first().getAttribute('data-function-id'),'OCF-BOD-010');
+      await search.fill('absolutamentesemresultado');
+      assert.match(await page.locator('#download-count').innerText(),/Nenhum download encontrado/);
+      await page.locator('#download-clear').click();
+      await page.locator('main [data-preferences-open]').click();
+      await page.locator('#edition-filter').selectOption({label:'Edição 0.2.0'});
+      assert.match(await page.locator('#download-count').textContent(),/12 de 59 sessões · MP3 · Edição 0.2.0/);
+      await page.locator('#edition-filter').selectOption({label:'Edição 0.1.0'});
+      await page.locator('#format-filter').selectOption('flac');
+      await page.keyboard.press('Escape');
+      assert.match(await page.locator('#download-count').innerText(),/12 de 59 sessões · FLAC · Edição 0.1.0/);
+      assert.equal(await page.locator('[data-download-card]:visible .download-action:visible').count(),12);
+      assert(await page.locator('[data-download-card]:visible .download-action:visible').evaluateAll(items=>items.every(i=>i.href.endsWith('.flac')&&i.href.includes('audio-0.1.0-a6-20261111'))));
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples, canonical Energy Ball cues, Quick Reference, and Function Chains search/compatibility links');
+      console.log(width+'px: shared theme, official English audio identity, Portuguese transcript/download, 783 affirmation IDs, same favorite across locales, full Learn search/filters/links, and Portuguese Browse search and original playback identity, guide examples, canonical Energy Ball cues, Quick Reference, Function Chains search/compatibility links, and Downloads search/edition/format and media identity');
     }
     const request=await browser.newContext();
     for(const route of Object.values(receipt.routes)){
@@ -241,7 +274,7 @@ const server = http.createServer((req, res) => {
       assert.match(await response.text(),/lang="pt-BR"/,url);
     }
     await request.close();
-    console.log('All 75 Portuguese route pairs resolve on the staging mount.');
+    console.log('All 76 Portuguese route pairs resolve on the staging mount.');
   } finally {
     if(browser)await browser.close();
     server.closeAllConnections();

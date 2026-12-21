@@ -20,6 +20,7 @@ from site_chrome import dictionary, project_chrome
 import pt_br_browse
 from pt_br_guide_supplements import Supplements
 from pt_br_reference import ROUTES as REFERENCE_ROUTES, build_reference
+import pt_br_downloads
 from pt_br_project_pages import ROUTES as PROJECT_ROUTES, build_project_page
 from pt_br_chains import ROUTES as CHAIN_ROUTES, build_chains, localize_runtime as localize_chains_runtime
 
@@ -363,7 +364,7 @@ def build(english, core, audio, receipt, out):
     if transcripts.keys() != guide_ids:
         raise ValueError("Missing transcript routes")
     guide_routes = {f"functions/{fid}/" for fid in guide_ids}
-    routes = {"", "functions/", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES, *REFERENCE_ROUTES, *CHAIN_ROUTES, *PROJECT_ROUTES}
+    routes = {"", "functions/", "affirmations/", "my-morning/", *guide_routes, *LEARN_ROUTES, *REFERENCE_ROUTES, *CHAIN_ROUTES, *PROJECT_ROUTES, pt_br_downloads.ROUTE}
     with tempfile.TemporaryDirectory(prefix=".ocf-pt-br-compose-", dir=out.parent) as temp:
         work = Path(temp)
         repo = work / "audio"
@@ -432,6 +433,18 @@ def build(english, core, audio, receipt, out):
             destination = local / route / "index.html"
             destination.parent.mkdir()
             destination.write_bytes(encode(page))
+
+        route = pt_br_downloads.ROUTE
+        page = shell(document((english / route / "index.html").read_bytes()),
+                     route, routes, rebasing="english")
+        project_chrome(page, dictionary(TOOLS / "locales/pt-BR-site-chrome.tsv"), LOCALE)
+        downloads = pt_br_downloads.render(page, index)
+        pt_br_browse.use_runtime(page, PREFIX)
+        pt_br_downloads.runtime(english, local / "assets")
+        one(page, "//script[contains(@src,'/editions.js')]").set("src", PREFIX + "pt-br/assets/download-editions.js")
+        destination = local / route / "index.html"
+        destination.parent.mkdir()
+        destination.write_bytes(encode(page))
         supplements = Supplements(rows)
         events = set()
         total = 0
@@ -447,12 +460,13 @@ def build(english, core, audio, receipt, out):
         learn["staging_links_and_fragments"] = audit_staged_links(english, rendered, LEARN_ROUTES)
         reference["staging_links_and_fragments"] = audit_staged_links(english, rendered, REFERENCE_ROUTES)
         chains["staging_links_and_fragments"] = audit_staged_links(english, rendered, CHAIN_ROUTES)
+        downloads["staging_links_and_fragments"] = audit_staged_links(english, rendered, (pt_br_downloads.ROUTE,))
         project_link_count = audit_staged_links(english, rendered, PROJECT_ROUTES)
         (rendered / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         report = {"site": "private route composition", "publicActivation": False,
                   "locale": LOCALE, "core": CORE, "audio_affirmations": AUDIO,
                   "routes": {"/" + route: "/pt-br/" + route for route in sorted(routes)},
-                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "reference": reference, "chains": chains, "project_page_links_and_fragments": project_link_count}
+                  "script_events": total, "script_keys": len(events), "learn": learn, "guide_supplements": supplements.receipt(), "reference": reference, "chains": chains, "downloads": downloads, "project_page_links_and_fragments": project_link_count}
         (rendered / "preview-receipt.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rendered.rename(out)
     return report
