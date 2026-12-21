@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const script = document.currentScript;
-  const {current, fallback, targets, locales} = JSON.parse(script.dataset.localeConfig);
+  const {current, fallback, targets, locales, sections} = JSON.parse(script.dataset.localeConfig);
   const storageKey = 'ocf-site-language';
   const known = id => Object.hasOwn(locales, id);
   const readChoice = () => {
@@ -23,13 +23,29 @@
   const currentURL = new URL(location.href);
   const explicit = currentURL.searchParams.get('ocf-lang');
   const choice = known(explicit) ? explicit : readChoice();
+  const targetHash = (hash, id) => {
+    if (!sections || !hash) return hash;
+    let anchor;
+    try { anchor = decodeURIComponent(hash.slice(1)); }
+    catch (_) { return hash; }
+    for (const section of Object.values(sections)) {
+      if (section.anchors[current] !== anchor) continue;
+      const equivalent = section.anchors[id] || section.fallbacks[id];
+      return equivalent ? '#' + encodeURIComponent(equivalent) : '';
+    }
+    return hash;
+  };
   const go = (id, auto, useFlag = false) => {
     if (id === current) return;
     const same = targets[id];
     if (auto && !same) return;
     const dest = new URL(same || locales[id].home, location.origin);
     if (dest.origin !== location.origin) return;
-    if (same) { dest.search = currentURL.search; dest.hash = currentURL.hash; }
+    if (same) {
+      const source = new URL(location.href);
+      dest.search = source.search;
+      dest.hash = targetHash(source.hash, id);
+    }
     dest.searchParams.delete('ocf-lang');
     if (useFlag) dest.searchParams.set('ocf-lang', id);
     if (dest.href !== location.href) (auto ? location.replace : location.assign).call(location, dest.href);
