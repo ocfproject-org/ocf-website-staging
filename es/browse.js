@@ -20,7 +20,7 @@
         category: documentation.byId?.[fn.function_id]?.category || 'preparation-learning',
         categoryLabel: documentation.byId?.[fn.function_id]?.categoryLabel || 'Aprendizaje de preparación',
         categories: documentation.byId?.[fn.function_id]?.categories || ['preparation-learning'],
-        href: fn.function_id ? `${encodeURIComponent(fn.function_id)}/` : '../../preparation-learning/',
+        href: fn.function_id ? `${encodeURIComponent(fn.function_id)}/` : '../preparation-learning/',
         locale: session.locale || session.language || '',
         voice: session.voice_name || session.voice_id || '', voiceId: session.voice_id || '',
         edition: session.edition || release.version, date: release.date, releaseTag: release.tag,
