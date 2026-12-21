@@ -29,8 +29,8 @@ const choose=async(p,id)=>{
  assert.equal(p.url(),root);
  await choose(p,'auto');
  await p.waitForURL(root+'es/');
- await p.goto(root+'quick-reference/');
- assert.equal(p.url(),root+'quick-reference/');
+ await p.goto(root+'changelog/');
+ assert.equal(p.url(),root+'changelog/');
  await choose(p,'es');
  await p.waitForURL(root+'es/');
  assert.deepEqual(errors,[]);

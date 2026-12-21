@@ -1,0 +1,168 @@
+Listen	Escuchar en inglés
+Download FLAC	Descargar FLAC
+Download MP3	Descargar MP3
+File details	Detalles del archivo
+Release filename:	Nombre del archivo publicado:
+Suggested local filename:	Nombre sugerido para guardar el archivo:
+Copy suggested filename	Copiar el nombre sugerido
+Original release asset	Archivo original de la edición
+Glossary and FAQ	Glosario y preguntas frecuentes
+On this page	En esta página
+Recording source and version	Fuente y versión de la grabación
+Published release	Edición publicada
+Source OCF commit:	Revisión de la fuente de OCF:
+Your browser may not support this audio format. Use an individual download link.	Es posible que tu navegador no admita este formato de audio. Usa uno de los enlaces de descarga.
+Report an issue	Comunicar un problema
+Search this transcript	Buscar en esta transcripción
+Previous match	Coincidencia anterior
+Next match	Coincidencia siguiente
+Open the download link below to read this edition-matched transcript. With JavaScript enabled, it also loads here when expanded.	Usa el enlace de descarga para leer la transcripción de esta edición. Con JavaScript activado, también se carga aquí al desplegarla.
+Retry loading transcript	Volver a cargar la transcripción
+Download transcript text	Descargar el texto de la transcripción
+Transcript file details	Detalles del archivo de transcripción
+Download timed subtitles	Descargar subtítulos sincronizados
+Other companion files	Otros archivos complementarios
+JSON companion	Archivo JSON complementario
+LRC companion	Archivo LRC complementario
+Artwork	Portada
+SRT companion	Archivo SRT complementario
+Technical details	Detalles técnicos
+Start Here	Empieza aquí
+Quick Reference	Referencia rápida
+Historical names	Nombres históricos
+Related functions	Funciones relacionadas
+Function Chains	Cadenas de funciones
+Practice chains	Cadenas de prácticas
+How OCF works	Cómo funciona OCF
+About	Acerca de
+Purpose	Propósito
+Page link	Enlace a la página
+Skip to content	Ir al contenido
+Audio and Guides	Audio y guías
+Main navigation	Navegación principal
+Breadcrumb	Ruta de navegación
+More	Más
+Share this page	Compartir esta página
+/ AUDIO & GUIDES	/ AUDIO Y GUÍAS
+Feedback	Comentarios
+OCF Community Discord	Discord de la comunidad de OCF
+Source code and contributions	Código fuente y contribuciones
+Website changelog	Registro de cambios del sitio
+Android app privacy policy	Política de privacidad de la aplicación para Android
+Audio site source	Código fuente del sitio de audio
+Published releases	Ediciones publicadas
+Independent documentation and listening library. Audio files remain with their verified published releases.	Documentación independiente y biblioteca de audio. Los archivos se conservan en sus ediciones originales verificadas.
+Close preferences	Cerrar las preferencias
+Audio edition	Edición del audio
+Audio format	Formato de audio
+Your edition and format choices apply throughout the site. Choose Latest to follow new releases.	La edición y el formato seleccionados se aplican a todo el sitio. Elige «Más reciente» para seguir las nuevas ediciones.
+Theme: System	Tema: Del sistema
+Color theme: System	Tema de color: Del sistema
+Latest	Más reciente
+Latest · MP3	Más reciente · MP3
+Smart Play help	Ayuda de Smart Play
+for optional guidance settings in eligible 0.3.0 recordings.	para ver las opciones de guía de las grabaciones compatibles de la edición 0.3.0.
+Showing the latest audio edition in MP3. Earlier editions remain available in	Se muestra la edición más reciente en MP3. Las anteriores siguen disponibles en
+published releases	las ediciones publicadas
+These source-approved links are optional, one-way relationships. They are not prerequisites or claims about combining practices.	Estos vínculos opcionales están documentados en la fuente y van en un solo sentido. No indican requisitos previos ni aseguran que las prácticas se puedan combinar.
+Up to five latest source revision records for this function’s canonical file, in Git revision order (newest first), through this guide’s pinned source. This bounded file history is incomplete: it omits older revisions and changes in shared files. Dates are commit dates; titles are the recorded commit subjects, not curated function summaries.	Hasta cinco revisiones recientes del archivo original en inglés, de la más reciente a la más antigua, hasta la revisión fijada para esta guía. Se omiten revisiones anteriores y cambios en archivos compartidos. Las fechas y los títulos corresponden a las revisiones de Git, no a resúmenes de la función.
+(through	(hasta
+A commit may cover several functions; inspect this file’s diff for its changes. Source changes can include text, cues, narration definitions, or metadata. They do not establish that a new recording was made. Published audio editions are listed under	Una revisión puede abarcar varias funciones. Consulta los cambios de este archivo para ver qué se modificó. Pueden incluir texto, comandos, narración o metadatos, y no indican que se haya publicado una nueva grabación. Las ediciones de audio están en
+Propose an edit to this function’s YAML on GitHub	Proponer en GitHub un cambio en el YAML de esta función
+. GitHub will guide you through a branch or fork and pull request; a proposed change is reviewed before publication.	. GitHub te guiará para crear una rama o un fork y enviar una solicitud de cambios. La propuesta se revisará antes de publicarla.
+Contribution and translation guidance	Guía para contribuir y traducir
+Send feedback	Enviar comentarios
+Canonical function source:	Fuente de esta guía:
+Tags and discovery terms	Etiquetas y términos de búsqueda
+Common-use examples	Ejemplos de uso habitual
+No related practice is listed for this function. You can still choose it independently.	No hay prácticas relacionadas en esta guía. Puedes elegir esta función por sí sola.
+No source revision records are available for this path at this revision.	No hay registros de revisiones para este archivo en la versión indicada.
+Documentation is available; this function has no audio edition in the verified published catalog.	La guía está disponible. Esta función no tiene una grabación en el catálogo publicado y verificado.
+Command scope:	Ámbito del comando:
+Declared trigger conditions:	Condiciones de activación declaradas:
+Declared release command:	Comando de liberación declarado:
+Search and player controls need JavaScript. Function guides and individual download links remain available above.	La búsqueda y los controles del reproductor requieren JavaScript. Las guías y los enlaces de descarga siguen disponibles arriba.
+Downloads open the original release assets. Detailed filenames, versions, and checksums are on each function guide.	Las descargas abren los archivos originales. Consulta los nombres, las versiones y las sumas de verificación en cada guía.
+0 files selected	0 archivos seleccionados
+Review selected files (0)	Revisar archivos seleccionados (0)
+No published recordings are listed in the verified catalog; function guides remain available.	El catálogo verificado no incluye grabaciones publicadas. Las guías siguen disponibles.
+Private library actions	Acciones de la biblioteca privada
+Function guide	Guía de la función
+English original	Original en inglés
+Let us choose a function	Deja que elijamos una función
+Surprise me	Sorpréndeme
+Hide session details until I reveal them	Ocultar los detalles de la sesión hasta que los muestre
+The narration still names the function. Show more or finish playback to reveal its title and guide.	La narración sí menciona la función. Selecciona «Mostrar más» o termina la reproducción para ver el título y la guía.
+Your surprise session	Tu sesión sorpresa
+Show more	Mostrar más
+How choices work	Cómo funciona la selección
+Choose from all functions available in your selected audio edition and format, regardless of search and category filters. Changing edition or format applies to your next surprise choice; current playback stays unchanged. Each function gets an equal chance. Selections are remembered in this browser until all eligible functions have been chosen; if storage is unavailable, history lasts only while this page stays open.	La selección incluye todas las funciones disponibles en la edición y el formato que elegiste, sin aplicar los filtros de búsqueda ni categoría. Si cambias la edición o el formato, el cambio se aplica a la próxima selección y no interrumpe la reproducción. Todas las funciones tienen la misma probabilidad. El navegador recuerda las selecciones hasta que todas las funciones elegibles hayan salido. Si el almacenamiento no está disponible, el historial dura mientras esta página siga abierta.
+Read the function guide	Leer la guía de la función
+Listen to your surprise session	Escuchar tu sesión sorpresa
+Release notes and original files	Notas de la edición y archivos originales
+Published audio details unavailable	Detalles del audio publicado no disponibles
+Published audio details could not be loaded. The function guides and build-time direct download links remain available.	No se pudieron cargar los detalles del audio publicado. Las guías y los enlaces de descarga directa siguen disponibles.
+Preparation Learning	Aprendizaje de preparación
+Open audio preferences	Abrir las preferencias de audio
+Current language	Idioma actual
+Back to top	Volver arriba
+GitHub source	Código fuente en GitHub
+Learning progress	Progreso de aprendizaje
+Audio playback	Reproducción de audio
+Play	Reproducir
+Pause	Pausar
+Seek	Posición de reproducción
+Captions	Subtítulos en inglés
+Captions could not load. Use the timed transcript download.	No se pudieron cargar los subtítulos. Usa el enlace de descarga de la transcripción sincronizada.
+Keyboard shortcuts	Atajos de teclado
+Could not play this recording. Try again or use the download link.	No se pudo reproducir la grabación. Inténtalo de nuevo o usa el enlace de descarga.
+Automatic copying is unavailable. Copy the page link below.	No se puede copiar automáticamente. Copia el enlace de la página que aparece a continuación.
+Separate introductory session	Sesión introductoria independiente
+This introductory session teaches the preparation used before OCF functions, including settling into the session and returning to normal waking awareness. Set aside about 28 minutes somewhere you can give it your attention; do not listen while driving or operating machinery. After learning the preparation,	Esta sesión introductoria enseña la preparación que se usa antes de las funciones de OCF, desde acomodarte al inicio hasta regresar al estado normal de vigilia. Reserva unos 28 minutos en un lugar donde puedas prestarle atención. No la escuches mientras conduces o manejas maquinaria. Después de aprender la preparación,
+choose a function and read its guide	elige una función y lee su guía
+Already learned the official Human Plus preparation?	¿Ya aprendiste la preparación oficial de Human Plus?
+Preparation learned.	Preparación aprendida.
+Review Preparation Learning	Repasar el aprendizaje de preparación
+Listen to Preparation Learning	Escuchar el aprendizaje de preparación en inglés
+Approved cues	Comandos aprobados
+Find a cue; use the function's documented steps rather than inferring a procedure from its name.	Encuentra un comando y sigue los pasos documentados de la función en lugar de deducirlos por su nombre.
+Search title, ID, cue or description	Buscar por título, ID, comando o descripción
+59 functions	59 funciones
+Function	Función
+Current cues	Comandos actuales
+Description	Descripción
+Primary	Principal
+Secondary	Secundario
+Search by title, cue, description or category	Buscar por título, comando, descripción o categoría
+Clear search	Borrar búsqueda
+MP3 files are smaller; FLAC is lossless and larger. Choose your format in Audio preferences; all links open the original published files.	Los archivos MP3 ocupan menos espacio; los FLAC son más grandes y no pierden calidad. Elige el formato en Preferencias de audio. Los enlaces abren los archivos originales publicados.
+Start with Preparation Learning	Empieza con el aprendizaje de preparación
+Release and file details	Detalles de la edición y del archivo
+Language	Idioma
+Edition	Edición
+Release	Edición publicada
+About OCF	Acerca de OCF
+Open Consciousness Functions (OCF) is an independent, open-source guided audio project dedicated to making tools for relaxation, focus, personal exploration, and self-directed practice freely available to everyone.	Open Consciousness Functions (OCF) es un proyecto independiente de audio guiado y código abierto. Su objetivo es ofrecer a todo el mundo, de forma gratuita, herramientas para relajarse, concentrarse, explorar y practicar por cuenta propia.
+Our growing library of functions offers guided audio sessions with documented instructions, activation cues, and downloadable recordings. You can explore each function, learn how it works, and listen directly in your browser or download recordings for offline use.	Nuestra biblioteca de funciones ofrece sesiones de audio guiado con instrucciones documentadas, comandos de activación y grabaciones descargables. Puedes explorar cada función, aprender a usarla y escucharla en el navegador o descargarla para escucharla sin conexión.
+The library currently includes 59 functions and a separate Preparation Learning session, with plans to expand into standalone guided meditations, connected series, additional voices, and more languages.	La biblioteca cuenta con 59 funciones y una sesión independiente de aprendizaje de preparación. Está previsto añadir meditaciones guiadas independientes, series, más voces y más idiomas.
+Our Vision	Nuestra visión
+Inspired by the	Con inspiración en el método
+approach developed by	desarrollado por
+, OCF seeks to build on these ideas through an open, community-driven project that anyone can explore.	, OCF busca desarrollar estas ideas en un proyecto abierto de la comunidad que cualquiera puede explorar.
+Our goal is to revisit and expand useful concepts, refine instructions and narration for greater clarity, and make these practices easier to discover, understand, and incorporate into everyday life.	Queremos revisar y ampliar conceptos útiles, aclarar las instrucciones y la narración, y hacer que estas prácticas sean más fáciles de descubrir, entender e incorporar a la vida cotidiana.
+We believe tools for personal exploration should be	Creemos que las herramientas de exploración personal deben ser
+freely accessible, clearly documented, and open to improvement	de acceso libre, con documentación clara y abiertas a mejoras
+. Through community feedback, shared ideas, and contributions, we hope to create a growing collection of guided experiences that people can explore at their own pace.	. Con los comentarios, las ideas y las contribuciones de la comunidad, esperamos ampliar la colección de experiencias guiadas para que cada persona pueda explorarlas a su ritmo.
+Functions are only the beginning. As OCF grows, we envision a broader library of guided meditations, connected experiences, and new approaches developed with the community.	Las funciones son solo el comienzo. A medida que crezca OCF, queremos ampliar la biblioteca con meditaciones guiadas, experiencias conectadas y nuevos enfoques desarrollados con la comunidad.
+Sources, versions and publishing details	Fuentes, versiones y detalles de publicación
+Documentation and audio sources	Fuentes de documentación y audio
+Function titles, instructions, cues, lifecycle and approved relationships come from the canonical OCF en-US locale resources at source commit	Los títulos, las instrucciones, los comandos, el ciclo de vida y las relaciones aprobadas del sitio en inglés provienen de los recursos canónicos de OCF en en-US, en la revisión
+The export contains 59 function records and 34 approved optional directional relationships; it excludes narration text and source-evidence paths.	La exportación contiene 59 funciones y 34 relaciones opcionales y unidireccionales aprobadas. No incluye el texto de la narración ni las rutas de la evidencia de origen.
+Audio editions, original release URLs and SHA-256 digests come from verified published release manifests. The site does not modify or republish the release files.	Las ediciones de audio, los enlaces originales y las sumas SHA-256 provienen de los manifiestos de las ediciones publicadas y verificadas. El sitio no modifica ni vuelve a publicar sus archivos.
+Edition-matched transcripts copied for same-origin reading are checked against the published manifest's size and digest before the Pages artifact is built.	Antes de compilar el sitio, se comprueban el tamaño y la suma de las transcripciones copiadas para su lectura en esta misma web con los del manifiesto publicado de su edición.
+Pinned source tree	Fuentes de la revisión indicada
+Source documentation	Documentación de origen
+Published release versions	Versiones publicadas
+Explore and contribute	Explora y contribuye
+explains the guidance, learned cues and stereo sound.	explica la guía, los comandos aprendidos y el sonido estéreo.
+to suggest a change, help translate or share feedback.	para proponer un cambio, ayudar a traducir o enviar comentarios.
