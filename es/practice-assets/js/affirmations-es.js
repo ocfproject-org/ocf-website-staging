@@ -2,33 +2,38 @@
 (() => {
   'use strict';
   const root=document.querySelector('[data-affirmations-view]'); if(!root)return;
-  const model=window.ocfAffirmationsState, data=model.data;
-  // Presentation only: the canonical model still owns validation and storage.
+  const model=window.ocfAffirmationsState, data=model?.data;
+  // Localized display only: never substitute English or rewrite saved IDs.
   const pack=window.ocfStagedSpanishAffirmations;
-  let displayLines=data.lines;
-  let categories=data.categories;
-  if (pack!==undefined) {
+  let displayLines, categories;
+  try {
+    if(!data || !pack || document.documentElement.lang!=='es' || pack.locale!=='es' ||
+       pack.status!=='draft-not-enabled' || !Array.isArray(pack.lines) ||
+       pack.lines.length!==data.lines.length) throw Error('Invalid localized affirmation overlay.');
     const keys=Object.keys(data.categories);
     if (!pack.categories || Object.keys(pack.categories).length!==keys.length ||
         keys.some(key=>!Object.hasOwn(pack.categories,key) ||
           typeof pack.categories[key]!=='string' || !pack.categories[key].trim()))
       throw Error('Invalid affirmation category display labels.');
     categories=pack.categories;
-  }
-  if(pack!==undefined){
-    if(document.documentElement.lang!=='es' || pack.locale!=='es' ||
-       pack.status!=='draft-not-enabled' || !Array.isArray(pack.lines) ||
-       pack.lines.length!==data.lines.length) throw Error('Invalid Spanish affirmation overlay.');
     displayLines=data.lines.map((row,i)=>{
       const local=pack.lines[i];
       if(!local || local.id!==row.id || local.category!==row.category ||
          local.archived!==row.archived || local.subtopic!==row.subtopic || typeof local.text!=='string' ||
          !local.text.trim() || local.text.length>1000 || /[\u0000-\u001f\u007f]/u.test(local.text))
-        throw Error('Invalid Spanish affirmation display row.');
+        throw Error('Invalid localized affirmation display row.');
       return {...row,text:local.text};
     });
+  } catch (_) {
+    root.querySelector('[data-affirmation-status]').textContent='No se pudieron cargar las afirmaciones en español. Los datos guardados no se han modificado.';
+    return;
   }
 
+  const searchKey=value=>{
+    const lower=value.toLocaleLowerCase('es').normalize('NFC');
+    const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'');
+    return lower.split('ñ').map(fold).join('ñ');
+  };
   const node=(tag,text,parent)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent?.append(n);return n;};
   const button=(text,parent,action)=>{const b=node('button',text,parent);b.type='button';b.addEventListener('click',action);return b;};
   let started=false;
@@ -103,9 +108,9 @@
       const focused=document.activeElement, focusId=focused?.dataset.affirmationId, focusAction=focused?.dataset.action;
       list.replaceChildren();list.classList.toggle('morning-affirmation-list',morning&&!managing);
       const favoriteIds=new Set(current.favorites);
-      const query=(search?.value||'').trim().toLocaleLowerCase();
+      const query=searchKey((search?.value||'').trim());
       const candidates=morning?[...displayLines,...current.custom]:[...current.custom,...displayLines];
-      const items=candidates.filter(item=>(!morning||favoriteIds.has(item.id))&&(!collection||collection.value==='all'||(collection.value==='current'&&!item.archived)||(collection.value==='public'&&!item.archived&&!model.customId(item.id))||(collection.value==='archive'&&item.archived)||(collection.value==='custom'&&model.customId(item.id)))&&(!category?.value||item.category===category.value)&&(!query||`${item.text} ${categories[item.category]} ${item.subtopic||''}`.toLocaleLowerCase().includes(query)));
+      const items=candidates.filter(item=>(!morning||favoriteIds.has(item.id))&&(!collection||collection.value==='all'||(collection.value==='current'&&!item.archived)||(collection.value==='public'&&!item.archived&&!model.customId(item.id))||(collection.value==='archive'&&item.archived)||(collection.value==='custom'&&model.customId(item.id)))&&(!category?.value||item.category===category.value)&&(!query||searchKey(`${item.text} ${categories[item.category]} ${item.subtopic||''}`).includes(query)));
       count.textContent=morning?`${items.length} ${items.length===1?'afirmación guardada':'afirmaciones guardadas'} en este dispositivo`:`${items.length} ${items.length===1?'afirmación encontrada':'afirmaciones encontradas'}`;
       if(!items.length)node('li',morning?'Tu lista de afirmaciones de la mañana está vacía. Marca favoritos en la biblioteca o añade una afirmación propia.':'No se encontraron afirmaciones. Prueba otra palabra o borra los filtros.',list);
       more.hidden=items.length<=visible;

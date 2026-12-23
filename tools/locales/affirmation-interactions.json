@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "description": "Exact practice-view correction composed after the current localized category and Morning label stages. Only reviewed localized view runtime and route text are transformed. Canonical catalogs, translations, storage, English and link destinations remain unchanged.",
+  "base": "9f8b49b5f4956c7c29074784d00100f50dbc7719",
+  "files": {
+    "es/practice-assets/js/affirmations-es.js": [
+      {
+        "before": "  const model=window.ocfAffirmationsState, data=model.data;\n  // Presentation only: the canonical model still owns validation and storage.\n  const pack=window.ocfStagedSpanishAffirmations;\n  let displayLines=data.lines;\n  let categories=data.categories;\n  if (pack!==undefined) {\n    const keys=Object.keys(data.categories);\n    if (!pack.categories || Object.keys(pack.categories).length!==keys.length ||\n        keys.some(key=>!Object.hasOwn(pack.categories,key) ||\n          typeof pack.categories[key]!=='string' || !pack.categories[key].trim()))\n      throw Error('Invalid affirmation category display labels.');\n    categories=pack.categories;\n  }\n  if(pack!==undefined){\n    if(document.documentElement.lang!=='es' || pack.locale!=='es' ||\n       pack.status!=='draft-not-enabled' || !Array.isArray(pack.lines) ||\n       pack.lines.length!==data.lines.length) throw Error('Invalid Spanish affirmation overlay.');\n    displayLines=data.lines.map((row,i)=>{\n      const local=pack.lines[i];\n      if(!local || local.id!==row.id || local.category!==row.category ||\n         local.archived!==row.archived || local.subtopic!==row.subtopic || typeof local.text!=='string' ||\n         !local.text.trim() || local.text.length>1000 || /[\\u0000-\\u001f\\u007f]/u.test(local.text))\n        throw Error('Invalid Spanish affirmation display row.');\n      return {...row,text:local.text};\n    });\n  }\n\n",
+        "after": "  const model=window.ocfAffirmationsState, data=model?.data;\n  // Localized display only: never substitute English or rewrite saved IDs.\n  const pack=window.ocfStagedSpanishAffirmations;\n  let displayLines, categories;\n  try {\n    if(!data || !pack || document.documentElement.lang!=='es' || pack.locale!=='es' ||\n       pack.status!=='draft-not-enabled' || !Array.isArray(pack.lines) ||\n       pack.lines.length!==data.lines.length) throw Error('Invalid localized affirmation overlay.');\n    const keys=Object.keys(data.categories);\n    if (!pack.categories || Object.keys(pack.categories).length!==keys.length ||\n        keys.some(key=>!Object.hasOwn(pack.categories,key) ||\n          typeof pack.categories[key]!=='string' || !pack.categories[key].trim()))\n      throw Error('Invalid affirmation category display labels.');\n    categories=pack.categories;\n    displayLines=data.lines.map((row,i)=>{\n      const local=pack.lines[i];\n      if(!local || local.id!==row.id || local.category!==row.category ||\n         local.archived!==row.archived || local.subtopic!==row.subtopic || typeof local.text!=='string' ||\n         !local.text.trim() || local.text.length>1000 || /[\\u0000-\\u001f\\u007f]/u.test(local.text))\n        throw Error('Invalid localized affirmation display row.');\n      return {...row,text:local.text};\n    });\n  } catch (_) {\n    root.querySelector('[data-affirmation-status]').textContent='No se pudieron cargar las afirmaciones en español. Los datos guardados no se han modificado.';\n    return;\n  }\n\n  const searchKey=value=>{\n    const lower=value.toLocaleLowerCase('es').normalize('NFC');\n    const fold=text=>text.normalize('NFD').replace(/\\p{M}/gu,'');\n    return lower.split('ñ').map(fold).join('ñ');\n  };\n",
+        "count": 1
+      },
+      {
+        "before": "const query=(search?.value||'').trim().toLocaleLowerCase();",
+        "after": "const query=searchKey((search?.value||'').trim());",
+        "count": 1
+      },
+      {
+        "before": "`${item.text} ${categories[item.category]} ${item.subtopic||''}`.toLocaleLowerCase().includes(query)",
+        "after": "searchKey(`${item.text} ${categories[item.category]} ${item.subtopic||''}`).includes(query)",
+        "count": 1
+      }
+    ],
+    "pt-br/practice-assets/js/affirmations-pt-br.js": [
+      {
+        "before": "  const model=window.ocfAffirmationsState, data=model.data;\n  // Presentation only: the canonical model still owns validation and storage.\n  const pack=window.ocfStagedPtBrAffirmations;\n  let displayLines=data.lines;\n  let categories=data.categories;\n  if (pack!==undefined) {\n    const keys=Object.keys(data.categories);\n    if (!pack.categories || Object.keys(pack.categories).length!==keys.length ||\n        keys.some(key=>!Object.hasOwn(pack.categories,key) ||\n          typeof pack.categories[key]!=='string' || !pack.categories[key].trim()))\n      throw Error('Invalid affirmation category display labels.');\n    categories=pack.categories;\n  }\n  if(pack!==undefined){\n    if(document.documentElement.lang!=='pt-BR' || pack.locale!=='pt-BR' ||\n       pack.status!=='draft-not-enabled' || !Array.isArray(pack.lines) ||\n       pack.lines.length!==data.lines.length) throw Error('Invalid Brazilian Portuguese affirmation overlay.');\n    displayLines=data.lines.map((row,i)=>{\n      const local=pack.lines[i];\n      if(!local || local.id!==row.id || local.category!==row.category ||\n         local.archived!==row.archived || local.subtopic!==row.subtopic || typeof local.text!=='string' ||\n         !local.text.trim() || local.text.length>1000 || /[\\u0000-\\u001f\\u007f]/u.test(local.text))\n        throw Error('Invalid Brazilian Portuguese affirmation display row.');\n      return {...row,text:local.text};\n    });\n  }\n\n",
+        "after": "  const model=window.ocfAffirmationsState, data=model?.data;\n  // Localized display only: never substitute English or rewrite saved IDs.\n  const pack=window.ocfStagedPtBrAffirmations;\n  let displayLines, categories;\n  try {\n    if(!data || !pack || document.documentElement.lang!=='pt-BR' || pack.locale!=='pt-BR' ||\n       pack.status!=='draft-not-enabled' || !Array.isArray(pack.lines) ||\n       pack.lines.length!==data.lines.length) throw Error('Invalid localized affirmation overlay.');\n    const keys=Object.keys(data.categories);\n    if (!pack.categories || Object.keys(pack.categories).length!==keys.length ||\n        keys.some(key=>!Object.hasOwn(pack.categories,key) ||\n          typeof pack.categories[key]!=='string' || !pack.categories[key].trim()))\n      throw Error('Invalid affirmation category display labels.');\n    categories=pack.categories;\n    displayLines=data.lines.map((row,i)=>{\n      const local=pack.lines[i];\n      if(!local || local.id!==row.id || local.category!==row.category ||\n         local.archived!==row.archived || local.subtopic!==row.subtopic || typeof local.text!=='string' ||\n         !local.text.trim() || local.text.length>1000 || /[\\u0000-\\u001f\\u007f]/u.test(local.text))\n        throw Error('Invalid localized affirmation display row.');\n      return {...row,text:local.text};\n    });\n  } catch (_) {\n    root.querySelector('[data-affirmation-status]').textContent='Não foi possível carregar as afirmações em português. Os dados salvos não foram modificados.';\n    return;\n  }\n\n  const searchKey=value=>{\n    const lower=value.toLocaleLowerCase('pt-BR').normalize('NFC');\n    const fold=text=>text.normalize('NFD').replace(/\\p{M}/gu,'');\n    return fold(lower);\n  };\n",
+        "count": 1
+      },
+      {
+        "before": "const query=(search?.value||'').trim().toLocaleLowerCase();",
+        "after": "const query=searchKey((search?.value||'').trim());",
+        "count": 1
+      },
+      {
+        "before": "`${item.text} ${categories[item.category]} ${item.subtopic||''}`.toLocaleLowerCase().includes(query)",
+        "after": "searchKey(`${item.text} ${categories[item.category]} ${item.subtopic||''}`).includes(query)",
+        "count": 1
+      },
+      {
+        "before": "Nothing changes until you save.",
+        "after": "Nada muda até você salvar.",
+        "count": 1
+      },
+      {
+        "before": "Your morning affirmation list is empty. Choose hearts in the library or add a line of your own.",
+        "after": "Sua lista de afirmações da manhã está vazia. Marque os corações na biblioteca ou adicione uma afirmação sua.",
+        "count": 1
+      }
+    ],
+    "es/affirmations/index.html": [
+      {
+        "before": "Browse &amp; Listen",
+        "after": "Explorar y escuchar",
+        "count": 2
+      },
+      {
+        "before": "Optional words for reflection. Choose what feels believable today, adapt it, or leave it aside.",
+        "after": "Palabras opcionales para reflexionar. Elige lo que te resulte creíble hoy, adáptalo o déjalo de lado.",
+        "count": 1
+      },
+      {
+        "before": "affirmations-es.js?v=locale-categories-1",
+        "after": "affirmations-es.js?v=locale-interactions-2",
+        "count": 1
+      }
+    ],
+    "pt-br/affirmations/index.html": [
+      {
+        "before": "Browse &amp; Listen",
+        "after": "Explorar e ouvir",
+        "count": 2
+      },
+      {
+        "before": "Private library actions",
+        "after": "Ações da biblioteca privada",
+        "count": 1
+      },
+      {
+        "before": "Canonical OCF source at",
+        "after": "Fonte canônica do OCF na revisão",
+        "count": 1
+      },
+      {
+        "before": "Your edition and format choices apply throughout the site. Choose Latest to follow new releases.",
+        "after": "A edição e o formato escolhidos valem para todo o site. Escolha “Mais recente” para acompanhar as novas edições.",
+        "count": 1
+      },
+      {
+        "before": "Color theme: System",
+        "after": "Tema de cor: Do sistema",
+        "count": 1
+      },
+      {
+        "before": "Theme: System",
+        "after": "Tema: do sistema",
+        "count": 1
+      },
+      {
+        "before": "Showing the latest audio edition in MP3. Earlier editions remain available in",
+        "after": "Exibindo a edição de áudio mais recente em MP3. As anteriores continuam disponíveis nas",
+        "count": 1
+      },
+      {
+        "before": ">published releases<",
+        "after": ">edições publicadas<",
+        "count": 1
+      },
+      {
+        "before": "Affirmations and My Morning need JavaScript. No personal lines are included in this page or sent to a server.",
+        "after": "Afirmações e Minha manhã precisam de JavaScript. Esta página não inclui afirmações pessoais nem as envia a um servidor.",
+        "count": 1
+      },
+      {
+        "before": "Your lines stay in this browser. Private backup and reset are in Preferences; backups may contain personal text. Nothing is uploaded.",
+        "after": "Suas afirmações ficam neste navegador. Você pode fazer um backup privado ou redefinir os dados em Preferências. Backups podem conter texto pessoal. Nada é enviado.",
+        "count": 1
+      },
+      {
+        "before": "Optional words for reflection. Choose what feels believable today, adapt it, or leave it aside.",
+        "after": "Palavras opcionais para reflexão. Escolha o que lhe parece crível hoje, adapte ou deixe de lado.",
+        "count": 1
+      },
+      {
+        "before": "Privacy and writing tips",
+        "after": "Privacidade e dicas de escrita",
+        "count": 1
+      },
+      {
+        "before": "Try a line you can believe: name a small choice within reach, in your own words. Present tense is optional. These prompts are not OCF instructions or promises of results.",
+        "after": "Experimente uma afirmação em que você possa acreditar: descreva, com suas próprias palavras, uma pequena escolha ao seu alcance. Usar o presente é opcional. Estas frases não são instruções do OCF nem promessas de resultados.",
+        "count": 1
+      },
+      {
+        "before": "♥ saves a favorite to My Morning. Favorites are saved in this browser.",
+        "after": "♥ adiciona um favorito a Minha manhã. Os favoritos ficam neste navegador.",
+        "count": 1
+      },
+      {
+        "before": "Share this page",
+        "after": "Compartilhar esta página",
+        "count": 1
+      },
+      {
+        "before": "Page link",
+        "after": "Link da página",
+        "count": 1
+      },
+      {
+        "before": "affirmations-pt-br.js?v=locale-categories-1",
+        "after": "affirmations-pt-br.js?v=locale-interactions-2",
+        "count": 1
+      }
+    ],
+    "es/my-morning/index.html": [
+      {
+        "before": "Browse &amp; Listen",
+        "after": "Explorar y escuchar",
+        "count": 2
+      },
+      {
+        "before": ">My affirmations<",
+        "after": ">Mis afirmaciones<",
+        "count": 1
+      },
+      {
+        "before": "affirmations-es.js?v=locale-categories-1",
+        "after": "affirmations-es.js?v=locale-interactions-2",
+        "count": 1
+      }
+    ],
+    "pt-br/my-morning/index.html": [
+      {
+        "before": "Browse &amp; Listen",
+        "after": "Explorar e ouvir",
+        "count": 2
+      },
+      {
+        "before": "Private library actions",
+        "after": "Ações da biblioteca privada",
+        "count": 1
+      },
+      {
+        "before": "Canonical OCF source at",
+        "after": "Fonte canônica do OCF na revisão",
+        "count": 1
+      },
+      {
+        "before": "Your edition and format choices apply throughout the site. Choose Latest to follow new releases.",
+        "after": "A edição e o formato escolhidos valem para todo o site. Escolha “Mais recente” para acompanhar as novas edições.",
+        "count": 1
+      },
+      {
+        "before": "Color theme: System",
+        "after": "Tema de cor: Do sistema",
+        "count": 1
+      },
+      {
+        "before": "Theme: System",
+        "after": "Tema: do sistema",
+        "count": 1
+      },
+      {
+        "before": "Showing the latest audio edition in MP3. Earlier editions remain available in",
+        "after": "Exibindo a edição de áudio mais recente em MP3. As anteriores continuam disponíveis nas",
+        "count": 1
+      },
+      {
+        "before": ">published releases<",
+        "after": ">edições publicadas<",
+        "count": 1
+      },
+      {
+        "before": "Affirmations and My Morning need JavaScript. No personal lines are included in this page or sent to a server.",
+        "after": "Afirmações e Minha manhã precisam de JavaScript. Esta página não inclui afirmações pessoais nem as envia a um servidor.",
+        "count": 1
+      },
+      {
+        "before": "Your lines stay in this browser. Private backup and reset are in Preferences; backups may contain personal text. Nothing is uploaded.",
+        "after": "Suas afirmações ficam neste navegador. Você pode fazer um backup privado ou redefinir os dados em Preferências. Backups podem conter texto pessoal. Nada é enviado.",
+        "count": 1
+      },
+      {
+        "before": ">My affirmations<",
+        "after": ">Minhas afirmações<",
+        "count": 1
+      },
+      {
+        "before": "A quiet space for the lines you choose. Bookmark this page; your chosen cues and favorite lines stay on this device.",
+        "after": "Um espaço tranquilo para as afirmações que você escolher. Adicione esta página aos favoritos do navegador; os comandos e as afirmações favoritos ficam neste dispositivo.",
+        "count": 1
+      },
+      {
+        "before": "Optional reminders you choose to read. Nothing plays or activates automatically.",
+        "after": "Lembretes opcionais que você escolhe ler. Nada é reproduzido nem ativado automaticamente.",
+        "count": 1
+      },
+      {
+        "before": ">Privacy<",
+        "after": ">Privacidade<",
+        "count": 1
+      },
+      {
+        "before": "affirmations-pt-br.js?v=locale-categories-1",
+        "after": "affirmations-pt-br.js?v=locale-interactions-2",
+        "count": 1
+      }
+    ]
+  }
+}
