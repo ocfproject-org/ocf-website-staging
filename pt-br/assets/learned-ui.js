@@ -9,6 +9,15 @@
   const canonical = value => JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
   const digest = async value => Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)))), b => b.toString(16).padStart(2, '0')).join('');
+  const MODEL_ERRORS = {"Unsupported or corrupt affirmation data. Existing lines have not been replaced.":"Os dados de afirmações são incompatíveis ou estão corrompidos. As afirmações existentes não foram substituídas.","Conflicting affirmation copy could not be merged safely.":"Não foi possível combinar com segurança a cópia de afirmação em conflito.","Unsupported or corrupt morning routine. Existing cues have not been replaced.":"A rotina da manhã é incompatível ou está corrompida. Os comandos existentes não foram substituídos.","Invalid public affirmation catalog.":"O catálogo público de afirmações é inválido.","Invalid public affirmation record.":"Um registro do catálogo público de afirmações é inválido.","Duplicate current public affirmation.":"Há uma afirmação pública duplicada no catálogo atual."};
+  function localizeError(error) {
+    const text = error?.message || '';
+    if (Object.hasOwn(MODEL_ERRORS,text)) return MODEL_ERRORS[text];
+    const match = /^The (\d+)-line collection capacity would be exceeded\./.exec(text);
+    if (match) return `O limite de ${match[1]} afirmações seria ultrapassado. As existentes não foram substituídas; divida a coleção ou remova algumas antes de importar.`;
+    if (['SyntaxError','QuotaExceededError','SecurityError','NotAllowedError','TypeError','RangeError'].includes(error?.name)) return 'Não foi possível concluir a operação. Confira os dados atuais antes de tentar novamente.';
+    return text || 'Não foi possível concluir a operação.';
+  }
   const fail = () => { throw new Error("Backup de aprendizado incompatível ou corrompido. Os registros existentes não foram substituídos."); };
   const object = (v, keys) => {
     if (!v || typeof v !== 'object' || Array.isArray(v) || Object.keys(v).sort().join('|') !== [...keys].sort().join('|')) fail();
@@ -255,7 +264,7 @@
       } catch(error) {
         result.memoryOnly=!this.storage;this.lastImportResult=result;
         if(result.learned||result.flags||result.custom||result.favorites||result.routine) {
-          const interruption=new Error(`Importação interrompida após adicionar ${result.learned} versões aprendidas, ${result.flags} marcações pessoais, ${result.custom} frases personalizadas, ${result.favorites} favoritos da Minha manhã e ${result.routine} frases da rotina. Essas adições já foram feitas, mas a importação está incompleta. ${result.memoryOnly?"Algumas alterações estão apenas na memória. Exporte antes de sair. ":''}Os demais registros existentes não foram excluídos. Confira os dados atuais antes de tentar novamente. ${error.message}`);
+          const interruption=new Error(`Importação interrompida após adicionar ${result.learned} versões aprendidas, ${result.flags} marcações pessoais, ${result.custom} frases personalizadas, ${result.favorites} favoritos da Minha manhã e ${result.routine} frases da rotina. Essas adições já foram feitas, mas a importação está incompleta. ${result.memoryOnly?"Algumas alterações estão apenas na memória. Exporte antes de sair. ":''}Os demais registros existentes não foram excluídos. Confira os dados atuais antes de tentar novamente. ${localizeError(error)}`);
           interruption.importResult={...result};throw interruption;
         }
         throw error;
@@ -816,7 +825,7 @@
       } catch (error) { showError(error); }
       finally { savingCompletion = false; }
     };
-    function showError(error){notice.hidden=false;notice.textContent=error.message+' '+store.warning;settingsNotice.textContent=notice.textContent;modalNotice.textContent=notice.textContent;}
+    function showError(error){notice.hidden=false;notice.textContent=localizeError(error)+' '+store.warning;settingsNotice.textContent=notice.textContent;modalNotice.textContent=notice.textContent;}
     async function act(action){try{const message=await action();await refresh(message);}catch(error){showError(error);}}
     [modalNotice,settingsNotice].forEach(n=>n.tabIndex=-1);
     window.addEventListener('storage',event=>{if(store.storage&&(event.key===null||event.key.startsWith(KEY))) {if(modal.open&&(store.config()?.epoch??null)!==pendingEpoch){pendingEpoch=null;close();}refresh("Os registros privados mudaram em outra aba.");}});
@@ -830,5 +839,5 @@
       try{document.getElementById(decodeURIComponent(initialHash.slice(1)))?.scrollIntoView();}catch(_){}
     }
   }
-  start().catch(error=>{panel.hidden=false;node('p',`Itens salvos indisponíveis: ${error.message}`,panel);});
+  start().catch(error=>{panel.hidden=false;node('p',`Itens salvos indisponíveis: ${localizeError(error)}`,panel);});
 })();

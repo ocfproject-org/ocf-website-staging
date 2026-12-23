@@ -335,9 +335,9 @@
     const setThemePreference = preference => {
       if (preference === 'system') document.documentElement.removeAttribute('data-theme');
       else document.documentElement.dataset.theme = preference;
-      const label = preference[0].toUpperCase() + preference.slice(1);
-      themeButton.textContent = `Theme: ${label}`;
-      themeButton.setAttribute('aria-label', `Color theme: ${label}. Activate to change.`);
+      const label = {system:'do sistema',light:'claro',dark:'escuro',black:'preto'}[preference];
+      themeButton.textContent = `Tema: ${label}`;
+      themeButton.setAttribute('aria-label', `Tema de cores: ${label}. Ative para alterar.`);
       themeButton.dataset.themePreference = preference;
       const themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
