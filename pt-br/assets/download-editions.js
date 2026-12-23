@@ -80,7 +80,7 @@
       let note = node.querySelector(':scope > [data-format-unavailable]');
       const available = JSON.parse(node.dataset.formatSession).includes(format);
       if (!note) { note = document.createElement('p'); note.dataset.formatUnavailable = ''; node.append(note); }
-      note.hidden = available; note.textContent = `${format.toUpperCase()} is not available for this session. Choose another format to listen or download.`;
+      note.hidden = available; note.textContent = `${format.toUpperCase()} não está disponível para esta sessão. Escolha outro formato para ouvi-la ou baixá-la.`;
     });
     document.querySelectorAll('audio[data-format-sources]').forEach(player => {
       if (player.dataset.localSmartActive) return;
@@ -114,9 +114,9 @@
       player.hidden = !target && !used;
       note.replaceChildren(); note.hidden = current === format || player.hidden;
       if (!note.hidden) {
-        note.append(document.createTextNode(`This player remains ${String(current).toUpperCase()}; its playback has not changed. `));
+        note.append(document.createTextNode(`Este reprodutor continua em ${String(current).toUpperCase()}; a reprodução não foi alterada. `));
         if (target) {
-          const button = document.createElement('button'); button.type = 'button'; button.textContent = `Switch player to ${format.toUpperCase()}`;
+          const button = document.createElement('button'); button.type = 'button'; button.textContent = `Mudar o reprodutor para ${format.toUpperCase()}`;
           button.addEventListener('click', () => { switchSource(); window.ocfFocusPlaybackControl?.(player); }); note.append(button);
         }
       }
@@ -136,8 +136,8 @@
       let notice = node.querySelector(':scope > [data-retained-edition]');
       if (retained.has(node) && !matches && !notice) {
         notice = document.createElement('p'); notice.dataset.retainedEdition = '';
-        notice.append(document.createTextNode('This player belongs to your previous edition. '));
-        const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close previous edition player';
+        notice.append(document.createTextNode('Este reprodutor pertence à edição anterior. '));
+        const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Fechar o reprodutor da edição anterior';
         close.addEventListener('click', () => { players.forEach(audio => audio.pause()); retained.delete(node); (control?.closest('dialog')?.open ? control : document.querySelector('[data-preferences-open]'))?.focus(); apply(); });
         notice.append(close); node.prepend(notice);
       }
