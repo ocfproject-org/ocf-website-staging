@@ -9,7 +9,16 @@
   const canonical = value => JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
   const digest = async value => Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)))), b => b.toString(16).padStart(2, '0')).join('');
-  const fail = () => { throw new Error('Unsupported or corrupt learned backup. Existing records have not been replaced.'); };
+  const MODEL_ERRORS = {"Unsupported or corrupt affirmation data. Existing lines have not been replaced.":"Los datos de afirmaciones no son compatibles o están dañados. No se sustituyeron las afirmaciones existentes.","Conflicting affirmation copy could not be merged safely.":"No se pudo combinar de forma segura la copia de afirmación en conflicto.","Unsupported or corrupt morning routine. Existing cues have not been replaced.":"La rutina de la mañana no es compatible o está dañada. No se sustituyeron los comandos existentes.","Invalid public affirmation catalog.":"El catálogo público de afirmaciones no es válido.","Invalid public affirmation record.":"Un registro del catálogo público de afirmaciones no es válido.","Duplicate current public affirmation.":"Hay una afirmación pública duplicada en el catálogo actual."};
+  function localizeError(error) {
+    const text = error?.message || '';
+    if (Object.hasOwn(MODEL_ERRORS,text)) return MODEL_ERRORS[text];
+    const match = /^The (\d+)-line collection capacity would be exceeded\./.exec(text);
+    if (match) return `Se superaría el límite de ${match[1]} afirmaciones. No se sustituyeron las existentes; divide la colección o elimina algunas antes de importar.`;
+    if (['SyntaxError','QuotaExceededError','SecurityError','NotAllowedError','TypeError','RangeError'].includes(error?.name)) return 'No se pudo completar la operación. Revisa los datos actuales antes de volver a intentarlo.';
+    return text || 'No se pudo completar la operación.';
+  }
+  const fail = () => { throw new Error('La copia de aprendizaje no es compatible o está dañada. No se sustituyeron los registros existentes.'); };
   const object = (v, keys) => {
     if (!v || typeof v !== 'object' || Array.isArray(v) || Object.keys(v).sort().join('|') !== [...keys].sort().join('|')) fail();
   };
@@ -104,13 +113,13 @@
   }
   class Store {
     constructor(storage, subjects) { this.storage = storage; this.subjects = subjects; this.memory = new Map(); this.warning = ''; this.blocked = false; }
-    fallback() { this.storage = null; this.warning = 'Changes are only in memory and will be lost when you leave this page. Browser storage is unavailable; saved data in other tabs may differ.'; }
+    fallback() { this.storage = null; this.warning = 'Los cambios solo están en memoria y se perderán al salir de esta página. El almacenamiento del navegador no está disponible; los datos guardados en otras pestañas pueden ser distintos.'; }
     config(includeManual = true) {
       let raw;
       try { raw = this.storage ? this.storage.getItem(KEY) : this.memory.get(KEY); } catch (_) { this.fallback(); raw = this.memory.get(KEY); }
       if (!raw) { this.blocked = false; return null; }
       try { const value = JSON.parse(raw); const scoped=Object.hasOwn(value||{},'manualOnly'); object(value, scoped?['schema','epoch','manualOnly']:['schema','epoch']); if (value.schema !== 1 || (scoped && value.manualOnly !== true)) fail(); uuid(value.epoch); this.blocked = false; return scoped&&!includeManual?null:value; }
-      catch (_) { this.blocked = true; this.warning = 'Stored learned settings are unsupported or corrupt. They have not been overwritten. Export any readable records before deliberately resetting.'; return null; }
+      catch (_) { this.blocked = true; this.warning = 'Los ajustes de aprendizaje guardados no son compatibles o están dañados. No se han sobrescrito. Exporta los registros legibles antes de restablecerlos deliberadamente.'; return null; }
     }
     put(key, value) {
       try { if (this.storage) this.storage.setItem(key, value); } catch (_) { this.fallback(); }
@@ -118,9 +127,9 @@
     }
     writeConfig(expectedEpoch) {
       const current = this.config();
-      if (this.blocked) throw Error('Saved local settings are unreadable. They were not overwritten.');
+      if (this.blocked) throw Error('No se pueden leer los ajustes locales guardados. No se sobrescribieron.');
       if (expectedEpoch !== undefined && (current?.epoch ?? null) !== expectedEpoch)
-        throw Error('Saved items changed in another tab. Review before saving.');
+        throw Error('Los elementos guardados cambiaron en otra pestaña. Revísalos antes de guardar.');
       return current || this.enableManual();
     }
     manualConfig() { return this.config(true); }
@@ -128,13 +137,13 @@
     enableAffirmations() { return this.enableManual(); }
     enableManual() {
       const current=this.affirmationConfig();
-      if(this.blocked)throw Error('Saved local settings are unreadable. They were not overwritten; use Preferences to recover or deliberately reset them.');
+      if(this.blocked)throw Error('No se pueden leer los ajustes locales guardados. No se sobrescribieron; usa Preferencias para recuperarlos o restablecerlos deliberadamente.');
       if(!current)this.put(KEY,JSON.stringify({schema:1,epoch:globalThis.crypto.randomUUID(),manualOnly:true}));
       return this.affirmationConfig();
     }
     chooseAffirmationFavorite(id,on) {
       const current=this.readAffirmations();
-      if(!affirmations.starterIds.has(id)&&!current.custom.some(item=>item.id===id))throw Error('This affirmation is no longer saved.');
+      if(!affirmations.starterIds.has(id)&&!current.custom.some(item=>item.id===id))throw Error('Esta afirmación ya no está guardada.');
       const config=this.enableAffirmations();
       this.favoriteAffirmation(id,on,config.epoch);
     }
@@ -149,9 +158,9 @@
       const records = [];
       for (const [key, value] of entries.slice(0, MAX_RECORDS)) {
         try { if (value.length > 64000) fail(); const record = await validateRecord(JSON.parse(value), this.subjects); if (!key.endsWith(`:${record.id}`)) fail(); records.push(record); }
-        catch (_) { this.warning = 'Some stored records are corrupt or unsupported and were not loaded or deleted. Export readable records before resetting.'; }
+        catch (_) { this.warning = 'Algunos registros guardados están dañados o no son compatibles y no se cargaron ni eliminaron. Exporta los registros legibles antes de restablecerlos.'; }
       }
-      if (entries.length > MAX_RECORDS) this.warning = 'Too many stored records; only the first 500 were loaded. Export before resetting.';
+      if (entries.length > MAX_RECORDS) this.warning = 'Hay demasiados registros guardados; solo se cargaron los primeros 500. Exporta antes de restablecerlos.';
       return records.sort((a, b) => b.markedAt.localeCompare(a.markedAt) || a.id.localeCompare(b.id));
     }
     async merge(records, expectedEpoch) {
@@ -161,7 +170,7 @@
       const existing = await this.read();
       const identities = new Set(existing.map(identity));
       const additions = records.filter(record => !identities.has(identity(record)));
-      if (existing.length + additions.length > MAX_RECORDS) throw new Error('The 500-record limit would be exceeded. Export and remove records first.');
+      if (existing.length + additions.length > MAX_RECORDS) throw new Error('Se superaría el límite de 500 registros. Primero exporta y elimina algunos registros.');
       const prepared = [];
       for (const record of additions) {
         const hash = await digest(identity(record));
@@ -169,7 +178,7 @@
         prepared.push({...record, id});
       }
       // Re-check after asynchronous validation: another tab may have cleared the library.
-      if (this.config()?.epoch !== config.epoch) throw new Error('Saved items changed in another tab. Review its current state before saving.');
+      if (this.config()?.epoch !== config.epoch) throw new Error('Los elementos guardados cambiaron en otra pestaña. Revisa el estado actual antes de guardar.');
       for (const saved of prepared) {
         // Identity-derived keys deduplicate concurrent saves without overwriting other versions.
         this.put(`${KEY}:record:${config.epoch}:${saved.id}`, JSON.stringify(saved));
@@ -193,7 +202,7 @@
       const flags = [];
       for (const [key, raw] of entries.slice(0, 120)) {
         try { if (raw.length > 300) fail(); const flag = validateFlag(JSON.parse(raw), this.subjects); if (key !== prefix + flag.subject + ':' + flag.kind) fail(); flags.push(flag); }
-        catch (_) { this.warning = 'Some personal flags are corrupt or unsupported and were not loaded or deleted.'; }
+        catch (_) { this.warning = 'Algunas marcas personales están dañadas o no son compatibles y no se cargaron ni eliminaron.'; }
       }
       return flags;
     }
@@ -206,20 +215,20 @@
     }
     async mergePersonal(value, expectedEpoch) {
       const before=this.config()?.epoch ?? null;
-      if(expectedEpoch!==undefined&&before!==expectedEpoch)throw Error('Saved items changed. Preview the backup again before importing.');
+      if(expectedEpoch!==undefined&&before!==expectedEpoch)throw Error('Los elementos guardados cambiaron. Revisa de nuevo la copia de seguridad antes de importar.');
       const includesAffirmations=value.affirmations !== null && value.affirmations !== undefined;
       const includesRoutine=value.routine !== null && value.routine !== undefined;
       const envelope=includesRoutine ? {schema:routine.backupSchema(value.routine),records:value.records,flags:value.flags,affirmations:value.affirmations,routine:value.routine} : includesAffirmations ? {schema:3,records:value.records,flags:value.flags,affirmations:value.affirmations} : {schema:2,records:value.records,flags:value.flags};
       const validated = await parsePersonalBackup(JSON.stringify(envelope), this.subjects);
       const config=this.writeConfig(before);
-      const assertEpoch=()=>{if(this.config()?.epoch!==config.epoch)throw new Error('Saved items changed in another tab. Review before importing.');};
+      const assertEpoch=()=>{if(this.config()?.epoch!==config.epoch)throw new Error('Los elementos guardados cambiaron en otra pestaña. Revísalos antes de importar.');};
       assertEpoch();
       let initialRoutine=null, mergedRoutine=null;
       if(includesRoutine){
         initialRoutine=this.readRoutine();this.routineContext(config.epoch);
         mergedRoutine=await routine.merge(initialRoutine.rows,validated.routine,this.subjects,digest,canonical);
         assertEpoch();this.routineContext(config.epoch);
-        if(canonical(this.readRoutine())!==canonical(initialRoutine))throw Error('Morning routine changed. Preview the backup again.');
+        if(canonical(this.readRoutine())!==canonical(initialRoutine))throw Error('La rutina de la mañana cambió. Revisa de nuevo la copia de seguridad.');
       }
       let initialAffirmations=null, mergedAffirmations=null;
       // Legacy scopes must not inspect, hash, block on or write affirmation data.
@@ -227,7 +236,7 @@
         initialAffirmations=this.readAffirmations();this.affirmationContext(config.epoch);
         mergedAffirmations=await affirmations.merge(initialAffirmations,validated.affirmations,digest);
         assertEpoch();this.affirmationContext(config.epoch);
-        if(canonical(this.readAffirmations())!==canonical(initialAffirmations))throw new Error('Affirmations changed in another tab. Preview this backup again.');
+        if(canonical(this.readAffirmations())!==canonical(initialAffirmations))throw new Error('Las afirmaciones cambiaron en otra pestaña. Revisa de nuevo esta copia de seguridad.');
         this.affirmationContext(config.epoch);
       }
       const result={learned:0,flags:0,custom:0,favorites:0,routine:0,memoryOnly:!this.storage};
@@ -243,7 +252,7 @@
         }
         if(includesAffirmations) {
           assertEpoch();
-          if(canonical(this.readAffirmations())!==canonical(initialAffirmations))throw new Error('Affirmations changed in another tab. Preview this backup again.');
+          if(canonical(this.readAffirmations())!==canonical(initialAffirmations))throw new Error('Las afirmaciones cambiaron en otra pestaña. Revisa de nuevo esta copia de seguridad.');
           this.affirmationContext(config.epoch);
           this.saveAffirmationsMerge(mergedAffirmations,config.epoch,initialAffirmations,result);
         }
@@ -255,7 +264,7 @@
       } catch(error) {
         result.memoryOnly=!this.storage;this.lastImportResult=result;
         if(result.learned||result.flags||result.custom||result.favorites||result.routine) {
-          const interruption=new Error(`Import interrupted after adding ${result.learned} learned versions, ${result.flags} personal marks, ${result.custom} custom lines and ${result.favorites} My Morning favorites and ${result.routine} routine cues. These are additions already made, not a complete import. ${result.memoryOnly?'Some changes are only in memory; export before leaving. ':''}Existing unrelated records were not deleted. Review current data before retrying. ${error.message}`);
+          const interruption=new Error(`Importación interrumpida tras añadir ${result.learned} versiones aprendidas, ${result.flags} marcas personales, ${result.custom} afirmaciones personalizadas, ${result.favorites} favoritos de Mi mañana y ${result.routine} comandos de la rutina. Estas adiciones ya se realizaron, pero la importación no está completa. ${result.memoryOnly?'Algunos cambios solo están en memoria; exporta antes de salir. ':''}No se eliminaron otros registros existentes. Revisa los datos actuales antes de volver a intentarlo. ${localizeError(error)}`);
           interruption.importResult={...result};throw interruption;
         }
         throw error;
@@ -269,16 +278,16 @@
       catch(_){this.fallback();raw=this.memory.get(key);}
       if(!raw)return {revision:null,rows:[]};
       try{if(raw.length>LIMIT)throw Error();const value=JSON.parse(raw);object(value,['revision','rows']);uuid(value.revision);routine.validate(value.rows,this.subjects);return value;}
-      catch(_){this.routineBlocked=true;this.warning='Saved morning routine is corrupt or unsupported. It has not been overwritten. Export other readable data before deliberately resetting.';return {revision:null,rows:[]};}
+      catch(_){this.routineBlocked=true;this.warning='La rutina de la mañana guardada está dañada o no es compatible. No se ha sobrescrito. Exporta los demás datos legibles antes de restablecerla deliberadamente.';return {revision:null,rows:[]};}
     }
     routineContext(epoch){
-      if(this.routineBlocked)throw Error('Saved morning routine is unreadable; it has not been overwritten.');
-      if(!epoch||this.manualConfig()?.epoch!==epoch)throw Error('Saved local data changed. Reopen the routine or preview the backup again.');
+      if(this.routineBlocked)throw Error('No se puede leer la rutina de la mañana guardada; no se ha sobrescrito.');
+      if(!epoch||this.manualConfig()?.epoch!==epoch)throw Error('Los datos locales guardados cambiaron. Vuelve a abrir la rutina o revisa de nuevo la copia de seguridad.');
       return `${KEY}:routine:${epoch}`;
     }
     async saveRoutineIntent(rows,previous,expectedEpoch){
       await routine.verify(rows,this.subjects,validateRecord);
-      if((this.manualConfig()?.epoch??null)!==expectedEpoch)throw Error('Saved local data changed. Reopen the routine before saving.');
+      if((this.manualConfig()?.epoch??null)!==expectedEpoch)throw Error('Los datos locales guardados cambiaron. Vuelve a abrir la rutina antes de guardar.');
       if(!expectedEpoch&&!rows.length)return false;
       const epoch=expectedEpoch||this.enableManual().epoch;
       await this.saveRoutine(rows,previous,epoch);return true;
@@ -287,9 +296,9 @@
       await routine.verify(rows,this.subjects,validateRecord);
       const write=()=>{
       const current=this.readRoutine(),key=this.routineContext(epoch);
-      if(canonical(current)!==canonical(previous))throw Error('Morning routine changed in another tab. Reopen it before saving.');
+      if(canonical(current)!==canonical(previous))throw Error('La rutina de la mañana cambió en otra pestaña. Vuelve a abrirla antes de guardar.');
       // One atomic storage value: order and rows cannot be partially written.
-      const value=JSON.stringify({revision:crypto.randomUUID(),rows});if(new TextEncoder().encode(value).length>LIMIT)throw Error('Morning routine exceeds 2 MiB.');
+      const value=JSON.stringify({revision:crypto.randomUUID(),rows});if(new TextEncoder().encode(value).length>LIMIT)throw Error('La rutina de la mañana supera los 2 MiB.');
       this.put(key,value);
       };
       if(globalThis.navigator?.locks)return navigator.locks.request('ocf-private-routine',write);
@@ -311,18 +320,18 @@
           const value=JSON.parse(raw), suffix=key.slice(prefix.length);
           if(suffix.startsWith('line:')) { affirmations.line(value); if(suffix !== 'line:'+value.id) throw Error(); result.custom.push(value); }
           else { if(value !== true || !suffix.startsWith('favorite:')) throw Error(); favorites.push(suffix.slice(9)); }
-        } catch (_) { this.affirmationsBlocked=true; this.warning='Some stored affirmation data is corrupt or unsupported; it was not deleted. Export readable data before resetting.'; }
+        } catch (_) { this.affirmationsBlocked=true; this.warning='Algunos datos guardados de afirmaciones están dañados o no son compatibles; no se eliminaron. Exporta los datos legibles antes de restablecerlos.'; }
       }
       const ids=new Set(result.custom.map(item=>item.id));
       result.favorites=favorites.filter(id=>affirmations.starterIds.has(id)||ids.has(id));
-      if(result.custom.length>affirmations.MAX_CUSTOM || entries.length>affirmations.MAX_STORED) { this.affirmationsBlocked=true; this.warning='Too many custom lines; extra stored data has not been deleted.'; result.custom=result.custom.slice(0,affirmations.MAX_CUSTOM); result.favorites=result.favorites.filter(id=>affirmations.starterIds.has(id)||result.custom.some(item=>item.id===id)); }
+      if(result.custom.length>affirmations.MAX_CUSTOM || entries.length>affirmations.MAX_STORED) { this.affirmationsBlocked=true; this.warning='Hay demasiadas afirmaciones personalizadas; no se han eliminado los datos guardados adicionales.'; result.custom=result.custom.slice(0,affirmations.MAX_CUSTOM); result.favorites=result.favorites.filter(id=>affirmations.starterIds.has(id)||result.custom.some(item=>item.id===id)); }
       result.custom.sort((a,b)=>a.id.localeCompare(b.id));result.favorites.sort();
       return result;
     }
     affirmationContext(epoch) {
       const config=this.affirmationConfig();
-      if(this.affirmationsBlocked) throw Error('Some saved affirmation data is unreadable. Export readable data and deliberately reset before saving; nothing unreadable has been overwritten.');
-      if(!config || config.epoch!==epoch) throw Error('Saved local data changed in another tab. Review before saving.');
+      if(this.affirmationsBlocked) throw Error('No se pueden leer algunos datos de afirmaciones guardadas. Exporta los datos legibles y restablécelos deliberadamente antes de guardar; no se ha sobrescrito ningún dato ilegible.');
+      if(!config || config.epoch!==epoch) throw Error('Los datos locales guardados cambiaron en otra pestaña. Revísalos antes de guardar.');
       return `${KEY}:affirmation:${epoch}:`;
     }
     removeKey(key) {
@@ -333,19 +342,19 @@
       affirmations.line(line);
       const current=this.readAffirmations(); const prefix=this.affirmationContext(epoch);
       const found=current.custom.find(item=>item.id===line.id);
-      if(original ? !found || !affirmations.same(found, original) : found) throw Error('This line changed in another tab. Cancel and reopen it before editing.');
-      if(!found && current.custom.length>=affirmations.MAX_CUSTOM) throw Error(`The ${affirmations.MAX_CUSTOM} custom-line limit is reached. Back up and remove a line first.`);
+      if(original ? !found || !affirmations.same(found, original) : found) throw Error('Esta afirmación cambió en otra pestaña. Cancela y vuelve a abrirla antes de editar.');
+      if(!found && current.custom.length>=affirmations.MAX_CUSTOM) throw Error(`Se alcanzó el límite de ${affirmations.MAX_CUSTOM} afirmaciones personalizadas. Haz una copia de seguridad y elimina una afirmación primero.`);
       this.put(prefix+'line:'+line.id, JSON.stringify(line));
     }
     favoriteAffirmation(id, on, epoch) {
       const current=this.readAffirmations(); const prefix=this.affirmationContext(epoch);
-      if(!affirmations.starterIds.has(id)&&!current.custom.some(item=>item.id===id)) throw Error('This affirmation is no longer saved.');
+      if(!affirmations.starterIds.has(id)&&!current.custom.some(item=>item.id===id)) throw Error('Esta afirmación ya no está guardada.');
       const key=prefix+'favorite:'+id;
       if(on)this.put(key,'true'); else this.removeKey(key);
     }
     removeCustom(original, epoch) {
       const current=this.readAffirmations(); const prefix=this.affirmationContext(epoch);
-      if(!current.custom.some(item=>item.id===original.id&&affirmations.same(item,original))) throw Error('This line changed in another tab. Review it before removing.');
+      if(!current.custom.some(item=>item.id===original.id&&affirmations.same(item,original))) throw Error('Esta afirmación cambió en otra pestaña. Revísala antes de eliminarla.');
       this.removeKey(prefix+'favorite:'+original.id); this.removeKey(prefix+'line:'+original.id);
     }
     saveAffirmationsMerge(value, epoch, previous, result) {
@@ -367,7 +376,7 @@
         // A deliberate clear invalidates pending saves in other tabs even if
         // there was no data. No epoch is written by a passive read or visit.
         this.put(KEY, JSON.stringify({schema:1,epoch:globalThis.crypto.randomUUID(),manualOnly:true}));
-        this.warning = this.storage ? '' : 'Memory records cleared. Storage is unavailable; browser copies, if any, could not be checked or cleared.';
+        this.warning = this.storage ? '' : 'Se borraron los registros en memoria. El almacenamiento no está disponible; no se pudieron comprobar ni borrar las posibles copias del navegador.';
       } catch (_) { this.fallback(); this.memory.clear(); this.blocked = false; this.warning += ' Browser copies could not be fully cleared. Use browser site-data settings to remove them.'; }
     }
   }
@@ -531,17 +540,17 @@
   const node = (tag, text, parent) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; parent?.append(n); return n; };
   const button = (text, parent, action) => { const b = node('button', text, parent); b.type = 'button'; b.addEventListener('click', action); return b; };
   const sourceLink = (parent, label, commit) => { const a = node('a', label, parent); a.href = `https://github.com/ocfproject-org/open-consciousness-functions/tree/${commit}`; };
-  const audioLabel = r => r ? `${r.tag}${r.tag === `audio-${r.edition}` || r.tag.startsWith(`audio-${r.edition}-`) ? '' : ` (recording edition ${r.edition})`}, ${r.locale}, voice ${r.voice}` : 'Guide only — no recording claim';
+  const audioLabel = r => r ? `${r.tag}${r.tag === `audio-${r.edition}` || r.tag.startsWith(`audio-${r.edition}-`) ? '' : ` (edición de la grabación ${r.edition})`}, ${r.locale}, voz ${r.voice}` : 'Solo la guía, sin afirmar que se escuchó una grabación';
   async function start() {
     const initialHash = location.hash; let interacted = false;
     const interaction = () => { interacted = true; };
     const interactionEvents = ['pointerdown','keydown','wheel','touchstart'];
     interactionEvents.forEach(event => document.addEventListener(event, interaction, {passive: true, once: true}));
     const response = await fetch(panel.dataset.learnedSrc, {credentials: 'omit'});
-    if (!response.ok) throw new Error('Public learning information could not be loaded.');
+    if (!response.ok) throw new Error('No se pudo cargar la información pública de aprendizaje.');
     const data = await response.json();
     const preferences = document.getElementById('preferences');
-    if (!preferences?.showModal) throw new Error('This browser needs native dialog support for saved items.');
+    if (!preferences?.showModal) throw new Error('Este navegador debe admitir cuadros de diálogo nativos para mostrar los elementos guardados.');
     let storage; try { storage = localStorage; } catch (_) { storage = null; }
     const store = new Store(storage, data.subjects); if (!storage) store.fallback();
     const pageSubject = panel.dataset.learnedSubject;
@@ -572,8 +581,8 @@
     const close = () => { if (modal.open) modal.close(); if (opener?.isConnected && !opener.closest('[hidden]')) opener.focus(); };
     button('Cancelar',actions,close);
     const save = button('Guardar versión aprendida',actions,()=>act(async()=>{
-      if ((store.config()?.epoch ?? null) !== pendingEpoch) throw Error('Saved items changed. Review this choice before saving.');
-      if (selection.value === '') throw Error('Choose a learning target before saving.');
+      if ((store.config()?.epoch ?? null) !== pendingEpoch) throw Error('Los elementos guardados cambiaron. Revisa esta elección antes de guardar.');
+      if (selection.value === '') throw Error('Elige la práctica que quieres marcar antes de guardar.');
       const current = data.subjects[activeSubject]; const isExternal = selection.value === 'external';
       const record = {id:crypto.randomUUID(),subject:isExternal?'preparation:human-plus':activeSubject,markedAt:new Date().toISOString(),guide:isExternal?null:current.guide,recording:isExternal||selection.value==='guide'?null:current.recordings[Number(selection.value)],external:isExternal?{edition:externalEdition.value.trim()||null,date:externalDate.value||null}:null};
       const added=await store.merge([record],pendingEpoch); close(); return added?'Versión aprendida guardada. Se conservan las versiones anteriores.':'Esa versión aprendida ya está guardada.';
@@ -594,12 +603,12 @@
       }
       const recording=selection.value==='guide'||selection.value==='external'?null:current.recordings[Number(selection.value)];
       target.replaceChildren();
-      if(selection.value==='external') node('span','Official Human Plus preparation; external edition/date unknown unless supplied. No OCF recording claim.',target);
+      if(selection.value==='external') node('span','Preparación oficial de Human Plus; edición y fecha externas desconocidas si no se indican. No afirma que se haya escuchado una grabación de OCF.',target);
       else {
         node('span',audioLabel(recording)+'. ',target);
-        if(current.guide) sourceLink(target,`Website guide ${current.guide.commit.slice(0,7)} (${current.guide.locale})`,current.guide.commit);
-        if(recording?.source_commit) {node('span',' · ',target);sourceLink(target,`Recording source ${recording.source_commit.slice(0,7)}`,recording.source_commit);}
-        if(recording?.render_source?.snapshot_sha256) {const identity=node('details',undefined,target);node('summary','Recording identity',identity);node('small',`Frozen recording snapshot ${recording.render_source.snapshot_sha256}`,identity);}
+        if(current.guide) sourceLink(target,`Guía del sitio web ${current.guide.commit.slice(0,7)} (${current.guide.locale})`,current.guide.commit);
+        if(recording?.source_commit) {node('span',' · ',target);sourceLink(target,`Fuente de la grabación ${recording.source_commit.slice(0,7)}`,recording.source_commit);}
+        if(recording?.render_source?.snapshot_sha256) {const identity=node('details',undefined,target);node('summary','Identidad de la grabación',identity);node('small',`Captura fija de la grabación ${recording.render_source.snapshot_sha256}`,identity);}
       }
     }
     selection.addEventListener('change',()=>{explicitChoice=true;updateTarget();});
@@ -610,17 +619,17 @@
       const index=current.recordings.findIndex(r=>r.edition===preferred);
       selection.value=index>=0?String(index):current.recordings.length?'0':'guide';
     }
-    const savePrompt=()=>previewChoice?'Preview recordings aren’t listed here.':'No se aplicarán cambios hasta que guardes.';
+    const savePrompt=()=>previewChoice?'Las grabaciones de vista previa no aparecen aquí.':'No se aplicarán cambios hasta que guardes.';
     function openLearned(id, trigger, edition='', externalChoice=false) {
       if(!Object.hasOwn(data.subjects,id))return;
       activeSubject=id;opener=trigger;explicitChoice=Boolean(edition)||externalChoice;pendingEpoch=store.config()?.epoch||null;
       selection.replaceChildren(); const current=data.subjects[id];
       previewChoice=!edition&&!externalChoice&&Boolean(document.querySelector('[data-local-release-review][data-review-track]'));
       if(previewChoice&&!id.startsWith('OCF-')){
-        const placeholder=node('option','Choose a learning target',selection);
+        const placeholder=node('option','Elige la práctica que quieres marcar',selection);
         placeholder.value='';placeholder.disabled=true;
       }
-      current.recordings.forEach((r,i)=>{node('option',(previewChoice?'Published recording: ':'')+audioLabel(r),selection).value=String(i);});
+      current.recordings.forEach((r,i)=>{node('option',(previewChoice?'Grabación publicada: ':'')+audioLabel(r),selection).value=String(i);});
       if(id.startsWith('OCF-'))node('option','Solo la guía web, sin marcar una grabación',selection).value='guide';
       if(id==='preparation:ocf')node('option','Ya aprendí la preparación oficial de Human Plus',selection).value='external';
       defaultChoice(edition);if(externalChoice)selection.value='external';externalEdition.value='';externalDate.value='';external.open=false;versions.open=false;
@@ -641,17 +650,17 @@
       window.ocfPreferences?.open(trigger); settingsNotice.focus();
     }
     const icons={favorite:'♡',learned:'✓',todo:'☐'};
-    const labels={favorite:'Favorite',learned:'Learned',todo:'To Do'};
+    const labels={favorite:'Favorito',learned:'Aprendida',todo:'Pendiente'};
     function addButtons(parent,id,edition='') {
       if(parent.querySelector(':scope > .personal-actions')||!Object.hasOwn(data.subjects,id))return;
-      const bar=node('div',undefined,parent);bar.className='personal-actions';bar.setAttribute('role','group');bar.setAttribute('aria-label',`Saved items: ${data.subjects[id].title}`);
+      const bar=node('div',undefined,parent);bar.className='personal-actions';bar.setAttribute('role','group');bar.setAttribute('aria-label',`Elementos guardados: ${data.subjects[id].title}`);
       for(const kind of ['favorite','learned','todo']) {
         const control=button('',bar,()=>{
           if(kind==='learned'){openLearned(id,control,edition);return;}
-          act(async()=>{store.readFlags();const on=!store.readFlags().some(f=>f.subject===id&&f.kind===kind);store.setFlag(id,kind,on);return `${labels[kind]} ${on?'added':'removed'} for ${data.subjects[id].title}.`;});
+          act(async()=>{store.readFlags();const on=!store.readFlags().some(f=>f.subject===id&&f.kind===kind);store.setFlag(id,kind,on);return `${labels[kind]}: ${on?'añadida':'eliminada'} para ${data.subjects[id].title}.`;});
         });
         control.dataset.personalSubject=id;control.dataset.personalKind=kind;
-        control.setAttribute('aria-label',`${labels[kind]}: ${data.subjects[id].title}`);control.dataset.help=labels[kind];control.title=kind==='learned'?'Choose a learned version or review/remove saved versions':`${labels[kind]} — saved in this browser`;
+        control.setAttribute('aria-label',`${labels[kind]}: ${data.subjects[id].title}`);control.dataset.help=labels[kind];control.title=kind==='learned'?'Elige una versión aprendida o revisa y elimina versiones guardadas':`${labels[kind]} — guardado en este navegador`;
         node('span',icons[kind],control).setAttribute('aria-hidden','true');node('span',labels[kind],control).className='personal-action-label';
         if(kind==='learned'){control.setAttribute('aria-haspopup','dialog');control.setAttribute('aria-controls',modal.id);}
       }
@@ -669,11 +678,11 @@
     };
     if(['browse','reference'].includes(view)) {
       const filters=node('div',undefined,panel);filters.className='personal-filters';
-      const label=node('label','My library ',filters);const filter=node('select',undefined,label);filter.setAttribute('aria-label','My library');
-      [['all','All items'],['favorite','Favorites'],['learned','Learned'],['todo','To Do'],['unlearned','Not learned']].forEach(([v,text])=>{node('option',text,filter).value=v;});
+      const label=node('label','Mi biblioteca ',filters);const filter=node('select',undefined,label);filter.setAttribute('aria-label','Mi biblioteca');
+      [['all','Todos los elementos'],['favorite','Favoritos'],['learned','Aprendidas'],['todo','Pendientes'],['unlearned','No aprendidas']].forEach(([v,text])=>{node('option',text,filter).value=v;});
       filter.addEventListener('change',()=>{filterValue=filter.value;changed();});
-      const sortLabel=node('label','Sort personal states ',filters);const sort=node('select',undefined,sortLabel);sort.setAttribute('aria-label','Sort personal states');
-      [['default','Original order'],['favorite','Favorites first'],['learned','Learned first'],['todo','To Do first']].forEach(([v,text])=>{node('option',text,sort).value=v;});
+      const sortLabel=node('label','Ordenar por estado personal ',filters);const sort=node('select',undefined,sortLabel);sort.setAttribute('aria-label','Ordenar por estado personal');
+      [['default','Orden original'],['favorite','Favoritos primero'],['learned','Aprendidas primero'],['todo','Pendientes primero']].forEach(([v,text])=>{node('option',text,sort).value=v;});
       sort.addEventListener('change',()=>{sortValue=sort.value;changed();});
     }
     const backup = {
@@ -683,9 +692,9 @@
         const rows=store.readRoutine().rows;
         const value={schema:routine.backupSchema(rows),records:await store.read(),flags:store.readFlags(),affirmations:store.readAffirmations(),routine:rows};
         const payload=JSON.stringify(value);
-        if(new TextEncoder().encode(payload).length>LIMIT)throw Error('Saved items exceed the 2 MiB import limit. Nothing was downloaded or changed. Uncheck Saved items to export only your other settings.');
+        if(new TextEncoder().encode(payload).length>LIMIT)throw Error('Los elementos guardados superan el límite de importación de 2 MiB. No se descargó ni cambió nada. Desmarca Elementos guardados para exportar solo tus otros ajustes.');
         await parsePersonalBackup(payload,data.subjects);
-        if(epoch!==backup.epoch())throw Error('Saved local data changed while preparing the backup. Nothing was downloaded; export again.');
+        if(epoch!==backup.epoch())throw Error('Los datos locales guardados cambiaron mientras se preparaba la copia de seguridad. No se descargó nada; vuelve a exportar.');
         return value;
       },
       async review(text, epoch) {
@@ -698,79 +707,79 @@
           const local=store.readRoutine();if(epoch!==null)store.routineContext(epoch);
           await routine.merge(local.rows,candidate.routine,data.subjects,digest,canonical);
         }
-        if(epoch!==backup.epoch())throw Error('Saved items changed. Preview the backup again before importing.');
+        if(epoch!==backup.epoch())throw Error('Los elementos guardados cambiaron. Revisa de nuevo la copia de seguridad antes de importar.');
         return candidate;
       },
       renderReview(candidate,preview) {
         const incomingAffirmations=candidate.affirmations || affirmations.empty();
         const known=new Set(records.map(identity));const additions=candidate.records.filter(r=>!known.has(identity(r)));
-        node('p',`${additions.length} new learned versions; ${candidate.records.length-additions.length} already saved; ${candidate.flags.length} Favorite/To Do marks to merge. Existing states and versions are retained. Imported snapshots are unverified personal claims.`,preview);
-        node('p',`${incomingAffirmations.custom.length} custom affirmations and ${incomingAffirmations.favorites.length} My Morning favorites to merge. Conflicting custom lines are kept as separate copies; no existing lines are replaced. Older backups leave affirmations unchanged.`,preview);
-        const lines=node('details',undefined,preview);node('summary','Preview personal affirmation text',lines);
+        node('p',`${additions.length} versiones aprendidas nuevas; ${candidate.records.length-additions.length} ya guardadas; ${candidate.flags.length} marcas de Favoritos/Pendientes para combinar. Se conservan los estados y las versiones existentes. Los registros importados son declaraciones personales no verificadas.`,preview);
+        node('p',`${incomingAffirmations.custom.length} afirmaciones personalizadas y ${incomingAffirmations.favorites.length} favoritos de Mi mañana para combinar. Las afirmaciones en conflicto se conservan como copias separadas; no se sustituye ninguna afirmación existente. Las copias antiguas no cambian las afirmaciones.`,preview);
+        const lines=node('details',undefined,preview);node('summary','Revisar el texto de las afirmaciones personales',lines);
         let shown=0;const previewList=node('div',undefined,lines);
-        const more=button('Show more preview lines',lines,()=>{const before=shown;showPreview();const next=previewList.children[before];if(next){next.tabIndex=-1;next.focus({preventScroll:true});}});
+        const more=button('Mostrar más afirmaciones de la vista previa',lines,()=>{const before=shown;showPreview();const next=previewList.children[before];if(next){next.tabIndex=-1;next.focus({preventScroll:true});}});
         function showPreview(){const end=Math.min(shown+50,incomingAffirmations.custom.length);for(;shown<end;shown++)node('p',incomingAffirmations.custom[shown].text,previewList);more.hidden=shown>=incomingAffirmations.custom.length;}
         showPreview();
-        node('p',`${candidate.routine?.length||0} routine cues to merge. Existing order is kept; new cues are appended in backup order. Older backups leave the routine unchanged. Imported guide text is not independently verified.`,preview);
-        const cues=node('details',undefined,preview);node('summary','Preview personal routine text',cues);(candidate.routine||[]).forEach(row=>node('p',routine.eligible(row,data.subjects)?routine.cue(row):'Unavailable command (retained without displaying its cue)',cues));
+        node('p',`${candidate.routine?.length||0} comandos de la rutina para combinar. Se mantiene el orden actual; los nuevos comandos se añaden en el orden de la copia de seguridad. Las copias antiguas no cambian la rutina. El texto importado de las guías no se verifica de forma independiente.`,preview);
+        const cues=node('details',undefined,preview);node('summary','Revisar el texto de la rutina personal',cues);(candidate.routine||[]).forEach(row=>node('p',routine.eligible(row,data.subjects)?routine.cue(row):'Comando no disponible (se conserva sin mostrar su frase de activación)',cues));
       },
       async merge(candidate,epoch) {
         try {
           const count=await store.mergePersonal(candidate,epoch);
           const result=store.lastImportResult;
-          return `${count} learned versions imported; personal marks merged. ${result.custom} custom lines and ${result.favorites} My Morning favorites and ${result.routine} routine cues added.${result.memoryOnly?' Changes are only in memory; export before leaving.':''}`;
+          return `Se importaron ${count} versiones aprendidas y se combinaron las marcas personales. Se añadieron ${result.custom} afirmaciones personalizadas, ${result.favorites} favoritos de Mi mañana y ${result.routine} comandos de la rutina.${result.memoryOnly?' Los cambios solo están en memoria; exporta antes de salir.':''}`;
         } finally {
           await refresh();
         }
       },
     };
     const manage=node('details',undefined,settings);node('summary','Restablecer elementos guardados',manage);
-    button('Clear saved items',manage,()=>act(async()=>{
-      if(!window.confirm('Remove all learned versions, favorites, to-do marks, custom affirmations, My Morning favorites and routine cues from this browser? Export a backup first to keep them.'))return;
-      store.reset();writeProgress([]);document.dispatchEvent(new Event('ocf-private-library-reset'));if(modal.open)close();return 'Saved items cleared.';
+    button('Borrar elementos guardados',manage,()=>act(async()=>{
+      if(!window.confirm('¿Eliminar de este navegador todas las versiones aprendidas, favoritos, pendientes, afirmaciones personalizadas, favoritos de Mi mañana y comandos de la rutina? Exporta antes una copia de seguridad si quieres conservarlos.'))return;
+      store.reset();writeProgress([]);document.dispatchEvent(new Event('ocf-private-library-reset'));if(modal.open)close();return 'Se borraron los elementos guardados.';
     }));
     function renderRecords(saved,shown) {
-      saved.replaceChildren();if(!shown.length)node('p','No learned versions saved here.',saved);
+      saved.replaceChildren();if(!shown.length)node('p','No hay versiones aprendidas guardadas aquí.',saved);
       for (const record of shown) {
         const detail = node('details', undefined, saved);
-        node('summary', `${data.subjects[record.subject].title} — ${record.external ? 'Official Human Plus preparation; edition ' + (record.external.edition || 'unknown') : audioLabel(record.recording)}`, detail);
-        node('p', 'Saved snapshots and imported records are personal claims, not independently verified learning or official teaching history.', detail);
-        node('p', `Saved ${record.markedAt.slice(0, 10)}. ${record.external ? 'External learning date: ' + (record.external.date || 'unknown') + '.' : ''}`, detail);
+        node('summary', `${data.subjects[record.subject].title} — ${record.external ? 'Preparación oficial de Human Plus; edición ' + (record.external.edition || 'desconocida') : audioLabel(record.recording)}`, detail);
+        node('p', 'Las versiones guardadas y los registros importados son declaraciones personales, no pruebas independientes de aprendizaje ni un historial oficial de lo enseñado.', detail);
+        node('p', `Guardado el ${record.markedAt.slice(0, 10)}. ${record.external ? 'Fecha de aprendizaje externo: ' + (record.external.date || 'desconocida') + '.' : ''}`, detail);
         if (record.guide) {
-          sourceLink(detail, `Saved website guide ${record.guide.commit.slice(0, 7)}`, record.guide.commit);
-          node('p', `Tracked public-guide fingerprint: ${record.guide.fingerprint}`, detail);
+          sourceLink(detail, `Guía guardada del sitio web ${record.guide.commit.slice(0, 7)}`, record.guide.commit);
+          node('p', `Identificador de la guía pública guardada: ${record.guide.fingerprint}`, detail);
         }
         if (record.recording) {
           const r = record.recording;
-          if (r.source_commit) sourceLink(detail, `Recording source ${r.source_commit.slice(0, 7)}`, r.source_commit);
-          node('p', `Recording master SHA-256: ${r.master_sha256 || 'not recorded'}. Frozen render snapshot: ${r.render_source?.snapshot_sha256 || 'not recorded'}.`, detail);
-          if (!data.subjects[record.subject].recordings.some(v => canonical(v) === canonical(r))) node('p', 'This saved recording identity is not present in the current published catalog. It has not been replaced; teaching changes are not verified.', detail);
+          if (r.source_commit) sourceLink(detail, `Fuente de la grabación ${r.source_commit.slice(0, 7)}`, r.source_commit);
+          node('p', `SHA-256 del máster de la grabación: ${r.master_sha256 || 'sin registrar'}. Captura fija de renderizado: ${r.render_source?.snapshot_sha256 || 'sin registrar'}.`, detail);
+          if (!data.subjects[record.subject].recordings.some(v => canonical(v) === canonical(r))) node('p', 'Esta identidad de grabación guardada no está presente en el catálogo publicado actual. No se ha sustituido; no se han verificado los cambios en lo enseñado.', detail);
         }
         const state = status(record, data.subjects[record.subject]);
         if (state.newerEdition) {
-          node('p', 'New audio edition available; teaching changes not verified. Your learned version is retained.', detail);
+          node('p', 'Hay una nueva edición de audio disponible; no se han verificado los cambios en lo enseñado. Se conserva tu versión aprendida.', detail);
           const versions = new Set();
           for (const current of data.subjects[record.subject].recordings) {
             if (current.locale !== record.recording.locale || current.voice !== record.recording.voice || !newer(current.edition, record.recording.edition) || versions.has(current.tag)) continue;
             versions.add(current.tag);
-            const link = node('a', `Published release notes for ${current.tag}`, detail);
+            const link = node('a', `Notas de publicación de ${current.tag}`, detail);
             // Only trusted build-generated current catalog tags supply these links.
             link.href = `https://github.com/ocfproject-org/open-consciousness-functions-audio/releases/tag/${encodeURIComponent(current.tag)}`;
           }
         }
         if (state.guideChanged) {
-          const diff = node('details', undefined, detail); node('summary', 'See differences in tracked public guide fields', diff);
-          node('p', 'Saved and current website guide fields differ. These snapshots are incomplete and do not establish material teaching changes or differences in the recording. Imported snapshots are not independently verified.', diff);
+          const diff = node('details', undefined, detail); node('summary', 'Ver diferencias en los campos guardados de la guía pública', diff);
+          node('p', 'Los campos guardados y los actuales de la guía del sitio web son distintos. Estas capturas están incompletas y no demuestran cambios sustanciales en lo enseñado ni diferencias en la grabación. Las capturas importadas no se verifican de forma independiente.', diff);
           const current = data.subjects[record.subject].guide;
-          sourceLink(diff, 'Current guide source', current.commit);
+          sourceLink(diff, 'Fuente de la guía actual', current.commit);
           const before = record.guide.snapshot.fields, after = current.snapshot.fields;
           for (const key of [...new Set([...Object.keys(before), ...Object.keys(after)])].sort()) {
             if (before[key] === after[key]) continue;
-            node('h3', key, diff); node('p', `Saved: ${before[key] || '(absent)'}`, diff); node('p', `Current: ${after[key] || '(absent)'}`, diff);
+            node('h3', key, diff); node('p', `Guardado: ${before[key] || '(ausente)'}`, diff); node('p', `Actual: ${after[key] || '(ausente)'}`, diff);
           }
         }
-        button('Remove this learned version', detail, () => act(async () => {
-          if (window.confirm('Remove this saved learned version? Other versions will be retained.')) { store.remove(record.id); return 'Learned version removed.'; }
+        button('Eliminar esta versión aprendida', detail, () => act(async () => {
+          if (window.confirm('¿Eliminar esta versión aprendida guardada? Se conservarán las demás versiones.')) { store.remove(record.id); return 'Versión aprendida eliminada.'; }
         }));
       }
     }    let generation=0;
@@ -809,15 +818,15 @@
           }));
           if (!newEntries.length) continue;
           const wrote = await store.merge(newEntries, before);
-          if (wrote) await refresh('Finished listening. Marked learned in this browser.');
+          if (wrote) await refresh('Escucha finalizada. Se marcó como aprendida en este navegador.');
         }
       } catch (error) { showError(error); }
       finally { savingCompletion = false; }
     };
-    function showError(error){notice.hidden=false;notice.textContent=error.message+' '+store.warning;settingsNotice.textContent=notice.textContent;modalNotice.textContent=notice.textContent;}
+    function showError(error){notice.hidden=false;notice.textContent=localizeError(error)+' '+store.warning;settingsNotice.textContent=notice.textContent;modalNotice.textContent=notice.textContent;}
     async function act(action){try{const message=await action();await refresh(message);}catch(error){showError(error);}}
     [modalNotice,settingsNotice].forEach(n=>n.tabIndex=-1);
-    window.addEventListener('storage',event=>{if(store.storage&&(event.key===null||event.key.startsWith(KEY))) {if(modal.open&&(store.config()?.epoch??null)!==pendingEpoch){pendingEpoch=null;close();}refresh('Private records changed in another tab.');}});
+    window.addEventListener('storage',event=>{if(store.storage&&(event.key===null||event.key.startsWith(KEY))) {if(modal.open&&(store.config()?.epoch??null)!==pendingEpoch){pendingEpoch=null;close();}refresh('Los registros privados cambiaron en otra pestaña.');}});
     window.addEventListener('pageshow',()=>{if(modal.open)close();refresh();});
     window.ocfPrivateLibrary={store,refresh,openSettings,backup};
     document.dispatchEvent(new Event('ocf-private-library-ready'));
@@ -828,5 +837,5 @@
       try{document.getElementById(decodeURIComponent(initialHash.slice(1)))?.scrollIntoView();}catch(_){}
     }
   }
-  start().catch(error=>{panel.hidden=false;node('p',`Saved items unavailable: ${error.message}`,panel);});
+  start().catch(error=>{panel.hidden=false;node('p',`Elementos guardados no disponibles: ${localizeError(error)}`,panel);});
 })();
